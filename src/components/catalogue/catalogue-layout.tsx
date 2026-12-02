@@ -37,9 +37,6 @@ export function CatalogueLayout({
         <div className="catalogue-heading">
           <div>
             <h1>Timepieces</h1>
-            <p>
-              Explore the dials, materials and mechanical details of the Valtier collection.
-            </p>
           </div>
           <Link className="collection-feature" href={`/collections/${featured.slug}`}>
             <Image
@@ -76,7 +73,7 @@ export function CollectionLayout({ collection }: { collection: WatchCollection }
         </div>
         <div className="collection-cover-photo">
           <Image
-            {...imageProps(collection.image, "(max-width: 42rem) 100vw, 50vw")}
+            {...imageProps(collection.image, "(max-width: 42rem) 36vw, 50vw")}
             alt={collection.image.alt}
             loading="eager"
             fetchPriority="high"

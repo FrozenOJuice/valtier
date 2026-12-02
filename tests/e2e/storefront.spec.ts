@@ -89,3 +89,34 @@ test("uses the expected crop without horizontal overflow across breakpoints", as
     );
   }
 });
+
+test("current department and bag actions stay available on short screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 440 });
+  await page.goto("/collections/contour");
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("link", { name: "Timepieces" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await page.keyboard.press("Escape");
+  for (const dial of ["Ivory", "Midnight", "Graphite", "Verdant"]) {
+    await page.getByRole("link", { name: new RegExp("Explore Contour " + dial) }).click();
+    await page
+      .locator(".purchase-actions")
+      .getByRole("button", { name: "Add to bag" })
+      .click();
+    if (dial !== "Verdant") {
+      await page.keyboard.press("Escape");
+      await page.goBack();
+    }
+  }
+  await expect(dialog.getByRole("link", { name: "Checkout" })).toBeInViewport({ ratio: 1 });
+  await dialog.getByRole("button", { name: "Remove Contour Verdant from bag" }).click();
+  await expect(dialog.getByRole("link", { name: /Contour Graphite/ })).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Close panel" })).toBeInViewport({
+    ratio: 1,
+  });
+});

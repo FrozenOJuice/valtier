@@ -1,5 +1,5 @@
 .ed-frame {
-  width: min(100%, 88rem);
+  width: min(100%, var(--measure));
   padding-inline: var(--shop-pad);
   margin-inline: auto;
 }
@@ -51,7 +51,6 @@
 }
 .ed-link:hover,
 .ed-back:hover,
-.home-essay:hover,
 .watch-note h2 a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -190,7 +189,7 @@
 }
 .story-cover-type {
   position: absolute;
-  left: max(var(--shop-pad), calc((100% - 80rem) / 2));
+  left: max(var(--shop-pad), calc((100% - var(--measure)) / 2 + var(--shop-pad)));
   top: 50%;
   transform: translateY(-50%);
   max-width: 44%;
@@ -426,14 +425,6 @@
   align-self: start;
   margin-top: 8px;
 }
-.journal-images figure {
-  position: relative;
-}
-.home-essay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
 @media (max-width: 52rem) {
   .journal-feature-copy {
     padding: 25px;
@@ -563,8 +554,7 @@
     max-width: 85%;
   }
   .margin-quote {
-    max-width: 29ch;
-    margin-left: 10%;
+    display: none;
   }
   .article-body {
     padding-block: 16px 28px;

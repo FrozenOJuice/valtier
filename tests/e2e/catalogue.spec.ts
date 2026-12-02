@@ -28,6 +28,7 @@ for (const route of routes) {
       await page.getByRole("checkbox", { name: "Graphite" }).check();
       await expect(status).toHaveText("0 timepieces");
       await page.getByRole("button", { name: "Show all timepieces" }).click();
+      await expect(status).toBeFocused();
       await page.getByRole("combobox", { name: "Sort by" }).selectOption("name-asc");
       await expect(names).toHaveText([
         "Contour Graphite",
@@ -101,4 +102,11 @@ test("inspection uses secondary photography and respects reduced motion", async 
   }
   await expect(first.locator(".product-angle")).toHaveCSS("opacity", "1");
   await expect(first.locator(".product-angle img")).toHaveAttribute("alt", /angled/);
+});
+
+test("an unavailable product provides a route back into discovery", async ({ page }) => {
+  const response = await page.goto("/timepieces/unknown-watch");
+  expect(response?.status()).toBe(404);
+  await page.getByRole("main").getByRole("link", { name: "Explore timepieces" }).click();
+  await expect(page.getByRole("heading", { name: "Timepieces", exact: true })).toBeVisible();
 });

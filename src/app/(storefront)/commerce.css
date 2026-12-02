@@ -50,8 +50,13 @@
   gap: clamp(30px, 5.4vw, 86px);
   align-items: start;
 }
-.selection-notice:not(:empty) {
-  margin-bottom: 16px;
+.selection-page:has(.transaction-columns, .wishlist-content) .transaction-title {
+  margin-bottom: 0;
+}
+.selection-notice:not(:empty),
+.selection-page:has(.transaction-columns, .wishlist-content) .selection-notice {
+  min-height: 1.5em;
+  margin-block: 4px 8px;
   color: var(--color-charcoal);
 }
 .bag-lines,
@@ -238,8 +243,12 @@
   color: var(--color-ivory);
   font: 500 0.67rem/16px var(--font-sans);
 }
+.preview-subtotal {
+  margin: 0;
+  border: 0;
+}
 .preview-actions {
-  margin-top: 16px;
+  margin-top: 4px;
   flex-wrap: wrap;
 }
 .preview-actions .button {
@@ -252,25 +261,37 @@
   font-size: 0.94rem;
 }
 .checkout-progress {
-  display: flex;
-  gap: clamp(14px, 3vw, 42px);
-  margin: 18px 0 28px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 15px);
+  margin: 22px 0;
 }
-.checkout-progress li > button,
-.checkout-progress li > span {
+.checkout-progress li {
+  border-top: 2px solid var(--color-rule);
+  color: var(--color-muted);
+}
+.checkout-progress li:has(button) {
+  border-color: var(--color-bronze);
+}
+.checkout-progress li[aria-current] {
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+.checkout-progress li > * {
   display: flex;
-  align-items: center;
   gap: 7px;
+  align-items: center;
   min-height: 44px;
   font-size: 0.84rem;
 }
+.checkout-progress button {
+  width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .checkout-progress li > * > span {
   font: 0.78rem var(--font-mono);
-  color: var(--color-muted);
-}
-.checkout-progress [aria-current] {
-  box-shadow: inset 0 -2px var(--color-charcoal);
 }
 .checkout-progress button:hover,
 .selection-details a:hover {
@@ -478,13 +499,12 @@
     font-size: 1.8rem;
   }
   .checkout-progress {
-    gap: 4px 12px;
-    justify-content: space-between;
+    gap: 4px;
     margin: 14px 0 16px;
   }
   .checkout-progress li > button,
   .checkout-progress li > span {
-    font-size: 0.78rem;
+    font-size: clamp(0.72rem, 2.9vw, 0.84rem);
     gap: 3px;
   }
   .checkout-progress li > * > span {

@@ -59,3 +59,11 @@ Use the display serif for headlines and pull quotes, and the existing sans serif
 Choose the opening to suit the subject. A portrait shows the complete design, paired dial crops support comparison, and a small bench study gives the mechanical essay a quieter opening. Keep temporary macro crops within their useful scale. Captions explain what to look for. A pull quote repeats an excerpt visually and is hidden from assistive technology so the passage is read once.
 
 Give each article one headline, a publication line, chapter headings, related reading and a named link to its timepiece. Navigation and explanatory material remain available without animation or hover. Keep the enlarged study buttons and equivalent text controls in the craftsmanship guide.
+
+## Storefront continuity
+
+Align the header, discovery grids, product spread and editorial frames to the shared outer measure and storefront gutter. Narrower text and transaction columns keep their own reading widths. Scope display headlines to their composition so utility headings retain their assigned size.
+
+Mark the active navigation section, including the parent of a collection, product or article. Give phone header actions a 44 px target. Keep the drawer heading, dismissal and primary action in view while the result list scrolls. When removing a line, move keyboard focus to a neighbouring product or the drawer heading. Honour reduced motion on entry.
+
+Lead a phone product page with the reference, name and CAD price before the photograph. Label each dial swatch and put specifications directly after the purchase area. In the reading column, omit repeated pull quotes when they would sit immediately beneath their source paragraph.

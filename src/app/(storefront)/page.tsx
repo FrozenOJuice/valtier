@@ -120,29 +120,27 @@ export default function Home() {
         aria-labelledby="journal-title"
         className="journal-section shop-frame"
       >
-        <p className="shop-kicker">Journal</p>
-        <h2 id="journal-title">Material studies</h2>
-        <Link className="underlink" href="/journal">
-          Visit the Journal
-        </Link>
-        <div className="journal-images">
-          {articles.slice(1, 4).map((item) => (
-            <figure key={item.slug}>
-              <AssetImage
-                asset={item.thumbnail ?? item.cover.image}
-                sizes="(max-width: 42rem) 87vw, (max-width: 68rem) 29vw, 375px"
-              />
-              <figcaption>
-                <h3>
-                  <Link className="home-essay" href={articlePath(item.slug)}>
-                    {item.title}
-                  </Link>
-                </h3>
-                <p>{item.description}</p>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="journal-heading">
+          <p className="shop-kicker">Journal</p>
+          <h2 id="journal-title">Material studies</h2>
+          <Link className="underlink" href="/journal">
+            Visit the Journal
+          </Link>
         </div>
+        <ul className="essay-index">
+          {articles.slice(1, 4).map((item) => (
+            <li key={item.slug}>
+              <Link href={articlePath(item.slug)}>
+                <AssetImage
+                  asset={item.thumbnail ?? item.cover.image}
+                  sizes="(max-width: 42rem) 76px, 128px"
+                />
+                <h3>{item.title}</h3>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <section
         id="our-story"

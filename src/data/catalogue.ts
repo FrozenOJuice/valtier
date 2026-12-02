@@ -60,7 +60,7 @@ export const contourCollection: WatchCollection = {
   studies: contourStudies,
   name: contour.name,
   description:
-    "A textured dial framed by brushed steel. Four finishes share a 39 mm case, an integrated bracelet and an automatic movement.",
+    "Four textured dials, each framed by brushed steel and carried on an integrated bracelet.",
   image: collectionImage("contour", "verdant.three-quarter"),
   feature: collectionImage("contour", "graphite.dial-macro"),
   facts: ["39 mm", "Automatic", "100 m"],

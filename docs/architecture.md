@@ -12,6 +12,8 @@
 | `src/features/collection/`, `src/features/storefront/` | Preview selection, global panel state, device-local wishlist and bag                   |
 | `tests/e2e/`                                           | Production browser flows for the storefront and internal preview                       |
 
+The public route group and root missing-page boundary render the same storefront shell. Its navigation links derive the current department from the pathname, including collection and article descendants.
+
 Static content and homepage images render on the server. The storefront layout shares one native dialog between navigation, search, saved finishes and the bag preview. Client controls subscribe to Zustand and receive only the display metadata they need. Global search and catalogue search match product names, colour aliases and specifications. The device-local wishlist stores collection-qualified IDs. Its versioned migration carries forward saved Phase 3 finishes. Panel searches, open panels and image selection are transient. Catalogue searches are shareable.
 
 The media adapter reads the supplied manifest once per collection. Components request semantic roles such as `hero-mobile` and `verdant.front`. To replace an image, update the corresponding manifest entry and file while retaining its ID. To add a collection, register its manifest under its own collection key. Entries carry intrinsic dimensions, a normalized focal point, alt text and production notes. Only browser-facing metadata goes to image components. Vitest verifies the manifest against the actual WebPs.

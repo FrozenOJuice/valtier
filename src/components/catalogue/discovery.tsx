@@ -26,6 +26,7 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
   const results = discover(products, query);
   const colours = [...new Map(products.map((product) => [product.dialId, product])).values()];
   const editingSearch = useRef(false);
+  const resultCount = useRef<HTMLSpanElement>(null);
   function change(edit: (params: URLSearchParams) => void, replace = false) {
     const url = new URL(window.location.href);
     edit(url.searchParams);
@@ -40,6 +41,7 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
       p.delete("dial");
       p.delete("sort");
     });
+    resultCount.current?.focus({ preventScroll: true });
   }
   return (
     <section className="results-section shop-frame" aria-label="Watch discovery">
@@ -94,32 +96,35 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
       </div>
       <div className="results-line">
         <div className="count-tools">
-          <span role="status" aria-live="polite">
+          <span role="status" aria-live="polite" ref={resultCount} tabIndex={-1}>
             {results.length} {results.length === 1 ? "timepiece" : "timepieces"}
           </span>
-          {(query.q || query.dials.length > 0 || query.sort !== "featured") && (
-            <button onClick={reset}>Reset view</button>
-          )}
+          {results.length > 0 &&
+            (query.q || query.dials.length > 0 || query.sort !== "featured") && (
+              <button onClick={reset}>Reset view</button>
+            )}
         </div>
-        <label className="sort-field">
-          Sort by{" "}
-          <select
-            value={query.sort}
-            onChange={(e) => {
-              const value = e.currentTarget.value;
-              change((p) => {
-                if (value === "featured") p.delete("sort");
-                else p.set("sort", value);
-              });
-            }}
-          >
-            {Object.entries(orders).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+        {results.length > 0 && (
+          <label className="sort-field">
+            Sort by{" "}
+            <select
+              value={query.sort}
+              onChange={(e) => {
+                const value = e.currentTarget.value;
+                change((p) => {
+                  if (value === "featured") p.delete("sort");
+                  else p.set("sort", value);
+                });
+              }}
+            >
+              {Object.entries(orders).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       {results.length > 0 ? (
         <div className="catalogue-grid">

@@ -138,6 +138,13 @@
   gap: 9px;
   border-bottom: 1px solid var(--color-bronze);
 }
+.query-field > div:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+}
+.query-field input:focus-visible {
+  outline: 0;
+}
 .query-field svg {
   width: 17px;
 }
@@ -258,7 +265,7 @@
 }
 .collection-cover-copy {
   padding: clamp(34px, 4vw, 65px) var(--shop-pad) clamp(34px, 4vw, 65px)
-    max(var(--shop-pad), calc((100vw - 100rem) / 2 + var(--shop-pad)));
+    max(var(--shop-pad), calc((100vw - var(--measure)) / 2 + var(--shop-pad)));
   align-self: center;
 }
 .collection-cover-copy .shop-kicker,
@@ -317,16 +324,21 @@
 }
 @media (max-width: 42rem) {
   .catalogue-heading {
-    display: grid;
-    gap: 18px;
-    padding: 15px 0 20px;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 14px 0 18px;
   }
   .collection-feature {
-    gap: 12px;
+    gap: 8px;
+    padding: 0;
   }
   .collection-feature img {
-    width: 72px;
-    height: 53px;
+    width: 44px;
+    height: 48px;
+  }
+  .catalogue-heading h1 {
+    font-size: clamp(2.75rem, 10vw, 4rem);
   }
   .collection-feature strong {
     font-size: 1.5rem;
@@ -350,7 +362,7 @@
     width: 100%;
   }
   .query-field > label {
-    margin-bottom: 0;
+    margin-bottom: 3px;
   }
   .colour-options label {
     font-size: 0.8rem;
@@ -384,25 +396,25 @@
     gap: 22px 12px;
   }
   .collection-cover {
-    display: flex;
-    flex-direction: column;
-  }
-  .collection-cover-photo {
-    height: clamp(178px, 62vw, 280px);
-    order: -1;
+    grid-template-columns: minmax(0, 1fr) 36%;
   }
   .collection-cover-copy {
-    padding: 20px var(--shop-pad) 24px;
-    width: 100%;
+    padding: 20px var(--shop-pad);
   }
   .collection-cover-copy h1 {
-    font-size: 3.8rem;
+    font-size: clamp(3.1rem, 11vw, 4.4rem);
     margin-block: 6px;
   }
   .collection-cover-copy ul {
-    margin-top: 13px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+  .collection-cover-copy li + li {
+    padding-left: 6px;
   }
   .collection-cover-copy p {
-    font-size: 0.94rem;
+    font-size: 0.875rem;
   }
 }

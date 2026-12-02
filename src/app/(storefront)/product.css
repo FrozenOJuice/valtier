@@ -1,16 +1,23 @@
 .product-frame {
-  width: min(100%, 86rem);
+  width: min(100%, var(--measure));
   padding-inline: var(--shop-pad);
   margin-inline: auto;
 }
 .product-lead {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 88px);
-  align-items: center;
+  grid-template-areas: "gallery identity" "gallery controls";
+  grid-template-rows: auto auto;
+  column-gap: clamp(32px, 5vw, 88px);
   margin-block: 18px clamp(44px, 5vw, 76px);
 }
+.product-identity {
+  grid-area: identity;
+  align-self: end;
+}
 .product-gallery {
+  grid-area: gallery;
+  align-self: center;
   min-width: 0;
 }
 .gallery-images {
@@ -73,15 +80,17 @@
   border: 1px solid var(--color-rule);
 }
 .product-intro {
+  grid-area: controls;
+  align-self: start;
   max-width: 29rem;
 }
-.product-intro h1,
+.product-identity h1,
 .craft-page h1 {
   font: 400 clamp(3.7rem, 5.2vw, 6.2rem)/0.98 var(--font-display);
   letter-spacing: -0.035em;
   margin: 14px 0;
 }
-.product-intro .pdp-price {
+.product-identity .pdp-price {
   color: var(--color-charcoal);
   font-size: 1.18rem;
   font-variant-numeric: tabular-nums;
@@ -93,6 +102,7 @@
   max-width: 43ch;
 }
 .dial-choice {
+  margin-top: 16px;
   border-top: 1px solid var(--color-rule);
   padding-top: 17px;
 }
@@ -112,13 +122,16 @@
 .finish-picker a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  min-width: 48px;
+  min-height: 50px;
+  padding: 5px 4px;
+  gap: 6px;
+  font-size: 0.76rem;
 }
 .finish-picker span {
   position: relative;
-  width: 27px;
-  height: 27px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   border: 1px solid #544f423d;
 }
@@ -445,8 +458,7 @@ body:has(.photo-viewer[open]) {
 @media (max-width: 60rem) {
   .product-lead {
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    align-items: start;
+    column-gap: 25px;
   }
   .gallery-images {
     display: flex;
@@ -460,7 +472,7 @@ body:has(.photo-viewer[open]) {
   .thumb-list button {
     width: 58px;
   }
-  .product-intro h1 {
+  .product-identity h1 {
     font-size: clamp(3rem, 5.8vw, 4rem);
   }
   .product-intro {
@@ -482,7 +494,8 @@ body:has(.photo-viewer[open]) {
 @media (max-width: 42rem) {
   .product-lead {
     grid-template-columns: 1fr;
-    margin-block: 12px 36px;
+    grid-template-areas: "identity" "gallery" "controls";
+    margin-block: 16px 36px;
     gap: 19px;
   }
   .gallery-images {
@@ -502,8 +515,8 @@ body:has(.photo-viewer[open]) {
     padding-top: 0;
     max-width: none;
   }
-  .product-intro h1 {
-    font-size: 3.65rem;
+  .product-identity h1 {
+    font-size: clamp(2.7rem, 11vw, 3.65rem);
     margin-block: 10px;
   }
   .mobile-purchase {

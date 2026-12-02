@@ -49,16 +49,15 @@ export default async function ProductPage(props: Props) {
           </ol>
         </nav>
         <div className="product-lead">
-          <ProductGallery key={product.id} product={product} />
-          <div className="product-intro">
+          <div className="product-identity">
             <p className="shop-kicker">Ref. {product.reference}</p>
             <h1>{product.name}</h1>
             <p className="pdp-price">{product.price}</p>
-            <p className="pdp-description">{product.description}</p>
+          </div>
+          <ProductGallery key={product.id} product={product} />
+          <div className="product-intro">
             <div className="dial-choice">
-              <p>
-                Dial colour <strong>{product.dial}</strong>
-              </p>
+              <p>Dial colour</p>
               <nav aria-label="Dial colour" className="finish-picker">
                 {collection.products.map((p) => (
                   <Link
@@ -70,6 +69,7 @@ export default async function ProductPage(props: Props) {
                     title={p.dial}
                   >
                     <span style={{ backgroundColor: p.colour }} />
+                    {p.dial}
                   </Link>
                 ))}
               </nav>
@@ -80,6 +80,7 @@ export default async function ProductPage(props: Props) {
               name={product.name}
               price={product.price}
             />
+            <p className="pdp-description">{product.description}</p>
             <div className="intro-links">
               <a href="#specifications">Technical specifications</a>
               {studies && <a href="#construction">Explore craftsmanship</a>}
@@ -87,18 +88,6 @@ export default async function ProductPage(props: Props) {
           </div>
         </div>
       </div>
-      {studies && (
-        <section id="construction" className="pdp-craft">
-          <div className="product-frame">
-            <p className="shop-kicker">Craftsmanship</p>
-            <div className="study-heading">
-              <h2>Anatomy of {collection.name}</h2>
-              <p>Select a study, then a point on the photograph.</p>
-            </div>
-            <CraftExplorer key={product.id} studies={studies} />
-          </div>
-        </section>
-      )}
       <section id="specifications" className="product-frame pdp-specs">
         <div>
           <p className="shop-kicker">{product.reference}</p>
@@ -113,6 +102,18 @@ export default async function ProductPage(props: Props) {
           ))}
         </dl>
       </section>
+      {studies && (
+        <section id="construction" className="pdp-craft">
+          <div className="product-frame">
+            <p className="shop-kicker">Craftsmanship</p>
+            <div className="study-heading">
+              <h2>Anatomy of {collection.name}</h2>
+              <p>Select a study, then a point on the photograph.</p>
+            </div>
+            <CraftExplorer key={product.id} studies={studies} />
+          </div>
+        </section>
+      )}
       {related.length > 0 && (
         <section className="product-frame related-section">
           <div className="related-heading">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { SaveButton } from "@/components/storefront/controls";
-import { AssetImage, imageProps } from "@/components/storefront/media-image";
+import { imageProps } from "@/components/storefront/media-image";
 import { type CatalogueProduct } from "@/data/catalogue";
 export function ProductCard({ product }: { product: CatalogueProduct }) {
   const [inspectAngle, setInspectAngle] = useState(false);
@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
       <Link className="finish-link" href={productPath(product.id)}>
         <span className="sr-only">Explore </span>
         <span className="product-images">
-          <AssetImage asset={product.views.Front} sizes={sizes} />
+          <Image {...imageProps(product.views.Front, sizes)} alt="" />
           {inspectAngle && (
             <span
               className={angleReady ? "product-angle angle-ready" : "product-angle"}

@@ -2,6 +2,8 @@
 
 Valtier is a fictional contemporary mechanical watchmaker. Explore the Contour collection, inspect its construction and complete a simulated guest order in Canadian dollars.
 
+For the current storefront review, see the [Phase 8A findings, walkthrough and screenshots](docs/review/final-audit.md).
+
 ## Review locally
 
 Use Node.js 22.13 or later and npm. From the repository root, run:

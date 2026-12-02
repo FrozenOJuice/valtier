@@ -12,7 +12,12 @@ test("every direct variant URL has distinct reference, gallery, price and relate
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contour " + dial);
     await expect(page).toHaveTitle("Contour " + dial + " — Valtier");
     await expect(page.locator(".pdp-price")).toHaveText("CAD $3,450");
-    refs.add(await page.locator(".product-intro .shop-kicker").innerText());
+    refs.add(
+      await page
+        .getByText(/^Ref\. VT-C39-/)
+        .first()
+        .innerText(),
+    );
     await expect(page.locator(".gallery-zoom img")).toHaveAttribute("alt", new RegExp(dial));
     await expect(
       page
@@ -91,7 +96,7 @@ test("add to the bag, retain the selected finish and remove it from the preview"
 }, info) => {
   await page.goto("/timepieces/contour-verdant");
   if (info.project.name === "mobile") {
-    await page.locator("#specifications").scrollIntoViewIfNeeded();
+    await page.locator("#construction").scrollIntoViewIfNeeded();
     await page.locator(".mobile-purchase").getByRole("button", { name: "Add to bag" }).click();
   } else
     await page

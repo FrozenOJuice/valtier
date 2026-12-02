@@ -51,7 +51,7 @@ export function SelectionPage({ mode }: { mode: "bag" | "wishlist" }) {
       </nav>
       <div className="transaction-title">
         <h1 tabIndex={-1}>{isBag ? "Shopping bag" : "Wishlist"}</h1>
-        {ready && <p>{itemCount(count)}</p>}
+        {ready && count > 0 && <p>{itemCount(count)}</p>}
       </div>
       <p className="selection-notice" role="status">
         {notice}
