@@ -5,8 +5,9 @@ import { useState } from "react";
 import { AssetImage } from "@/components/storefront/media-image";
 import { catalogueProducts } from "@/data/catalogue";
 import { productPath } from "@/features/catalogue/routes";
-import { bagLines, cad, itemCount, maximumQuantity, totals } from "@/features/commerce/bag";
+import { bagLines, cad, itemCount, totals } from "@/features/commerce/bag";
 import { useBag, useShopUi, useWishlist } from "@/features/storefront/state";
+import { maximumQuantity } from "@/features/commerce/selection";
 import { OrderSummary } from "./summary";
 
 export function EmptySelection({ title, children }: { title: string; children: string }) {

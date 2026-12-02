@@ -1,14 +1,16 @@
+import { pageMetadata } from "@/lib/site";
 import { getImageProps } from "next/image";
 import { imageProps } from "@/components/storefront/media-image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JournalPhoto } from "@/components/editorial/publication";
 import { collectionImage } from "@/data/media";
-export const metadata: Metadata = {
-  title: "Our Story — Valtier",
-  description:
-    "The design philosophy behind Valtier and Contour, a fictional mechanical watch shaped by the demands of everyday reading and wear.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/our-story",
+  "Our Story — Valtier",
+  "The design philosophy behind Valtier and Contour, a fictional mechanical watch shaped by the demands of everyday reading and wear.",
+  collectionImage("contour", "hero-desktop"),
+);
 export default function OurStory() {
   const cover = getImageProps({
     ...imageProps(collectionImage("contour", "hero-desktop"), "100vw"),

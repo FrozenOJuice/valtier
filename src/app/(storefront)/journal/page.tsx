@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles, articlePath } from "@/data/journal/articles";
 import { JournalPhoto } from "@/components/editorial/publication";
-export const metadata: Metadata = {
-  title: "Journal — Valtier",
-  description:
-    "Essays on watch design, dial surfaces, automatic movements and the construction of Contour.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/journal",
+  "Journal — Valtier",
+  "Essays on watch design, dial surfaces, automatic movements and the construction of Contour.",
+  articles[0]!.cover.image,
+);
 export default function Journal() {
   const [lead, ...others] = articles;
   if (!lead) throw new Error("The Journal needs a lead article.");

@@ -14,6 +14,22 @@ export function Campaign() {
   ).props;
   return (
     <section className="campaign" aria-labelledby="campaign-title">
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width:42rem)"
+        imageSrcSet={mobile.srcSet}
+        imageSizes={mobile.sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(width > 42rem)"
+        imageSrcSet={desktop.srcSet}
+        imageSizes={desktop.sizes}
+        fetchPriority="high"
+      />
       <div className="campaign-copy">
         <p className="shop-kicker">
           <span />

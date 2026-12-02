@@ -6,9 +6,18 @@
 .storefront {
   --header-height: 76px;
 }
-.storefront section[id],
-.storefront main[id] {
-  scroll-margin-top: calc(var(--header-height) + 12px);
+html:has(.storefront) {
+  scroll-padding-block-start: 88px;
+}
+@media (max-width: 52rem) {
+  html:has(.storefront) {
+    scroll-padding-block-start: 77px;
+  }
+}
+@media (max-width: 42rem) {
+  html:has(.mobile-purchase) {
+    scroll-padding-block-end: 80px;
+  }
 }
 .crumbs {
   padding-top: 14px;

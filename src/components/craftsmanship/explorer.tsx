@@ -8,8 +8,10 @@ import { imageProps } from "@/components/storefront/media-image";
 export function CraftExplorer({
   studies,
   readings,
+  lead = false,
 }: {
   studies: CraftStudy[];
+  lead?: boolean;
   readings?: Record<string, { title: string; href: string }>;
 }) {
   const [scene, setScene] = useState(0);
@@ -46,6 +48,8 @@ export function CraftExplorer({
           >
             <Image
               {...imageProps(study.image, "(max-width:42rem) 90vw, 530px")}
+              loading={lead ? "eager" : "lazy"}
+              fetchPriority={lead ? "high" : undefined}
               alt={study.image.alt}
             />
             {study.points.map((p, i) => (

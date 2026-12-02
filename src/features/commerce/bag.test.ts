@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { restoreBag, totals, bagLines, maximumQuantity } from "./bag";
+import { totals, bagLines } from "./bag";
+import { restoreBag, maximumQuantity } from "./selection";
 import { checkoutSchema, initialFields } from "./checkout";
 it("restores legacy items and rejects corrupt or discontinued lines", () => {
   expect(

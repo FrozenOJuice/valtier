@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -10,10 +11,12 @@ async function findCollection({ params }: Props) {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const collection = await findCollection(props);
-  return {
-    title: collection.name + " Collection — Valtier",
-    description: collection.description,
-  };
+  return pageMetadata(
+    "/collections/" + collection.slug,
+    collection.name + " Collection — Valtier",
+    collection.description,
+    collection.image,
+  );
 }
 export default async function CollectionPage(props: Props) {
   await connection();

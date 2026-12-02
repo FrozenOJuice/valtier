@@ -1,4 +1,4 @@
-import { maximumQuantity } from "@/features/commerce/bag";
+import { maximumQuantity } from "@/features/commerce/selection";
 
 export function QuantityControl({
   name,

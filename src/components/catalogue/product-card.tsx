@@ -6,7 +6,13 @@ import Link from "next/link";
 import { SaveButton } from "@/components/storefront/controls";
 import { imageProps } from "@/components/storefront/media-image";
 import { type CatalogueProduct } from "@/data/catalogue";
-export function ProductCard({ product }: { product: CatalogueProduct }) {
+export function ProductCard({
+  product,
+  lead = false,
+}: {
+  product: CatalogueProduct;
+  lead?: boolean;
+}) {
   const [inspectAngle, setInspectAngle] = useState(false);
   const [angleReady, setAngleReady] = useState(false);
   const sizes = "(max-width: 42rem) 46vw, (max-width: 60rem) 44vw, 23vw";
@@ -20,10 +26,15 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
         if (event.target.matches(":focus-visible")) setInspectAngle(true);
       }}
     >
-      <Link className="finish-link" href={productPath(product.id)}>
+      <Link prefetch={false} className="finish-link" href={productPath(product.id)}>
         <span className="sr-only">Explore </span>
         <span className="product-images">
-          <Image {...imageProps(product.views.Front, sizes)} alt="" />
+          <Image
+            {...imageProps(product.views.Front, sizes)}
+            loading={lead ? "eager" : "lazy"}
+            fetchPriority={lead ? "high" : undefined}
+            alt=""
+          />
           {inspectAngle && (
             <span
               className={angleReady ? "product-angle angle-ready" : "product-angle"}

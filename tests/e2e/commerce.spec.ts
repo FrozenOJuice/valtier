@@ -22,6 +22,7 @@ async function accessible(page: Page) {
 test("discovery to confirmation with validation, history, demo totals and private form data", async ({
   page,
 }) => {
+  test.slow(); // Exercises the complete guest order, including axe and history navigation.
   const requests: string[] = [];
   page.on("request", (r) =>
     requests.push(r.method() + " " + r.url() + " " + (r.postData() || "")),

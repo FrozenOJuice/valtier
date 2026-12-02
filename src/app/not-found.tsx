@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { StorefrontShell } from "./(storefront)/storefront-shell";
 
+export const metadata = {
+  title: "Page unavailable — Valtier",
+  description: "Return to the Contour collection in Valtier’s fictional storefront.",
+  robots: { index: false, follow: false },
+};
 export default function NotFound() {
   return (
     <StorefrontShell>

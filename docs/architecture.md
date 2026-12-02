@@ -59,3 +59,9 @@ The standalone craftsmanship page passes short Journal link labels and URLs to t
 The mechanics essay describes conventional winding and regulation. The general mechanism was checked against [Seiko’s mechanical-watch explanation](https://www.seikowatches.com/jp-ja/customerservice/knowledge/mechanical) and [automatic winding instructions](https://www.seikowatches.com/instructions/html/SEIKO_4R35_4R36_D_EN/WMVESYwdvkxzuv). Model-specific figures and instructions do not apply to Contour.
 
 The dial essay uses stamping as a general example of how relief and colour can be set in separate operations. The technical reference is [Grand Seiko’s account of stamping and colouring a dial](https://www.grand-seiko.com/us-en/collections/evolution9/chronosje-2).
+
+## Production delivery and metadata
+
+The storefront shell renders on the server. Its small client runtime restores saved selections and synchronizes tabs. Opening a drawer loads its UI and catalogue data. The shell no longer serializes product records for a closed drawer. The bag and wishlist validate restored IDs against the lightweight collection definitions. When adding a collection, register its finish definitions in `src/data/product-ids.ts` and its matching product records in `src/data/catalogue.ts`. The catalogue integrity test checks that the restoration set matches the published products.
+
+Public titles, clean canonical paths and share previews are assembled in `src/lib/site.ts`. The sitemap draws from the catalogue and Journal registries. The homepage describes the fictional portfolio as a WebSite and the essays carry Article microdata. Transactional routes and the internal manual opt out of indexing. Configure `SITE_URL` at build and runtime as described in the [engineering review](review/engineering-quality.md).

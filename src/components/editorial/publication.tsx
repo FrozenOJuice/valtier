@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { imageProps } from "@/components/storefront/media-image";
@@ -56,6 +57,13 @@ export function ArticleLayout({ article }: { article: Article }) {
       className={"editorial article-page opening-" + article.opening}
     >
       <article itemScope itemType="https://schema.org/Article">
+        <meta itemProp="inLanguage" content="en-CA" />
+        {siteOrigin && (
+          <link
+            itemProp="mainEntityOfPage"
+            href={new URL(articlePath(article.slug), siteOrigin).href}
+          />
+        )}
         <link itemProp="image" href={article.cover.image.src} />
         <header className="article-cover">
           <div className="ed-frame">

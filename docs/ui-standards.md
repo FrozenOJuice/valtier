@@ -67,3 +67,5 @@ Align the header, discovery grids, product spread and editorial frames to the sh
 Mark the active navigation section, including the parent of a collection, product or article. Give phone header actions a 44 px target. Keep the drawer heading, dismissal and primary action in view while the result list scrolls. When removing a line, move keyboard focus to a neighbouring product or the drawer heading. Honour reduced motion on entry.
 
 Lead a phone product page with the reference, name and CAD price before the photograph. Label each dial swatch and put specifications directly after the purchase area. In the reading column, omit repeated pull quotes when they would sit immediately beneath their source paragraph.
+
+Account for the sticky header when scrolling focused elements into view, and leave room below focus when the mobile purchase bar is visible. A dismissed gallery returns focus to the button that opened it, including pointer activation in WebKit. Search result photographs alongside a spoken watch name can use empty alternative text. Reserve the first screen of a transaction while local selections restore.

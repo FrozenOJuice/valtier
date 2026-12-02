@@ -30,7 +30,7 @@ export function OrderSummary({
         <ul className="summary-lines">
           {lines.map(({ product, quantity, amount }) => (
             <li key={product.id}>
-              <AssetImage asset={product.views.Front} sizes="58px" />
+              <AssetImage decorative asset={product.views.Front} sizes="58px" />
               <div>
                 <strong>{product.name}</strong>
                 <small>

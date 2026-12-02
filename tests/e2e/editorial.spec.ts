@@ -51,6 +51,9 @@ test("homepage, navigation, studies and footer lead to the editorial routes", as
     .getByRole("navigation", { name: "Footer navigation" })
     .getByRole("link", { name: "Craftsmanship" })
     .click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Anatomy of Contour" }),
+  ).toBeVisible();
   const tab = page.getByRole("button", { name: "Movement", exact: true });
   await tab.focus();
   await page.keyboard.press("Enter");
@@ -72,15 +75,13 @@ test("homepage, navigation, studies and footer lead to the editorial routes", as
   );
 });
 
-test("editorial layouts support reduced motion and automated accessibility checks", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of [
-    "/our-story",
-    "/journal",
-    ...stories.map(([slug]) => "/journal/" + slug),
-  ]) {
+for (const route of [
+  "/our-story",
+  "/journal",
+  ...stories.map(([slug]) => "/journal/" + slug),
+]) {
+  test(route + " passes accessibility checks with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
     const { violations } = await new AxeBuilder({ page })
@@ -89,5 +90,5 @@ test("editorial layouts support reduced motion and automated accessibility check
     expect(violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual(
       [],
     );
-  }
-});
+  });
+}

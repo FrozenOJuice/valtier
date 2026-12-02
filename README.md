@@ -2,7 +2,7 @@
 
 Valtier is a fictional contemporary mechanical watchmaker. Explore the Contour collection, inspect its construction and complete a simulated guest order in Canadian dollars.
 
-For the current storefront review, see the [Phase 8A findings, walkthrough and screenshots](docs/review/final-audit.md).
+See the [Phase 8C engineering audit and measurements](docs/review/engineering-quality.md) and the [Phase 8A storefront walkthrough and screenshots](docs/review/final-audit.md). The [Phase 8B photography checklist](docs/visual-assets.md#prioritized-production-checklist) remains open.
 
 ## Review locally
 
@@ -78,3 +78,11 @@ The check runs Prettier, ESLint, strict type checking, Vitest, the production bu
 - [Architecture and data ownership](docs/architecture.md)
 - [Development roadmap](docs/roadmap.md)
 - [Visual asset and photography brief](docs/visual-assets.md)
+
+## Production configuration
+
+Set `SITE_URL` to the canonical HTTPS origin for the public build and server. Leave it unset for private previews. The configured build publishes absolute canonicals, share images, `/sitemap.xml` and `/robots.txt`. A preview opts out of indexing. See [.env.example](.env.example).
+
+Use a Next.js Node server or compatible host with the image optimizer and Sharp available. Preserve cache keys for responsive image width, quality and negotiated format. Replace a photograph under a new filename while keeping its semantic asset ID stable. The [engineering audit](docs/review/engineering-quality.md) includes cache behaviour, security headers and the repeatable Lighthouse procedure.
+
+For additional browser coverage, install Firefox and WebKit with `npx playwright install firefox webkit`, build the project, then run `npm run test:cross-browser`. The default `npm run check` includes desktop and mobile Chromium.

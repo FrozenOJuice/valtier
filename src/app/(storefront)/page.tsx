@@ -1,3 +1,4 @@
+import { pageMetadata, siteOrigin } from "@/lib/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Campaign } from "@/components/storefront/campaign";
@@ -9,20 +10,30 @@ import { contourCollection } from "@/data/catalogue";
 
 const description =
   "Explore Contour, a 39 mm automatic watch in four textured dials, from Valtier, a fictional contemporary watchmaker.";
-export const metadata: Metadata = {
-  title: "Valtier — Contour Automatic Watches",
+export const metadata: Metadata = pageMetadata(
+  "/",
+  "Valtier — Contour Automatic Watches",
   description,
-  openGraph: {
-    title: "Valtier — The Contour Collection",
-    description,
-    type: "website",
-    siteName: "Valtier",
-    locale: "en_CA",
-  },
-};
+  collectionImage("contour", "hero-desktop"),
+);
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
+      {siteOrigin && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Valtier",
+              url: siteOrigin.href,
+              description,
+              inLanguage: "en-CA",
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <Campaign />
       <dl className="technical-strip shop-frame" aria-label="Contour specifications">
         {[

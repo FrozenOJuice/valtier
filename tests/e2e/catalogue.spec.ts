@@ -95,7 +95,7 @@ test("inspection uses secondary photography and respects reduced motion", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/timepieces");
   const first = page.locator(".product-card").first();
-  if (info.project.name === "desktop") await first.locator(".finish-link").hover();
+  if (info.project.name !== "mobile") await first.locator(".finish-link").hover();
   else {
     await page.keyboard.press("Tab");
     await first.locator(".finish-link").focus();

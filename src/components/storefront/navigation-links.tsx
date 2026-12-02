@@ -12,6 +12,7 @@ export function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
       (href === "/timepieces" && path.startsWith("/collections/"));
     return (
       <Link
+        prefetch={false}
         key={href}
         href={href}
         onClick={onNavigate}

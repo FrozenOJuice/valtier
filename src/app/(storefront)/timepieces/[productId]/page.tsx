@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import { productPath } from "@/features/catalogue/routes";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -19,15 +20,12 @@ async function resolveProduct({ params }: Props) {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const product = await resolveProduct(props);
-  return {
-    title: product.name + " — Valtier",
-    description: product.description,
-    openGraph: {
-      title: product.name + " — Valtier",
-      description: product.description,
-      type: "website",
-    },
-  };
+  return pageMetadata(
+    productPath(product.id),
+    product.name + " — Valtier",
+    "Fictional portfolio timepiece. " + product.description,
+    product.views.Front,
+  );
 }
 export default async function ProductPage(props: Props) {
   const product = await resolveProduct(props);

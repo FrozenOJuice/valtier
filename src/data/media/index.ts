@@ -31,4 +31,3 @@ export const contourFinishes = contour.variants.map((variant) => ({
     Dial: collectionImage("contour", variant.id + ".dial-macro"),
   },
 }));
-export type Finish = (typeof contourFinishes)[number];

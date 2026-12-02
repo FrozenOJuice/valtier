@@ -1,25 +1,7 @@
 import { catalogueProducts } from "../../data/catalogue";
 
-export type BagItem = { id: string; quantity: number };
+import type { BagItem } from "./selection";
 const products = new Map(catalogueProducts.map((product) => [product.id, product]));
-export const maximumQuantity = 99;
-
-export function restoreBag(value: unknown): BagItem[] {
-  if (!Array.isArray(value)) return [];
-  const lines = new Map<string, BagItem>();
-  for (const entry of value) {
-    const line = typeof entry === "string" ? { id: entry, quantity: 1 } : entry;
-    if (
-      !line ||
-      !products.has(line.id) ||
-      !Number.isSafeInteger(line.quantity) ||
-      line.quantity < 1
-    )
-      continue;
-    lines.set(line.id, { id: line.id, quantity: Math.min(line.quantity, maximumQuantity) });
-  }
-  return [...lines.values()];
-}
 export function bagLines(items: BagItem[]) {
   return items.flatMap(({ id, quantity }) => {
     const product = products.get(id);

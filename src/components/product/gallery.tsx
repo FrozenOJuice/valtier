@@ -10,6 +10,7 @@ export function ProductGallery({ product }: { product: CatalogueProduct }) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [label, image] = views[index]!;
@@ -17,7 +18,8 @@ export function ProductGallery({ product }: { product: CatalogueProduct }) {
     setIndex((next + views.length) % views.length);
     setZoom(false);
   }
-  function open(zoomIn: boolean) {
+  function open(zoomIn: boolean, opener: HTMLButtonElement) {
+    trigger.current = opener;
     setZoom(zoomIn);
     setExpanded(true);
     viewer.current?.showModal();
@@ -55,20 +57,23 @@ export function ProductGallery({ product }: { product: CatalogueProduct }) {
             type="button"
             aria-label={"Zoom " + label.toLowerCase() + " photograph"}
             className="gallery-zoom"
-            onClick={() => open(true)}
+            onClick={(e) => open(true, e.currentTarget)}
           >
             <Image
-              {...imageProps(image, "(max-width:42rem) 93vw, (max-width:60rem) 46vw, 515px")}
+              {...imageProps(
+                image,
+                "(max-width:42rem) calc(91vw - 62px), (max-width:60rem) 44vw, (max-width:90rem) 42vw, 610px",
+              )}
               alt={image.alt}
-              loading="eager"
-              fetchPriority="high"
+              preload={index === 0}
+              loading={index === 0 ? undefined : "eager"}
             />
           </button>
           <button
             className="image-tool"
             type="button"
             aria-label="Open fullscreen gallery"
-            onClick={() => open(false)}
+            onClick={(e) => open(false, e.currentTarget)}
           >
             <Icon name="expand" />
           </button>
@@ -79,6 +84,7 @@ export function ProductGallery({ product }: { product: CatalogueProduct }) {
         aria-label={product.name + " fullscreen gallery"}
         ref={viewer}
         onClose={() => {
+          trigger.current?.focus({ preventScroll: true });
           setExpanded(false);
           setZoom(false);
         }}

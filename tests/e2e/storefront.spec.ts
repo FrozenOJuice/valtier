@@ -120,3 +120,31 @@ test("current department and bag actions stay available on short screens", async
     ratio: 1,
   });
 });
+
+test("keyboard search returns focus to its trigger and retains a visible focus target", async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/timepieces/contour-ivory");
+  // macOS WebKit uses Option-Tab for full keyboard navigation.
+  const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+  await page.keyboard.press(tab);
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  const search = page.getByRole("button", { name: "Search timepieces" });
+  await search.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("searchbox")).toBeFocused();
+  await page.keyboard.press("Shift+" + tab);
+  // Firefox also exposes the scrollable results region as a tab stop.
+  if (await dialog.locator(".panel-body").evaluate((node) => node === document.activeElement))
+    await page.keyboard.press("Shift+" + tab);
+  await expect(dialog.getByRole("button", { name: "Close panel" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(search).toBeFocused();
+  await expect(search).toBeInViewport({ ratio: 1 });
+});

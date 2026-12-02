@@ -13,6 +13,14 @@ export function imageProps(
     style: { objectPosition: `${focalPoint.x * 100}% ${focalPoint.y * 100}%` },
   };
 }
-export function AssetImage({ asset, sizes }: { asset: MediaImage; sizes: string }) {
-  return <Image {...imageProps(asset, sizes)} alt={asset.alt} />;
+export function AssetImage({
+  asset,
+  sizes,
+  decorative = false,
+}: {
+  asset: MediaImage;
+  sizes: string;
+  decorative?: boolean;
+}) {
+  return <Image {...imageProps(asset, sizes)} alt={decorative ? "" : asset.alt} />;
 }

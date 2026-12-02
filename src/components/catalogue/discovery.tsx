@@ -128,8 +128,8 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
       </div>
       {results.length > 0 ? (
         <div className="catalogue-grid">
-          {results.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {results.map((product, index) => (
+            <ProductCard key={product.id} product={product} lead={index === 0} />
           ))}
         </div>
       ) : (

@@ -22,7 +22,8 @@ export function Purchase({ id, name, price }: { id: string; name: string; price:
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  function purchase() {
+  function purchase(event: React.MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus({ preventScroll: true });
     if (!inBag) add(id);
     open("bag");
   }

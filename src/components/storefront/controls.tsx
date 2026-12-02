@@ -20,7 +20,10 @@ export function PanelButton({
         count ? label + ", " + count + (count === 1 ? " timepiece" : " timepieces") : label
       }
       className={`icon-button control-${name}`}
-      onClick={() => open(name)}
+      onClick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
+        open(name);
+      }}
     >
       <Icon name={name} />
       {count > 0 && (

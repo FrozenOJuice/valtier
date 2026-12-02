@@ -376,7 +376,9 @@
   padding-top: 19px;
 }
 .margin-quote p {
-  font: italic 400 clamp(1.9rem, 2.8vw, 3.1rem)/1.13 var(--font-display);
+  font:
+    italic 400 clamp(1.9rem, 2.8vw, 3.1rem)/1.13 var(--valtier-italic),
+    var(--font-display);
   color: var(--color-charcoal);
 }
 .article-end {

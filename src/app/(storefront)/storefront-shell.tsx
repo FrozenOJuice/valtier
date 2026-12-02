@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { PanelButton } from "@/components/storefront/controls";
 import { NavigationLinks } from "@/components/storefront/navigation-links";
-import { ShopPanels } from "@/components/storefront/shop-panels";
-import { catalogueProducts } from "@/data/catalogue";
+import { StorefrontRuntime } from "@/components/storefront/storefront-runtime";
 import "./storefront.css";
 import "./editorial.css";
 import "./discovery.css";
@@ -12,9 +11,9 @@ import "./commerce.css";
 export function StorefrontShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="storefront">
-      <Link href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link">
         Skip to content
-      </Link>
+      </a>
       <header className="shop-header">
         <div className="shop-frame header-row">
           <PanelButton name="menu" label="Open navigation" />
@@ -40,8 +39,12 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </Link>
             <nav aria-label="Footer navigation">
               <NavigationLinks />
-              <Link href="/wishlist">View your wishlist</Link>
-              <Link href="/bag">View your bag</Link>
+              <Link prefetch={false} href="/wishlist">
+                View your wishlist
+              </Link>
+              <Link prefetch={false} href="/bag">
+                View your bag
+              </Link>
             </nav>
           </div>
           <div className="footer-note">
@@ -50,7 +53,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-      <ShopPanels finishes={catalogueProducts} />
+      <StorefrontRuntime />
     </div>
   );
 }

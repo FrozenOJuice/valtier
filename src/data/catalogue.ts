@@ -1,3 +1,4 @@
+import type { collectionDefinitions } from "./product-ids";
 import { contourStudies, type CraftStudy } from "./craftsmanship";
 import { contour, contourPrice } from "./contour";
 import { collectionImage, contourFinishes, type MediaImage } from "./media";
@@ -79,5 +80,8 @@ export const contourCollection: WatchCollection = {
     views: finish.views,
   })),
 };
-export const collections: WatchCollection[] = [contourCollection];
+export const collections = Object.values({ contour: contourCollection } satisfies Record<
+  keyof typeof collectionDefinitions,
+  WatchCollection
+>);
 export const catalogueProducts = collections.flatMap((collection) => collection.products);

@@ -3,14 +3,14 @@ import { productPath } from "@/features/catalogue/routes";
 import { bagLines, cad, itemCount, totals } from "@/features/commerce/bag";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { type CatalogueProduct } from "@/data/catalogue";
+import { catalogueProducts } from "@/data/catalogue";
 import { matchesSearch } from "@/features/catalogue/query";
 import { useBag, useShopUi, useWishlist } from "@/features/storefront/state";
 import { AssetImage } from "./media-image";
 import { NavigationLinks } from "./navigation-links";
 import { Icon } from "./icon";
 
-export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
+export default function ShopPanels() {
   const panel = useShopUi((s) => s.panel);
   const items = useBag((s) => s.items);
   const remove = useBag((s) => s.remove);
@@ -23,25 +23,6 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    function restore() {
-      void useWishlist.persist?.rehydrate();
-      void useBag.persist?.rehydrate();
-    }
-    restore();
-    useShopUi.setState({ ready: true });
-    function synchronize(event: StorageEvent) {
-      if (
-        event.storageArea === localStorage &&
-        (event.key === null ||
-          event.key === "valtier-bag-preview" ||
-          event.key === "valtier-contour-wishlist")
-      )
-        restore();
-    }
-    window.addEventListener("storage", synchronize);
-    return () => window.removeEventListener("storage", synchronize);
-  }, []);
   useEffect(() => {
     const node = dialog.current;
     if (!node) return;
@@ -74,7 +55,7 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
   };
   const title = panel ? titles[panel] : "";
   const amounts = totals(bagLines(items));
-  const matches = finishes.filter((v) =>
+  const matches = catalogueProducts.filter((v) =>
     panel === "bag"
       ? items.some((line) => line.id === v.id)
       : panel === "wishlist"
@@ -156,7 +137,7 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
                   {matches.map((v) => (
                     <li key={v.id}>
                       <Link className="result-link" href={productPath(v.id)} onClick={dismiss}>
-                        <AssetImage asset={v.views.Front} sizes="64px" />
+                        <AssetImage decorative asset={v.views.Front} sizes="64px" />
                         <span>
                           {v.name}
                           <small>

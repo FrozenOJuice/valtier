@@ -1,3 +1,4 @@
+import "./preview.css";
 import type { Metadata } from "next";
 import { BrandHeader } from "@/components/preview/brand-header";
 import { CollectionDemo } from "@/components/preview/collection-demo";

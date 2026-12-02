@@ -1,8 +1,9 @@
 "use client";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { productIds } from "@/data/product-ids";
 import { contour } from "@/data/contour";
-import { maximumQuantity, restoreBag, type BagItem } from "@/features/commerce/bag";
+import { maximumQuantity, restoreBag, type BagItem } from "@/features/commerce/selection";
 export type Panel = "menu" | "search" | "wishlist" | "bag";
 type Ui = {
   ready: boolean;
@@ -46,7 +47,7 @@ export const useWishlist = create<Wishlist>()(
         return {
           ...current,
           saved: Array.isArray(stored)
-            ? [...new Set(stored.filter((id) => typeof id === "string"))]
+            ? [...new Set(stored.filter((id) => typeof id === "string" && productIds.has(id)))]
             : [],
         };
       },

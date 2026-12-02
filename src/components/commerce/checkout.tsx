@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TextField } from "@/components/ui/text-field";
-import { bagLines, cad, deliveryMethods, totals, type BagItem } from "@/features/commerce/bag";
+import type { BagItem } from "@/features/commerce/selection";
+import { bagLines, cad, deliveryMethods, totals } from "@/features/commerce/bag";
 import {
   checkoutSchema,
   initialFields,
@@ -125,9 +126,6 @@ function GuestForm({ items }: { items: BagItem[] }) {
   );
   return (
     <>
-      <div className="transaction-title">
-        <h1>Guest checkout</h1>
-      </div>
       <p className="checkout-intro">
         Simulated order · Use fictional contact and shipping details.
       </p>
@@ -341,19 +339,17 @@ export function Checkout() {
       <Link className="transaction-back" href="/bag">
         ← Shopping bag
       </Link>
+      <div className="transaction-title">
+        <h1>Guest checkout</h1>
+      </div>
       {!ready ? (
         <p>Loading checkout…</p>
       ) : items.length ? (
         <GuestForm items={items} />
       ) : (
-        <>
-          <div className="transaction-title">
-            <h1>Guest checkout</h1>
-          </div>
-          <EmptySelection title="Your bag is empty.">
-            Add a timepiece to begin a simulated order.
-          </EmptySelection>
-        </>
+        <EmptySelection title="Your bag is empty.">
+          Add a timepiece to begin a simulated order.
+        </EmptySelection>
       )}
     </main>
   );
