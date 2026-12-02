@@ -1,0 +1,26 @@
+@theme static {
+  --color-ivory: #f4f0e9;
+  --color-limestone: #d8d0c3;
+  --color-silver: #a6a7a5;
+  --color-bronze: #918477;
+  --color-charcoal: #292824;
+  --color-muted: #655f56;
+  --color-rule: #cec6b9;
+  --color-focus: #755731;
+  --color-error: #8e352d;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --spacing: 0.25rem;
+  --text-meta: 0.75rem;
+  --text-body: 1rem;
+  --text-section: clamp(2.35rem, 4vw, 3.5rem);
+  --text-display: clamp(4.5rem, 8vw, 8rem);
+  --ease-interface: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+:root {
+  --gutter: clamp(1.25rem, 5.7vw, 6rem);
+  --measure: 90rem;
+  --section-space: clamp(3rem, 5.25vw, 5rem);
+  --duration-feedback: 140ms;
+}

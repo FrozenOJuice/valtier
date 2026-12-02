@@ -1,0 +1,8 @@
+# Development roadmap
+
+| Phase                             | Deliverable                                                                                          | Review point                                                                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · Foundations                   | Tokens, responsive frame, design-system specimens, local catalogue, asset brief and validation tools | Review the internal preview at desktop and phone widths. Exercise keyboard navigation, variant selection, form feedback and the details dialog. |
+| 2 · Art direction                 | Approve watch design, consistent photography and editorial crops across four finishes                | Compare all four front views at the same scale and approve dial, bracelet and case details before composing pages.                              |
+| 3 · Collection and product        | Build collection discovery and product detail views around approved media                            | Verify finish switching, image crops, clear CAD pricing and complete specifications.                                                            |
+| 4 · Commerce and portfolio polish | Implement agreed bag and checkout scope, then refine accessibility and performance                   | Test purchase flows, edge cases and responsive photography. Agree the portfolio checkout boundary before connecting any payment service.        |
