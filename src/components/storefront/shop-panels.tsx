@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Finish } from "@/data/media";
-import { contour, contourPrice } from "@/data/contour";
+import type { CatalogueProduct } from "@/data/catalogue";
+import { matchesSearch } from "@/features/catalogue/query";
 import { useShopUi, useWishlist } from "@/features/storefront/state";
 import { AssetImage } from "./media-image";
 import { navigation } from "./navigation";
 import { Icon } from "./icon";
 
-function FinishStudy({ finish }: { finish: Finish }) {
-  const [view, setView] = useState<keyof Finish["views"]>("Front");
+function FinishStudy({ finish }: { finish: CatalogueProduct }) {
+  const [view, setView] = useState<keyof CatalogueProduct["views"]>("Front");
   const saved = useWishlist((s) => s.saved.includes(finish.id));
   const toggle = useWishlist((s) => s.toggle);
   return (
@@ -25,14 +25,14 @@ function FinishStudy({ finish }: { finish: Finish }) {
         ))}
       </div>
       <div className="study-price">
-        <span>CAD {contourPrice}</span>
+        <span>{finish.price}</span>
         <button className="inline-save" aria-pressed={saved} onClick={() => toggle(finish.id)}>
           <Icon name="wishlist" filled={saved} />
           {saved ? "Saved to wishlist" : "Save to wishlist"}
         </button>
       </div>
       <dl className="spec-list">
-        {Object.entries(contour.specifications).map(([key, value]) => (
+        {Object.entries(finish.specifications).map(([key, value]) => (
           <div key={key}>
             <dt>{key}</dt>
             <dd>{value}</dd>
@@ -43,7 +43,7 @@ function FinishStudy({ finish }: { finish: Finish }) {
   );
 }
 
-export function ShopPanels({ finishes }: { finishes: Finish[] }) {
+export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
   const panel = useShopUi((s) => s.panel);
   const open = useShopUi((s) => s.open);
   const close = useShopUi((s) => s.close);
@@ -93,11 +93,9 @@ export function ShopPanels({ finishes }: { finishes: Finish[] }) {
     wishlist: "Your wishlist",
     bag: "Shopping bag",
   };
-  const title = typeof panel === "string" ? titles[panel] : `Contour ${selected?.name ?? ""}`;
+  const title = typeof panel === "string" ? titles[panel] : (selected?.name ?? "");
   const matches = finishes.filter((v) =>
-    panel === "wishlist"
-      ? saved.includes(v.id)
-      : `Contour ${v.name}`.toLowerCase().includes(query.trim().toLowerCase()),
+    panel === "wishlist" ? saved.includes(v.id) : matchesSearch(v, query),
   );
   function followAnchor(href: string) {
     const fragment = href.split("#")[1];
@@ -156,8 +154,8 @@ export function ShopPanels({ finishes }: { finishes: Finish[] }) {
               </p>
               <Link
                 className="underlink"
-                href="/#timepieces"
-                onClick={() => followAnchor("/#timepieces")}
+                href="/timepieces"
+                onClick={() => followAnchor("/timepieces")}
               >
                 Explore timepieces
               </Link>
@@ -188,10 +186,23 @@ export function ShopPanels({ finishes }: { finishes: Finish[] }) {
               {panel === "wishlist" && !matches.length && (
                 <Link
                   className="underlink"
-                  href="/#timepieces"
-                  onClick={() => followAnchor("/#timepieces")}
+                  href="/timepieces"
+                  onClick={() => followAnchor("/timepieces")}
                 >
                   Explore timepieces
+                </Link>
+              )}
+              {panel === "search" && (
+                <Link
+                  className="underlink"
+                  href={
+                    query.trim()
+                      ? "/timepieces?" + new URLSearchParams({ q: query }).toString()
+                      : "/timepieces"
+                  }
+                  onClick={dismiss}
+                >
+                  View catalogue results
                 </Link>
               )}
               <ul className="result-list">
@@ -206,14 +217,14 @@ export function ShopPanels({ finishes }: { finishes: Finish[] }) {
                     >
                       <AssetImage asset={v.views.Front} sizes="64px" />
                       <span>
-                        Contour {v.name}
-                        <small>CAD {contourPrice}</small>
+                        {v.name}
+                        <small>{v.price}</small>
                       </span>
                     </button>
                     {panel === "wishlist" && (
                       <button
                         className="icon-button"
-                        aria-label={`Remove Contour ${v.name} from wishlist`}
+                        aria-label={`Remove ${v.name} from wishlist`}
                         onClick={() => toggle(v.id)}
                       >
                         <Icon name="close" />

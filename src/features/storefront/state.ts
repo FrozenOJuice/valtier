@@ -1,8 +1,8 @@
 "use client";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { contour, type VariantId } from "@/data/contour";
-export type Panel = "menu" | "search" | "wishlist" | "bag" | { finish: VariantId };
+import { contour } from "@/data/contour";
+export type Panel = "menu" | "search" | "wishlist" | "bag" | { finish: string };
 type Ui = { panel: Panel | null; open: (panel: Panel) => void; close: () => void };
 export const useShopUi = create<Ui>((set) => ({
   panel: null,
@@ -10,7 +10,7 @@ export const useShopUi = create<Ui>((set) => ({
   close: () => set({ panel: null }),
 }));
 
-type Wishlist = { saved: VariantId[]; toggle: (id: VariantId) => void };
+type Wishlist = { saved: string[]; toggle: (id: string) => void };
 export const useWishlist = create<Wishlist>()(
   persist(
     (set) => ({
@@ -24,14 +24,23 @@ export const useWishlist = create<Wishlist>()(
       name: "valtier-contour-wishlist",
       storage: createJSONStorage(() => window.localStorage),
       skipHydration: true,
+      version: 1,
+      migrate: (old) => {
+        const legacy = (old as Partial<Wishlist> | null)?.saved;
+        return {
+          saved: contour.variants
+            .filter((v) => Array.isArray(legacy) && legacy.includes(v.id))
+            .map((v) => "contour-" + v.id),
+        };
+      },
       partialize: ({ saved }) => ({ saved }),
       merge: (persisted, current) => {
         const stored = (persisted as Partial<Wishlist> | null)?.saved;
         return {
           ...current,
-          saved: contour.variants
-            .map((v) => v.id)
-            .filter((id) => Array.isArray(stored) && stored.includes(id)),
+          saved: Array.isArray(stored)
+            ? [...new Set(stored.filter((id) => typeof id === "string"))]
+            : [],
         };
       },
     },

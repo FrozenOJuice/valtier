@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getImageProps } from "next/image";
 import { collectionImage } from "@/data/media";
 import { imageProps } from "./media-image";
@@ -25,9 +26,9 @@ export function Campaign() {
         <p className="campaign-intro">
           Brushed steel, a textured dial and the quiet rhythm of an automatic movement.
         </p>
-        <a className="button button-solid campaign-cta" href="#timepieces">
+        <Link className="button button-solid campaign-cta" href="/collections/contour">
           Discover Contour
-        </a>
+        </Link>
       </div>
       <picture
         className="campaign-image"

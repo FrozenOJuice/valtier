@@ -10,7 +10,7 @@ The dark dial study in `public/brand/dial-study.webp` is original schematic bran
 | Three-quarter        | Each finish, showing bezel, crystal and first bracelet links                       | 4:5 with room around the crown                         |
 | Dial macro           | Each finish, revealing texture, applied indices and date                           | 1:1, at least 1600 px square                           |
 | Profile and caseback | Shared when hardware matches, including the exhibition back                        | 4:3, at least 2000 × 1500                              |
-| Editorial and wrist  | Selected watches in natural material and on-wrist settings                         | Landscape 3:2 and separately directed mobile 4:5 crops |
+| Editorial still life | Selected watches with natural materials, architecture or tools                     | Landscape 3:2 and separately directed mobile 4:5 crops |
 
 Use diffused directional light, controlled highlights and a neutral colour reference. Preserve the distinction between satin brushing and polished edges. Match exposure and white balance across variants. Keep reflective surfaces clean and allow dark dials to retain texture. Reserve negative space in editorial compositions after the intended placement is known.
 
@@ -31,6 +31,12 @@ The [manifest](contour-asset-manifest.json) records the status, source and repla
 | Campaign      | Split landscape composition and separate portrait source at 42 rem and below. The portrait focal point keeps the dial near the upper third. | Commission a dedicated mobile composition and align the alternate hero’s texture and lettering with the approved front series. Remove unapproved origin text baked into artwork.                      |
 | Collection    | Matched fronts in a fixed 4:5 frame. Angled views and dial crops open on demand.                                                            | Replace undersized masters, reconcile angular geometry and lettering, and acquire independent high-resolution macros.                                                                                 |
 | Craftsmanship | Graphite angled view, bracelet detail and Ivory dial crop.                                                                                  | Replace detail crops. Hold the side profile and caseback out of featured placements until framing and malformed engraving are corrected. Crown and movement studies remain available in the registry. |
-| Journal       | Three small lifestyle images paired with short captions.                                                                                    | Replace the contact-sheet crops with separately directed, high-resolution views and verify continuity with product fronts.                                                                            |
+| Journal       | Crown and bracelet details plus a Verdant still life.                                                                                       | Replace the detail and terrace crops with independent, people-free masters. Retire the original portrait and on-wrist compositions.                                                                   |
 
 Check the day/date aperture position, dial texture, logo, indices, bracelet links and crown against the approved front at every replacement. Update native dimensions, focal point, alt text, byte count, status and notes together. Keep the semantic asset ID stable. Never infer manufacturing origin from lettering in a render.
+
+## Permanent people-free photography standard
+
+All product, campaign, editorial and lifestyle imagery must be free of people. This includes faces, hands, partial bodies, models, on-wrist views, silhouettes and visible human reflections. Compose still lifes with watches, materials, tools or architecture. Inspect the whole frame and intended responsive crops before publishing replacement artwork.
+
+The original portrait and on-wrist studies are archived in `docs/references/retired/`. Their manifest entries carry the status `retired-people`, and the storefront registry only serves files in `public/`. Replace both with original people-free still lifes during final polish. The three supplied contact boards and historical Phase 3 review captures also contain these earlier compositions. Keep those historical references internal. Future reference boards and review imagery must follow the current standard.

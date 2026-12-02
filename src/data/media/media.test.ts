@@ -7,6 +7,11 @@ import { collectionImage, contourFinishes } from "./index";
 describe("collection media", () => {
   it("resolves every registered role to the supplied image and its native geometry", async () => {
     for (const row of manifest) {
+      if (!row.path.startsWith("public/")) {
+        expect(() => collectionImage("contour", row.id)).toThrow("Missing media");
+        expect((await readFile(row.path)).length).toBe(row.bytes);
+        continue;
+      }
       const asset = collectionImage("contour", row.id);
       const bytes = await readFile(row.path);
       const { width, height } = await sharp(bytes).metadata();

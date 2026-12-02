@@ -10,6 +10,7 @@ const manifests = { contour: contourManifest };
 const assets = new Map<string, MediaImage>();
 for (const [collection, manifest] of Object.entries(manifests)) {
   for (const { id, path, width, height, alt, focalPoint } of manifest) {
+    if (!path.startsWith("public/")) continue;
     const key = collection + "/" + id;
     if (assets.has(key)) throw new Error("Duplicate media key: " + key);
     assets.set(key, { src: path.replace(/^public\//, "/"), width, height, alt, focalPoint });

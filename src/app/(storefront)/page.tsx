@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Campaign } from "@/components/storefront/campaign";
 import { AssetImage } from "@/components/storefront/media-image";
-import { FinishButton, SaveButton } from "@/components/storefront/controls";
-import { contourFinishes, collectionImage } from "@/data/media";
-import { contourPrice } from "@/data/contour";
+import { ProductCard } from "@/components/catalogue/product-card";
+import { collectionImage } from "@/data/media";
+import { contourCollection } from "@/data/catalogue";
 
 const description =
   "Explore Contour, a 39 mm automatic watch in four textured dials, from Valtier, a fictional contemporary watchmaker.";
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
 };
 const journal = [
   {
-    id: "portrait",
-    title: "Ivory in afternoon light",
-    text: "Afternoon light draws the pale dial out from a dark sleeve.",
+    id: "crown-detail",
+    title: "The signed crown",
+    text: "Fine ridges catch the light along the edge of the steel case.",
   },
   {
-    id: "on-wrist",
-    title: "Midnight against wool",
-    text: "A deep blue dial sets the cool edge of steel against a soft knit cuff.",
+    id: "bracelet-detail",
+    title: "A study in brushed steel",
+    text: "A satin finish follows the grain of each articulated link.",
   },
   {
     id: "still-life",
@@ -68,23 +69,15 @@ export default function Home() {
           <p>
             One integrated silhouette, expressed in ivory, deep blue, graphite and forest
             green.
+            <br />
+            <Link className="underlink" href="/timepieces">
+              View all timepieces
+            </Link>
           </p>
         </div>
         <div className="finish-grid">
-          {contourFinishes.map((finish) => (
-            <article key={finish.id} className="finish-item">
-              <FinishButton id={finish.id}>
-                <span className="finish-photo">
-                  <AssetImage
-                    asset={finish.views.Front}
-                    sizes="(max-width: 42rem) 46vw, 23vw"
-                  />
-                </span>
-                <span className="finish-name">Contour {finish.name}</span>
-                <span className="finish-price">CAD {contourPrice}</span>
-              </FinishButton>
-              <SaveButton id={finish.id} name={finish.name} />
-            </article>
+          {contourCollection.products.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
@@ -105,9 +98,7 @@ export default function Home() {
             <span />
             Craftsmanship
           </p>
-          <h2 id="craft-title">
-            Steel, <em>in detail.</em>
-          </h2>
+          <h2 id="craft-title">Steel, in detail.</h2>
           <p>
             Light travels from the brushed face of each link to the polished edge of the case.
             The integrated bracelet carries that line around the wrist.
@@ -143,9 +134,7 @@ export default function Home() {
         className="journal-section shop-frame"
       >
         <p className="shop-kicker">Journal</p>
-        <h2 id="journal-title">
-          Notes on <em>wearing time.</em>
-        </h2>
+        <h2 id="journal-title">Material studies</h2>
         <div className="journal-images">
           {journal.map((item) => (
             <figure key={item.id}>

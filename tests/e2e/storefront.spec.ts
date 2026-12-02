@@ -29,7 +29,7 @@ test("search, inspect a dial and retain a favourite after reload", async ({ page
   await dialog.getByRole("button", { name: /Remove Contour Verdant/ }).click();
   await expect(dialog.getByRole("status")).toContainText("empty");
   await dialog.getByRole("link", { name: "Explore timepieces" }).click();
-  await expect(page).toHaveURL(/#timepieces$/);
+  await expect(page).toHaveURL(/\/timepieces$/);
   await expect(dialog).toHaveCount(0);
 });
 
@@ -49,11 +49,13 @@ test("navigation, campaign, materials and bag direct visitors to real content", 
   await nav.getByRole("link", { name: "Craftsmanship" }).click();
   await expect(page).toHaveURL(/#craftsmanship$/);
   await page.getByText("Case & bracelet", { exact: true }).click();
-  await expect(page.getByAltText(/satin-brushed integrated bracelet/)).toBeVisible();
+  await expect(
+    page.locator("#craftsmanship").getByAltText(/satin-brushed integrated bracelet/),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Open shopping bag" }).click();
   await expect(page.getByRole("dialog")).toContainText("Purchasing is planned");
   await page.getByRole("dialog").getByRole("link", { name: "Explore timepieces" }).click();
-  await expect(page).toHaveURL(/#timepieces$/);
+  await expect(page).toHaveURL(/\/timepieces$/);
   for (const name of ["ivory", "midnight", "graphite", "verdant"]) {
     await page
       .getByRole("button", { name: new RegExp("Explore Contour " + name, "i") })

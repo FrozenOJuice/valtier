@@ -1,7 +1,6 @@
 "use client";
 import { useShopUi, useWishlist } from "@/features/storefront/state";
 import { Icon } from "./icon";
-import type { VariantId } from "@/data/contour";
 export function PanelButton({
   name,
   label,
@@ -22,7 +21,7 @@ export function PanelButton({
     </button>
   );
 }
-export function FinishButton({ id, children }: { id: VariantId; children: React.ReactNode }) {
+export function FinishButton({ id, children }: { id: string; children: React.ReactNode }) {
   const open = useShopUi((s) => s.open);
   return (
     <button
@@ -36,14 +35,14 @@ export function FinishButton({ id, children }: { id: VariantId; children: React.
     </button>
   );
 }
-export function SaveButton({ id, name }: { id: VariantId; name: string }) {
+export function SaveButton({ id, name }: { id: string; name: string }) {
   const saved = useWishlist((s) => s.saved.includes(id));
   const toggle = useWishlist((s) => s.toggle);
   return (
     <button
       className="icon-button save-finish"
       type="button"
-      aria-label={`Save Contour ${name}`}
+      aria-label={`Save ${name}`}
       aria-pressed={saved}
       onClick={() => toggle(id)}
     >

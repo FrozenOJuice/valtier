@@ -2,8 +2,9 @@ import Link from "next/link";
 import { PanelButton } from "@/components/storefront/controls";
 import { navigation } from "@/components/storefront/navigation";
 import { ShopPanels } from "@/components/storefront/shop-panels";
-import { contourFinishes } from "@/data/media";
+import { catalogueProducts } from "@/data/catalogue";
 import "./storefront.css";
+import "./discovery.css";
 
 export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -52,7 +53,7 @@ export default function StorefrontLayout({ children }: { children: React.ReactNo
           </div>
         </div>
       </footer>
-      <ShopPanels finishes={contourFinishes} />
+      <ShopPanels finishes={catalogueProducts} />
     </div>
   );
 }

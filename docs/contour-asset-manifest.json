@@ -167,7 +167,7 @@
     "alt": "Contour Verdant angled to show its steel case, crown and bracelet.",
     "focalPoint": {
       "x": 0.5,
-      "y": 0.5
+      "y": 0.32
     },
     "source": "a_crisp_high_detail_photorealistic_product_shot.png",
     "status": "selected-draft",
@@ -256,7 +256,7 @@
     "id": "hero-mobile"
   },
   {
-    "path": "public/editorial/contour/contour-portrait.webp",
+    "path": "docs/references/retired/contour-portrait.webp",
     "kind": "lifestyle",
     "width": 390,
     "height": 222,
@@ -266,13 +266,13 @@
       "y": 0.5
     },
     "source": "a_polished_cinematic_product_photography_catalog.png",
-    "status": "temporary-crop",
-    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "status": "retired-people",
+    "note": "Internal historical reference. Replace with an object-only still life before final polish.",
     "bytes": 17124,
     "id": "portrait"
   },
   {
-    "path": "public/editorial/contour/contour-on-wrist.webp",
+    "path": "docs/references/retired/contour-on-wrist.webp",
     "kind": "lifestyle",
     "width": 361,
     "height": 222,
@@ -282,8 +282,8 @@
       "y": 0.5
     },
     "source": "a_polished_cinematic_product_photography_catalog.png",
-    "status": "temporary-crop",
-    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "status": "retired-people",
+    "note": "Internal historical reference. Replace with an object-only still life before final polish.",
     "bytes": 23786,
     "id": "on-wrist"
   },

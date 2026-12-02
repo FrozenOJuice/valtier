@@ -4,6 +4,8 @@ This pack contains 14 product views and 8 campaign/editorial views, plus three r
 
 Copy `public/` into the Valtier repository, merging rather than overwriting unrelated assets. Copy `docs/contour-asset-manifest.json` and the reference boards into the repository documentation. Use the manifest to wire intrinsic dimensions and descriptive alt text into the catalogue. Paths follow the existing photography brief.
 
+The portrait and on-wrist studies were retired in Phase 4 and moved into the internal reference archive. Future visual work follows the [permanent people-free standard](docs/visual-assets.md).
+
 ## Design decisions
 
 - Contour uses the 3 o’clock date window and four textured dial colours. The selected matching front series is the working master, not the earlier 6 o’clock concept.
