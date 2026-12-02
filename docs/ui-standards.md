@@ -43,3 +43,11 @@ Present the name, reference, price, dial choice and purchase action together. Gi
 Show the complete watch in a reserved image frame. Give each thumbnail a label and a pressed state. In fullscreen, use Previous and Next or the horizontal arrow keys to change images at fit size. At 2×, use touch, a trackpad or the focused viewport’s arrow keys to pan. Escape closes the viewer and restores focus.
 
 Provide each photographic point with a numbered button, a text equivalent and an announced description. Keep the full image visible so the markers stay on their subjects. Honour reduced motion for both chapter changes and catalogue transitions.
+
+## Bag, wishlist and checkout
+
+Use a separate line for each finish with its image, reference, quantity, unit price and line total. Quantity controls and named remove actions remain operable by keyboard. Announce changes in a polite status region and show the combined quantity on the bag control. The internal manual includes a working quantity specimen.
+
+Keep checkout labels visible, associate inline errors with their fields and focus the first invalid control. Each step has a named heading, a current-step indicator and a route back to completed steps. Use native autofill tokens for contact and Canadian shipping fields. Ask visitors to use fictional details. The demo payment selection collects no credentials.
+
+Show CAD values with two decimals in transaction summaries. Keep subtotal, delivery, demo tax and total in reading order. Place the final submission action directly beneath the total. On narrow screens the summary follows the form in a single column.

@@ -2,7 +2,7 @@
 
 | Location                                               | Responsibility                                                                         |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| `src/app/(storefront)/`                                | Public home, discovery, product and craftsmanship routes, shared navigation and footer |
+| `src/app/(storefront)/`                                | Public shopping, craftsmanship and guest checkout routes, shared navigation and footer |
 | `src/app/design-system/`                               | Internal component preview, with its own navigation and noindex metadata               |
 | `src/app/layout.tsx`, `src/styles/tokens.css`          | Locally preloaded brand fonts and shared Tailwind theme                                |
 | `src/components/ui/`, `src/components/preview/`        | Reusable primitives and internal specimens                                             |
@@ -12,7 +12,7 @@
 | `src/features/collection/`, `src/features/storefront/` | Preview selection, global panel state, device-local wishlist and bag                   |
 | `tests/e2e/`                                           | Production browser flows for the storefront and internal preview                       |
 
-Static content and homepage images render on the server. The storefront layout shares one native dialog between navigation, search, saved finishes, the bag preview. Client controls subscribe to Zustand and receive only the display metadata they need. Global search and catalogue search match product names, colour aliases and specifications. The device-local wishlist stores collection-qualified IDs. Its versioned migration carries forward saved Phase 3 finishes. Panel searches, open panels and image selection are transient. Catalogue searches are shareable.
+Static content and homepage images render on the server. The storefront layout shares one native dialog between navigation, search, saved finishes and the bag preview. Client controls subscribe to Zustand and receive only the display metadata they need. Global search and catalogue search match product names, colour aliases and specifications. The device-local wishlist stores collection-qualified IDs. Its versioned migration carries forward saved Phase 3 finishes. Panel searches, open panels and image selection are transient. Catalogue searches are shareable.
 
 The media adapter reads the supplied manifest once per collection. Components request semantic roles such as `hero-mobile` and `verdant.front`. To replace an image, update the corresponding manifest entry and file while retaining its ID. To add a collection, register its manifest under its own collection key. Entries carry intrinsic dimensions, a normalized focal point, alt text and production notes. Only browser-facing metadata goes to image components. Vitest verifies the manifest against the actual WebPs.
 
@@ -32,6 +32,16 @@ Native history updates retain scroll position. One focused typing session shares
 
 `/timepieces/[productId]` generates static pages from catalogue IDs. A finish has one stable URL, reference and description. Swatch links navigate to sibling products, preserving browser history. Related links come from the same collection. Unknown product IDs return 404. Register products and an optional construction-study provider on the collection to reuse the page layout.
 
-`src/components/product/` owns the purchase controls and three-view gallery. The fullscreen viewer loads on demand and uses native dialog focus containment and a scrollable image for panning at 2×. The existing wishlist store and the separate `valtier-bag-preview` store persist product IDs locally. Adding a finish is idempotent and opens the header bag panel. Prices and display names come from the catalogue when rendering.
+`src/components/product/` owns the purchase controls and three-view gallery. The fullscreen viewer loads on demand and uses native dialog focus containment and a scrollable image for panning at 2×. The existing wishlist store and bag both retain collection-qualified product IDs locally. The purchase action opens the header bag panel. Existing lines can be adjusted on the bag page. Prices and display names come from the catalogue when rendering.
 
 `src/data/craftsmanship.ts` pairs six Contour topics with media registry entries and annotation coordinates, expressed as percentages of the uncropped image. The shared explorer renders on both the product page and `/craftsmanship`. Dial and crystal studies use the active finish. The remaining studies show shared hardware, with the Ivory crown view and illustrative rear study labelled. Topic, annotation and gallery zoom selections are local to the current view.
+
+## Simulated commerce
+
+`/bag`, `/wishlist`, `/checkout` and `/checkout/confirmation` share the storefront layout. They hydrate the device’s selection before showing empty states. `src/features/commerce/bag.ts` joins stored lines to the catalogue, calculates quantities and formats CAD totals. Prices always come from the current catalogue. Every total uses integer cents, including the rounded 5% demo tax on merchandise and shipping.
+
+The bag retains the `valtier-bag-preview` key. Version 1 migrates each Phase 5 ID to quantity one and discards invalid or unknown lines. Controls permit 1–99 per finish. Saving a line to the wishlist moves the entire line and saves one finish. Adding from the wishlist adds one unit and keeps the favourite. Header count, preview, pages and totals read the same Zustand state. Storage events synchronize open storefront tabs.
+
+React Hook Form holds the guest draft in memory. Zod validates the active fields before advancing and the complete draft before confirmation. Only the step name enters browser history. Back and Forward restore reached steps while checkout is mounted. Reloading or leaving restarts the personal fields. The submit handler uses a synchronous guard, checks the bag again and serializes placement across tabs when the Web Locks API is available. Completing an order clears the bag and form.
+
+The tab’s session storage holds only the latest random fictional reference, unit count, delivery method code and total in cents. These fields support a confirmation refresh. The schema excludes names, email, addresses and payment data. Checkout uses local state throughout and has no submission endpoint, analytics integration or payment provider.

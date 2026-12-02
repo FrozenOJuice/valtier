@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import { Confirmation } from "@/components/commerce/confirmation";
+export const metadata: Metadata = {
+  title: "Order confirmation — Valtier",
+  robots: { index: false, follow: false },
+};
+export default function Page() {
+  return <Confirmation />;
+}

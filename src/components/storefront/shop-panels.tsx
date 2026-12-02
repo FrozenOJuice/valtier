@@ -1,5 +1,6 @@
 "use client";
 import { productPath } from "@/features/catalogue/routes";
+import { bagLines, cad, itemCount, totals } from "@/features/commerce/bag";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { type CatalogueProduct } from "@/data/catalogue";
@@ -23,8 +24,23 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    void useWishlist.persist?.rehydrate();
-    void useBag.persist?.rehydrate();
+    function restore() {
+      void useWishlist.persist?.rehydrate();
+      void useBag.persist?.rehydrate();
+    }
+    restore();
+    useShopUi.setState({ ready: true });
+    function synchronize(event: StorageEvent) {
+      if (
+        event.storageArea === localStorage &&
+        (event.key === null ||
+          event.key === "valtier-bag-preview" ||
+          event.key === "valtier-contour-wishlist")
+      )
+        restore();
+    }
+    window.addEventListener("storage", synchronize);
+    return () => window.removeEventListener("storage", synchronize);
   }, []);
   useEffect(() => {
     const node = dialog.current;
@@ -57,9 +73,10 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
     bag: "Shopping bag",
   };
   const title = panel ? titles[panel] : "";
+  const amounts = totals(bagLines(items));
   const matches = finishes.filter((v) =>
     panel === "bag"
-      ? items.includes(v.id)
+      ? items.some((line) => line.id === v.id)
       : panel === "wishlist"
         ? saved.includes(v.id)
         : matchesSearch(v, query),
@@ -113,9 +130,7 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
               ))}
             </nav>
           )}
-          {panel === "bag" && (
-            <p>Checkout is planned for a later phase of this fictional storefront.</p>
-          )}
+
           {panel === "search" && (
             <div className="field">
               <label htmlFor="find-watch">Collection or dial colour</label>
@@ -133,7 +148,7 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
             <>
               <p className="panel-status" role="status">
                 {matches.length
-                  ? `${matches.length} ${matches.length === 1 ? "timepiece" : "timepieces"}`
+                  ? itemCount(panel === "bag" ? amounts.count : matches.length)
                   : panel === "search"
                     ? "No matching timepieces. Try another dial colour."
                     : panel === "bag"
@@ -169,7 +184,11 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
                       <AssetImage asset={v.views.Front} sizes="64px" />
                       <span>
                         {v.name}
-                        <small>{v.price}</small>
+                        <small>
+                          {panel === "bag" &&
+                            "Qty " + items.find((line) => line.id === v.id)?.quantity + " · "}
+                          {v.price}
+                        </small>
                       </span>
                     </Link>
                     {panel !== "search" && (
@@ -184,6 +203,28 @@ export function ShopPanels({ finishes }: { finishes: CatalogueProduct[] }) {
                   </li>
                 ))}
               </ul>
+              {panel === "bag" && matches.length > 0 && (
+                <div className="preview-subtotal">
+                  <span>Subtotal</span>
+                  <strong>{cad(amounts.subtotal)}</strong>
+                </div>
+              )}
+              {(panel === "bag" || panel === "wishlist") && (
+                <div className="preview-actions">
+                  <Link
+                    className="button button-outline"
+                    href={panel === "bag" ? "/bag" : "/wishlist"}
+                    onClick={dismiss}
+                  >
+                    {panel === "bag" ? "View shopping bag" : "View wishlist"}
+                  </Link>
+                  {panel === "bag" && matches.length > 0 && (
+                    <Link className="button button-solid" href="/checkout" onClick={dismiss}>
+                      Checkout
+                    </Link>
+                  )}
+                </div>
+              )}
             </>
           )}
         </>

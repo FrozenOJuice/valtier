@@ -1,6 +1,6 @@
 # Valtier
 
-Valtier is a fictional contemporary mechanical watchmaker. The storefront pairs collection discovery with individual product pages and an annotated guide to the watch.
+Valtier is a fictional contemporary mechanical watchmaker. Explore the Contour collection, inspect its construction and complete a simulated guest order in Canadian dollars.
 
 ## Review locally
 
@@ -11,15 +11,28 @@ npm ci
 npm run dev
 ```
 
-Open the [storefront](http://localhost:3000/). Use **Discover Contour** to visit the collection, open a watch to inspect its three views, or save a finish and reopen it from the wishlist. Search accepts a collection name or dial colour. From a product page, add the selected finish to the local bag preview. It holds one watch per finish and persists after reload. Checkout is planned for a later phase.
+Open the [storefront](http://localhost:3000/). Use **Discover Contour** to visit the collection, open a watch to inspect its three views, or save a finish and reopen it from the wishlist. Search accepts a collection name or dial colour. From a product page, add the selected finish to the bag. The header shows total quantity. The preview links to the full bag and checkout.
 
 Browse [Timepieces](http://localhost:3000/timepieces) or [Contour](http://localhost:3000/collections/contour). Select a dial colour, type a search, or sort by name. The URL follows the view, including on reload and browser history navigation. Try [blue dials](http://localhost:3000/timepieces?q=blue).
 
 Open [Contour Ivory](http://localhost:3000/timepieces/contour-ivory), switch dial colours, and select a thumbnail. Open the fullscreen gallery to zoom and pan. Visit [Craftsmanship](http://localhost:3000/craftsmanship) to explore six studies using the numbered points or their text labels.
 
+Open the [shopping bag](http://localhost:3000/bag) to change quantities or move a finish to the [wishlist](http://localhost:3000/wishlist). Bag and wishlist selections survive reloads. At [checkout](http://localhost:3000/checkout), use fictional details such as Avery Sample, `avery@example.test`, 24 Sample Lane, Calgary, AB, T2P 1A1. Choose a delivery method, select demo payment and review the total before placing the order. Reloading an unfinished checkout clears its contact and address fields.
+
+The demo includes standard Canadian delivery or CAD $25 express delivery. A fictional flat 5% tax applies to merchandise plus delivery, rounded to the nearest cent. One Contour with standard delivery totals CAD $3,622.50. The confirmation displays a fictional reference. Contact and shipping details stay in form memory. Payment uses a fixed demo method with no credential fields.
+
 The [design system](http://localhost:3000/design-system) remains available for typography, colour, spacing and component review.
 
 ### Visual review
+
+| Phase 6 page | Desktop · 1440 px                                        | Tablet · 820 px                                        | Mobile · 390 px                                        |
+| ------------ | -------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
+| Shopping bag | [Desktop](docs/review/phase-6/bag-desktop.webp)          | [Tablet](docs/review/phase-6/bag-tablet.webp)          | [Mobile](docs/review/phase-6/bag-mobile.webp)          |
+| Wishlist     | [Desktop](docs/review/phase-6/wishlist-desktop.webp)     | [Tablet](docs/review/phase-6/wishlist-tablet.webp)     | [Mobile](docs/review/phase-6/wishlist-mobile.webp)     |
+| Order review | [Desktop](docs/review/phase-6/review-desktop.webp)       | [Tablet](docs/review/phase-6/review-tablet.webp)       | [Mobile](docs/review/phase-6/review-mobile.webp)       |
+| Confirmation | [Desktop](docs/review/phase-6/confirmation-desktop.webp) | [Tablet](docs/review/phase-6/confirmation-tablet.webp) | [Mobile](docs/review/phase-6/confirmation-mobile.webp) |
+
+The [shipping address capture](docs/review/phase-6/address-tablet.webp) shows the tablet form and order summary together.
 
 | Phase 5 page  | Desktop                                                   | Tablet                                                  | Mobile                                                  |
 | ------------- | --------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |

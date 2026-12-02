@@ -2,9 +2,16 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { contour } from "@/data/contour";
+import { maximumQuantity, restoreBag, type BagItem } from "@/features/commerce/bag";
 export type Panel = "menu" | "search" | "wishlist" | "bag";
-type Ui = { panel: Panel | null; open: (panel: Panel) => void; close: () => void };
+type Ui = {
+  ready: boolean;
+  panel: Panel | null;
+  open: (panel: Panel) => void;
+  close: () => void;
+};
 export const useShopUi = create<Ui>((set) => ({
+  ready: false,
   panel: null,
   open: (panel) => set({ panel }),
   close: () => set({ panel: null }),
@@ -47,29 +54,54 @@ export const useWishlist = create<Wishlist>()(
   ),
 );
 
-type Bag = { items: string[]; add: (id: string) => void; remove: (id: string) => void };
+type Bag = {
+  items: BagItem[];
+  add: (id: string) => void;
+  adjust: (id: string, delta: 1 | -1) => void;
+  remove: (id: string) => void;
+  clear: () => void;
+};
 export const useBag = create<Bag>()(
   persist(
     (set) => ({
       items: [],
       add: (id) =>
-        set(({ items }) => ({ items: items.includes(id) ? items : [...items, id] })),
-      remove: (id) => set(({ items }) => ({ items: items.filter((item) => item !== id) })),
+        set(({ items }) => {
+          const existing = items.find((line) => line.id === id);
+          if (!existing) return { items: [...items, { id, quantity: 1 }] };
+          return {
+            items: items.map((line) =>
+              line.id === id
+                ? { ...line, quantity: Math.min(maximumQuantity, line.quantity + 1) }
+                : line,
+            ),
+          };
+        }),
+      adjust: (id, delta) =>
+        set(({ items }) => ({
+          items: items.map((line) =>
+            line.id === id
+              ? {
+                  ...line,
+                  quantity: Math.max(1, Math.min(maximumQuantity, line.quantity + delta)),
+                }
+              : line,
+          ),
+        })),
+      remove: (id) => set(({ items }) => ({ items: items.filter((line) => line.id !== id) })),
+      clear: () => set({ items: [] }),
     }),
     {
       name: "valtier-bag-preview",
+      version: 1,
       storage: createJSONStorage(() => window.localStorage),
       skipHydration: true,
       partialize: ({ items }) => ({ items }),
-      merge: (persisted, current) => {
-        const items = (persisted as Partial<Bag> | null)?.items;
-        return {
-          ...current,
-          items: Array.isArray(items)
-            ? [...new Set(items.filter((id) => typeof id === "string"))]
-            : [],
-        };
-      },
+      migrate: (old) => ({ items: restoreBag((old as Partial<Bag> | null)?.items) }),
+      merge: (persisted, current) => ({
+        ...current,
+        items: restoreBag((persisted as Partial<Bag> | null)?.items),
+      }),
     },
   ),
 );

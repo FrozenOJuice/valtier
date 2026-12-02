@@ -1,0 +1,93 @@
+import { z } from "zod";
+import { type DeliveryMethod } from "./bag";
+
+export const provinces = {
+  AB: "Alberta",
+  BC: "British Columbia",
+  MB: "Manitoba",
+  NB: "New Brunswick",
+  NL: "Newfoundland and Labrador",
+  NS: "Nova Scotia",
+  NT: "Northwest Territories",
+  NU: "Nunavut",
+  ON: "Ontario",
+  PE: "Prince Edward Island",
+  QC: "Quebec",
+  SK: "Saskatchewan",
+  YT: "Yukon",
+} as const;
+const required = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, "Enter " + label + ".")
+    .max(160, "Use 160 characters or fewer.");
+export const checkoutSchema = z.object({
+  name: required("a full name"),
+  email: z.string().trim().max(254).pipe(z.email("Enter a valid email address.")),
+  address: required("a street address"),
+  apartment: z.string().trim().max(100, "Use 100 characters or fewer."),
+  city: required("a city"),
+  province: z
+    .string()
+    .refine((value) => Object.hasOwn(provinces, value), "Select a province or territory."),
+  postal: z
+    .string()
+    .trim()
+    .regex(
+      /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTVWXYZ] ?\d[ABCEGHJ-NPRSTVWXYZ]\d$/i,
+      "Enter a Canadian postal code, such as T2P 1A1.",
+    ),
+  delivery: z.enum(["standard", "express"]),
+  payment: z.boolean().refine((value) => value, "Select the demo payment method to continue."),
+});
+export type CheckoutFields = z.infer<typeof checkoutSchema>;
+export const steps = ["Contact", "Address", "Delivery", "Payment", "Review"] as const;
+export const stepFields: (keyof CheckoutFields)[][] = [
+  ["name", "email"],
+  ["address", "apartment", "city", "province", "postal"],
+  ["delivery"],
+  ["payment"],
+];
+export const initialFields: CheckoutFields = {
+  name: "",
+  email: "",
+  address: "",
+  apartment: "",
+  city: "",
+  province: "",
+  postal: "",
+  delivery: "standard",
+  payment: false,
+};
+
+const receiptSchema = z.object({
+  reference: z.string().regex(/^VLT-[A-F0-9]{12}$/),
+  count: z.number().int().positive(),
+  total: z.number().int().positive(),
+  delivery: z.enum(["standard", "express"]),
+});
+export type Receipt = z.infer<typeof receiptSchema>;
+let recentReceipt: Receipt | null = null;
+const receiptKey = "valtier-demo-receipt";
+export function issueReceipt(count: number, total: number, delivery: DeliveryMethod) {
+  const reference =
+    "VLT-" + crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
+  recentReceipt = { reference, count, total, delivery };
+  try {
+    sessionStorage.setItem(receiptKey, JSON.stringify(recentReceipt));
+  } catch {
+    /* The confirmation is still available in this tab's memory. */
+  }
+}
+export function readReceipt() {
+  if (recentReceipt) return recentReceipt;
+  try {
+    const parsed = receiptSchema.safeParse(
+      JSON.parse(sessionStorage.getItem(receiptKey) ?? "null"),
+    );
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}

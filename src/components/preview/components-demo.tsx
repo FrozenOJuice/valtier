@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { QuantityControl } from "@/components/ui/quantity-control";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 import { contour, contourPrice } from "@/data/contour";
@@ -13,6 +14,7 @@ const schema = z.object({
   email: z.string().trim().pipe(z.email("Enter a valid email address.")),
 });
 export function ComponentsDemo() {
+  const [quantity, setQuantity] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
   const selected = useSelection((state) => state.selected);
   const variant = contour.variants.find((item) => item.id === selected)!;
@@ -88,6 +90,15 @@ export function ComponentsDemo() {
             </span>
           </div>
         </form>
+      </article>
+      <article className="specimen">
+        <div className="eyebrow">Shopping bag</div>
+        <h3>Quantity control</h3>
+        <QuantityControl
+          name="Sample watch"
+          value={quantity}
+          onAdjust={(delta) => setQuantity((current) => current + delta)}
+        />
       </article>
     </div>
   );

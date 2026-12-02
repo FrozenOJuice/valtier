@@ -12,6 +12,7 @@ export type CatalogueProduct = {
   colour: string;
   collection: string;
   price: string;
+  priceInCents: number;
   keywords: string;
   specifications: Record<string, string>;
   views: Record<"Front" | "Angle" | "Dial", MediaImage>;
@@ -71,6 +72,7 @@ export const contourCollection: WatchCollection = {
     dialId: finish.id,
     colour: finish.colour,
     collection: contour.name,
+    priceInCents: contour.priceInCents,
     price: contour.currency + " " + contourPrice,
     keywords: dialKeywords[finish.id],
     specifications: contour.specifications,

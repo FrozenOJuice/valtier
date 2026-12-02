@@ -739,3 +739,26 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-bronze);
+}
+.quantity-control button {
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+}
+.quantity-control button:disabled {
+  color: var(--color-muted);
+}
+.quantity-control button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.quantity-control span {
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

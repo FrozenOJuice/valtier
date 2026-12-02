@@ -6,6 +6,7 @@ import { catalogueProducts } from "@/data/catalogue";
 import "./storefront.css";
 import "./discovery.css";
 import "./product.css";
+import "./commerce.css";
 
 export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
   return (

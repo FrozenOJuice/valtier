@@ -1,10 +1,11 @@
 # Working on Valtier
 
-Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. Review the storefront at `/`, the catalogue at `/timepieces`, the collection at `/collections/contour`, product pages at `/timepieces/[productId]`, the photographic studies at `/craftsmanship`, and the internal manual at `/design-system`.
+Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. Review the storefront at `/`, the catalogue at `/timepieces`, the collection at `/collections/contour`, product pages at `/timepieces/[productId]`, the photographic studies at `/craftsmanship`, the shopping flow at `/bag`, `/wishlist` and `/checkout`, and the internal manual at `/design-system`.
 
 - Follow the [UI standards](docs/ui-standards.md) when changing typography, colours, responsive behaviour, focus or motion.
 - Follow the [architecture guide](docs/architecture.md) for route boundaries, reusable controls, shared client state, form validation and catalogue data.
 - Use the [visual asset brief](docs/visual-assets.md) for image production, naming, crops and delivery. All Valtier imagery must be people-free, including reflections and partial bodies. Historical reference boards and retired crops are internal only.
 - Update the design-system specimen when changing a shared control. Keep local review instructions in the [README](README.md) accurate.
+- Keep checkout guest-only and simulated. Keep form entries in memory, and use the shared integer-cent pricing functions for all bag and checkout totals.
 - Run `npm run check` before handing off a change. Install Chromium once with `npx playwright install chromium`.
 - Include a one-sentence Conventional Commit suggestion in the handoff after implementation work.

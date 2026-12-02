@@ -5,7 +5,7 @@ import { SaveButton } from "@/components/storefront/controls";
 import { Icon } from "@/components/storefront/icon";
 export function Purchase({ id, name, price }: { id: string; name: string; price: string }) {
   const add = useBag((s) => s.add);
-  const inBag = useBag((s) => s.items.includes(id));
+  const inBag = useBag((s) => s.items.some((item) => item.id === id));
   const open = useShopUi((s) => s.open);
   const anchor = useRef<HTMLDivElement>(null);
   const [pastPurchase, setPastPurchase] = useState(false);
@@ -23,7 +23,7 @@ export function Purchase({ id, name, price }: { id: string; name: string; price:
     return () => observer.disconnect();
   }, []);
   function purchase() {
-    add(id);
+    if (!inBag) add(id);
     open("bag");
   }
   const action = inBag ? "View in bag" : "Add to bag";

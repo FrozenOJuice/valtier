@@ -1,5 +1,5 @@
 "use client";
-import { useShopUi, useWishlist } from "@/features/storefront/state";
+import { useBag, useShopUi, useWishlist } from "@/features/storefront/state";
 import { Icon } from "./icon";
 export function PanelButton({
   name,
@@ -8,16 +8,26 @@ export function PanelButton({
   name: "menu" | "search" | "wishlist" | "bag";
   label: string;
 }) {
+  const count = useBag((s) =>
+    name === "bag" ? s.items.reduce((sum, line) => sum + line.quantity, 0) : 0,
+  );
   const open = useShopUi((s) => s.open);
   return (
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={label}
+      aria-label={
+        count ? label + ", " + count + (count === 1 ? " timepiece" : " timepieces") : label
+      }
       className={`icon-button control-${name}`}
       onClick={() => open(name)}
     >
       <Icon name={name} />
+      {count > 0 && (
+        <span className="bag-count" aria-hidden="true">
+          {count}
+        </span>
+      )}
     </button>
   );
 }
