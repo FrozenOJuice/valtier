@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { BrandHeader } from "@/components/preview/brand-header";
 import { CollectionDemo } from "@/components/preview/collection-demo";
 import { ComponentsDemo } from "@/components/preview/components-demo";
 import { Palette } from "@/components/preview/palette";
 import { SectionNav } from "@/components/preview/section-nav";
+
+export const metadata: Metadata = {
+  title: "Design System — Valtier",
+  description:
+    "Valtier’s internal reference for brand foundations, interface components, and the Contour collection.",
+  robots: { index: false, follow: false },
+};
 
 function SectionTitle({
   label,

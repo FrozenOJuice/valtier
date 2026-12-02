@@ -1,20 +1,21 @@
 # Architecture
 
-| Location                            | Responsibility                                                                               |
-| ----------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/app/`                          | App Router metadata, local fonts, global CSS, root redirect and internal design-system route |
-| `src/styles/tokens.css`             | Tailwind theme, named colours, typography, spacing and motion tokens                         |
-| `src/components/ui/`                | Reusable native button and labelled text-field primitives                                    |
-| `src/components/preview/`           | Design-system navigation, artwork and interactive specimens                                  |
-| `src/data/contour.ts`               | Shared Contour specifications, currency, integer minor-unit price and stable variant IDs     |
-| `src/features/collection/`          | Zustand store for the active variant in this browser session                                 |
-| `public/brand/`, `public/products/` | Brand artwork and approved web-ready catalogue media                                         |
-| `tests/e2e/`                        | Desktop and phone Chromium flows against a production build                                  |
+| Location                                               | Responsibility                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `src/app/(storefront)/`                                | Public homepage, shared navigation and footer, route-specific layout and styles |
+| `src/app/design-system/`                               | Internal component preview, with its own navigation and noindex metadata        |
+| `src/app/layout.tsx`, `src/styles/tokens.css`          | Locally preloaded brand fonts and shared Tailwind theme                         |
+| `src/components/ui/`, `src/components/preview/`        | Reusable primitives and internal specimens                                      |
+| `src/components/storefront/`                           | Campaign, responsive images, navigation controls and native discovery dialog    |
+| `src/data/contour.ts`                                  | Specifications, currency, integer minor-unit price and stable finish IDs        |
+| `src/data/media/`                                      | Collection-indexed media registry and front, angle and dial view sets           |
+| `src/features/collection/`, `src/features/storefront/` | Preview selection, storefront panel state and local wishlist                    |
+| `tests/e2e/`                                           | Production browser flows for both routes                                        |
 
-Compose static sections as Server Components. Add a client boundary for clipboard access, selection, forms and dialog behaviour. Keep local interaction state with its owner. Subscribe to narrow slices of shared Zustand state. The variant selector and details specimen read the same catalogue, so prices and specifications stay consistent.
+Static content and homepage images render on the server. The storefront layout shares one native dialog between navigation, search, saved finishes, the bag explanation and dial inspection. Client controls subscribe to Zustand and receive only the display metadata they need. The search filters the four local collection/finish names. Wishlist IDs persist on the current device and are checked against the catalogue during hydration. Search terms, open panels and image selection are transient.
 
-Use React Hook Form with a Zod schema for the client-side email specimen. When commerce gains a backend, validate submissions and resolve prices from trusted catalogue data on the server. No environment variables or external services are required for Phase 1.
+The media adapter reads the supplied manifest once per collection. Components request semantic roles such as `hero-mobile` and `verdant.front`. To replace an image, update the corresponding manifest entry and file while retaining its ID. To add a collection, register its manifest under its own collection key. Entries carry intrinsic dimensions, a normalized focal point, alt text and production notes. Only browser-facing metadata goes to image components. Vitest verifies the manifest against the actual WebPs.
 
-The preview has noindex metadata. Hosting it at a public URL would make it accessible to anyone with the link. Set deployment access controls if private review is required.
+The campaign uses an art-directed picture element with Next-generated source sets. Other placements use Next Image. Real dimensions or explicit aspect ratios reserve space before download. Only the active campaign source loads eagerly at high priority.
 
-Vitest checks the catalogue contract. Playwright covers the root entry, anchors, clipboard, form feedback, variant selection, dialogs, accessibility and responsive bounds. See the [README](../README.md) for commands.
+The internal preview keeps its React Hook Form and Zod specimen. No backend, environment variables or accounts are required. Deployment access controls are needed for private review of the internal route. See the [README](../README.md) for validation commands.

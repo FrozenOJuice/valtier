@@ -1,0 +1,354 @@
+[
+  {
+    "path": "public/products/contour/ivory/contour-ivory-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Contour Ivory, front view with ivory textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_shot_of.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 150648,
+    "id": "ivory.front"
+  },
+  {
+    "path": "public/products/contour/ivory/contour-ivory-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1024,
+    "height": 1280,
+    "alt": "Contour Ivory angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_close_up.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 178838,
+    "id": "ivory.three-quarter"
+  },
+  {
+    "path": "public/products/contour/ivory/contour-ivory-dial-macro.webp",
+    "kind": "dial-macro",
+    "width": 530,
+    "height": 530,
+    "alt": "Close-up of the Contour Ivory dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_shot_of.png",
+    "status": "temporary-crop",
+    "note": "Native crop of the matching front render, not an independent high-resolution macro. No enlargement.",
+    "bytes": 94944,
+    "id": "ivory.dial-macro"
+  },
+  {
+    "path": "public/products/contour/midnight/contour-midnight-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Contour Midnight, front view with deep navy textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_detail_studio_product_shot_that_is.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 141868,
+    "id": "midnight.front"
+  },
+  {
+    "path": "public/products/contour/midnight/contour-midnight-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1121,
+    "height": 1402,
+    "alt": "Contour Midnight angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_end_product_photography_close_up_of.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 194548,
+    "id": "midnight.three-quarter"
+  },
+  {
+    "path": "public/products/contour/midnight/contour-midnight-dial-macro.webp",
+    "kind": "dial-macro",
+    "width": 530,
+    "height": 530,
+    "alt": "Close-up of the Contour Midnight dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_detail_studio_product_shot_that_is.png",
+    "status": "temporary-crop",
+    "note": "Native crop of the matching front render, not an independent high-resolution macro. No enlargement.",
+    "bytes": 90852,
+    "id": "midnight.dial-macro"
+  },
+  {
+    "path": "public/products/contour/graphite/contour-graphite-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Contour Graphite, front view with charcoal gray textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_hyper_realistic_high_detail_studio_product_phot.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 138346,
+    "id": "graphite.front"
+  },
+  {
+    "path": "public/products/contour/graphite/contour-graphite-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1024,
+    "height": 1280,
+    "alt": "Contour Graphite angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_end_watch_product_photograph_in_a_st.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 227396,
+    "id": "graphite.three-quarter"
+  },
+  {
+    "path": "public/products/contour/graphite/contour-graphite-dial-macro.webp",
+    "kind": "dial-macro",
+    "width": 530,
+    "height": 530,
+    "alt": "Close-up of the Contour Graphite dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_hyper_realistic_high_detail_studio_product_phot.png",
+    "status": "temporary-crop",
+    "note": "Native crop of the matching front render, not an independent high-resolution macro. No enlargement.",
+    "bytes": 88414,
+    "id": "graphite.dial-macro"
+  },
+  {
+    "path": "public/products/contour/verdant/contour-verdant-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Contour Verdant, front view with forest green textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_studio_product_shot_of_the_same_valtie.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 143252,
+    "id": "verdant.front"
+  },
+  {
+    "path": "public/products/contour/verdant/contour-verdant-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1121,
+    "height": 1402,
+    "alt": "Contour Verdant angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_detail_photorealistic_product_shot.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 212002,
+    "id": "verdant.three-quarter"
+  },
+  {
+    "path": "public/products/contour/verdant/contour-verdant-dial-macro.webp",
+    "kind": "dial-macro",
+    "width": 530,
+    "height": 530,
+    "alt": "Close-up of the Contour Verdant dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_studio_product_shot_of_the_same_valtie.png",
+    "status": "temporary-crop",
+    "note": "Native crop of the matching front render, not an independent high-resolution macro. No enlargement.",
+    "bytes": 91960,
+    "id": "verdant.dial-macro"
+  },
+  {
+    "path": "public/products/contour/shared/contour-side-profile.webp",
+    "kind": "side-profile",
+    "width": 764,
+    "height": 343,
+    "alt": "Side view of the Contour steel case and signed crown.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_professional_watch_product_photography.png",
+    "status": "temporary-crop",
+    "note": "Contact-sheet extraction; low resolution and incomplete bracelet framing. Replace with standalone 4:3 master.",
+    "bytes": 18554,
+    "id": "side-profile"
+  },
+  {
+    "path": "public/products/contour/shared/contour-caseback.webp",
+    "kind": "caseback",
+    "width": 766,
+    "height": 343,
+    "alt": "Illustrative view of the Contour exhibition caseback and automatic movement.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_professional_watch_product_photography.png",
+    "status": "temporary-crop",
+    "note": "Contact-sheet extraction; some engraved text is malformed. Do not present as verified engineering or production detail.",
+    "bytes": 67660,
+    "id": "caseback"
+  },
+  {
+    "path": "public/campaign/contour/contour-hero-desktop.webp",
+    "kind": "hero-desktop",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Contour Ivory in a warm neutral studio setting.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_product_photography_scene_a_crisp_pho.png",
+    "status": "selected-draft",
+    "note": "Standalone alternate product render selected for negative space; dial differs slightly from front view. Text overlays belong in the UI.",
+    "bytes": 150508,
+    "id": "hero-desktop"
+  },
+  {
+    "path": "public/campaign/contour/contour-hero-mobile.webp",
+    "kind": "hero-mobile",
+    "width": 819,
+    "height": 1024,
+    "alt": "Contour Ivory with a close view of its steel bracelet and ivory dial.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "source": "a_high_end_product_photography_scene_a_crisp_pho.png",
+    "status": "temporary-crop",
+    "note": "Responsive crop of desktop artwork; not independently art-directed.",
+    "bytes": 146794,
+    "id": "hero-mobile"
+  },
+  {
+    "path": "public/editorial/contour/contour-portrait.webp",
+    "kind": "lifestyle",
+    "width": 390,
+    "height": 222,
+    "alt": "Lifestyle portrait of a person wearing a Contour Ivory watch in warm architectural light.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "temporary-crop",
+    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "bytes": 17124,
+    "id": "portrait"
+  },
+  {
+    "path": "public/editorial/contour/contour-on-wrist.webp",
+    "kind": "lifestyle",
+    "width": 361,
+    "height": 222,
+    "alt": "Contour Midnight on a wrist beside a cream knit sleeve.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "temporary-crop",
+    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "bytes": 23786,
+    "id": "on-wrist"
+  },
+  {
+    "path": "public/editorial/contour/contour-still-life.webp",
+    "kind": "lifestyle",
+    "width": 373,
+    "height": 222,
+    "alt": "Contour Verdant resting on a leather book on a sunlit terrace.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "temporary-crop",
+    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "bytes": 22816,
+    "id": "still-life"
+  },
+  {
+    "path": "public/editorial/contour/contour-watchmaking.webp",
+    "kind": "craftsmanship",
+    "width": 390,
+    "height": 222,
+    "alt": "Illustrative close-up of a mechanical movement and watchmaking tools.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "temporary-crop",
+    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "bytes": 16746,
+    "id": "watchmaking"
+  },
+  {
+    "path": "public/editorial/contour/contour-crown-detail.webp",
+    "kind": "craftsmanship",
+    "width": 310,
+    "height": 310,
+    "alt": "Close-up of the ridged crown and polished edge of the Contour steel case.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_close_up.png",
+    "status": "temporary-crop",
+    "note": "Detail crop from the standalone Ivory three-quarter render.",
+    "bytes": 27830,
+    "id": "crown-detail"
+  },
+  {
+    "path": "public/editorial/contour/contour-bracelet-detail.webp",
+    "kind": "craftsmanship",
+    "width": 388,
+    "height": 291,
+    "alt": "Close-up of the satin-brushed integrated bracelet links.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_hyper_realistic_high_detail_studio_product_phot.png",
+    "status": "temporary-crop",
+    "note": "Detail crop from front render.",
+    "bytes": 18212,
+    "id": "bracelet-detail"
+  }
+]

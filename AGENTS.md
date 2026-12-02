@@ -1,6 +1,6 @@
 # Working on Valtier
 
-Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. The review surface lives at `/design-system`.
+Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. Review the storefront at `/` and the internal manual at `/design-system`.
 
 - Follow the [UI standards](docs/ui-standards.md) when changing typography, colours, responsive behaviour, focus or motion.
 - Follow the [architecture guide](docs/architecture.md) for route boundaries, reusable controls, shared client state, form validation and catalogue data.

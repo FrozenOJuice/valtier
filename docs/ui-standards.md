@@ -23,3 +23,9 @@ Use semantic headings, native links and buttons, persistent field labels and vis
 Native radio groups support arrow keys. Native modal dialogs contain focus, support Escape and restore focus to their trigger. Link validation errors to their input. Announce copy and form outcomes through a live region.
 
 Use 140 ms transitions for local feedback. The email example uses Motion for a short confirmation fade. Respect reduced-motion preferences in CSS and Motion. Keep browsing, reading and navigation immediate.
+
+## Storefront compositions
+
+The main campaign pairs live type with an unobstructed watch image. At phone widths the portrait source leads, followed by the headline and discovery action. Four dial views share scale and framing for comparison. Smaller editorial crops run as an inset photo essay with captions. The storefront has a shared header and footer; the internal manual retains its own navigation.
+
+Header links lead to named homepage sections. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.

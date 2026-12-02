@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("review the foundations and copy a colour", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/design-system");
   await expect(page).toHaveURL(/\/design-system$/);
   await expect(page.getByRole("heading", { name: "Time, refined." })).toBeVisible();
   await page.getByRole("button", { name: /Copy Bronze.*#918477/ }).click();

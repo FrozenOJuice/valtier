@@ -1,18 +1,30 @@
-import type { Metadata } from "next";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
-import "@fontsource-variable/inter/wght.css";
+import localFont from "next/font/local";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Design System — Valtier",
-  description:
-    "Valtier’s internal reference for brand foundations, interface components, and the Contour collection.",
-  robots: { index: false, follow: false },
-};
+const display = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--valtier-display",
+  adjustFontFallback: "Times New Roman",
+});
+const sans = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--valtier-sans",
+});
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" className={display.variable + " " + sans.variable}>
       <body>{children}</body>
     </html>
   );

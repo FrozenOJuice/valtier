@@ -8,8 +8,8 @@
   --color-rule: #cec6b9;
   --color-focus: #755731;
   --color-error: #8e352d;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-display: var(--valtier-display), Georgia, serif;
+  --font-sans: var(--valtier-sans), Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --spacing: 0.25rem;
   --text-meta: 0.75rem;

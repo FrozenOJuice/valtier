@@ -9,7 +9,7 @@ export const contour = {
     Movement: "Automatic",
     Crystal: "Sapphire",
     Caseback: "Exhibition",
-    Complication: "Date",
+    Complication: "Date at 3 o’clock",
     "Water resistance": "100 m",
   },
   variants: [

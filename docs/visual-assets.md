@@ -1,6 +1,6 @@
 # Visual asset brief
 
-The dark dial study in `public/brand/dial-study.webp` is original schematic brand artwork for the manual. Its geometry illustrates the editorial direction. Product photography awaits approved Contour geometry and finishes.
+The dark dial study in `public/brand/dial-study.webp` is original schematic brand artwork for the manual. Its geometry illustrates the editorial direction. The supplied front series defines the working geometry, including the approved date window at 3 o’clock. Web imagery is generated concept artwork.
 
 ## Shot list
 
@@ -21,3 +21,16 @@ Use diffused directional light, controlled highlights and a neutral colour refer
 - Export sRGB WebP or AVIF. Compare detail at 1× and 2× on an actual phone. A practical first target is 150–350 KB for catalogue views; let dial texture determine the final compression.
 - Record intrinsic dimensions, aspect ratio, focal point and alt text per view when wiring assets into the catalogue. Describe visible differences, for example “Contour Verdant, front view with green textured dial and integrated steel bracelet.”
 - Use Next Image with explicit dimensions or a reserved aspect ratio, responsive sizes and appropriate mobile crops. Prioritise only the principal image. Use empty alt text for decorative artwork whose meaning is already conveyed nearby.
+
+## Phase 3 placement and replacement list
+
+The [manifest](contour-asset-manifest.json) records the status, source and replacement note for each of the 22 assets. See the [source pack notes](../README-ASSETS.md) for provenance. Reference boards belong in documentation. Use the separate artwork files on the storefront.
+
+| Placement     | Current treatment                                                                                                                           | Final polish                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Campaign      | Split landscape composition and separate portrait source at 42 rem and below. The portrait focal point keeps the dial near the upper third. | Commission a dedicated mobile composition and align the alternate hero’s texture and lettering with the approved front series. Remove unapproved origin text baked into artwork.                      |
+| Collection    | Matched fronts in a fixed 4:5 frame. Angled views and dial crops open on demand.                                                            | Replace undersized masters, reconcile angular geometry and lettering, and acquire independent high-resolution macros.                                                                                 |
+| Craftsmanship | Graphite angled view, bracelet detail and Ivory dial crop.                                                                                  | Replace detail crops. Hold the side profile and caseback out of featured placements until framing and malformed engraving are corrected. Crown and movement studies remain available in the registry. |
+| Journal       | Three small lifestyle images paired with short captions.                                                                                    | Replace the contact-sheet crops with separately directed, high-resolution views and verify continuity with product fronts.                                                                            |
+
+Check the day/date aperture position, dial texture, logo, indices, bracelet links and crown against the approved front at every replacement. Update native dimensions, focal point, alt text, byte count, status and notes together. Keep the semantic asset ID stable. Never infer manufacturing origin from lettering in a render.

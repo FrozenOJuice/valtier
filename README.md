@@ -1,6 +1,6 @@
 # Valtier
 
-Phase 1 provides the local design system for Valtier, a fictional contemporary mechanical watchmaker.
+Valtier is a fictional contemporary mechanical watchmaker. Phase 3 introduces the Contour homepage and global navigation.
 
 ## Review locally
 
@@ -11,7 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open [the design system](http://localhost:3000/design-system). The root route also leads there. Select a colour to copy its hex value, inspect the type and spacing samples, and validate a sample email. Choose a Contour dial under Collection, then open **Preview details** under Components to see the shared selection. Refreshing restores Ivory. Email validation runs in the browser.
+Open the [storefront](http://localhost:3000/). Use **Discover Contour** to compare dials, open a watch to inspect its three views, or save a finish and reopen it from the wishlist. Search accepts a collection name or dial colour. Navigation leads to the material notes, journal and brand story. Purchasing is planned for a later phase.
+
+The [design system](http://localhost:3000/design-system) remains available for typography, colour, spacing and component review.
+
+### Visual review
+
+Full-page Chromium captures are available for [desktop](docs/review/phase-3/home-desktop.webp), [tablet](docs/review/phase-3/home-tablet.webp) and [mobile](docs/review/phase-3/home-mobile.webp).
 
 ## Validate
 
@@ -24,7 +30,7 @@ The check runs Prettier, ESLint, strict type checking, Vitest, the production bu
 
 ## Project notes
 
-- [Vision and Phase 1 scope](docs/vision.md)
+- [Vision and storefront scope](docs/vision.md)
 - [UI, accessibility and interaction standards](docs/ui-standards.md)
 - [Architecture and data ownership](docs/architecture.md)
 - [Development roadmap](docs/roadmap.md)
