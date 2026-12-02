@@ -45,3 +45,15 @@ The bag retains the `valtier-bag-preview` key. Version 1 migrates each Phase 5 I
 React Hook Form holds the guest draft in memory. Zod validates the active fields before advancing and the complete draft before confirmation. Only the step name enters browser history. Back and Forward restore reached steps while checkout is mounted. Reloading or leaving restarts the personal fields. The submit handler uses a synchronous guard, checks the bag again and serializes placement across tabs when the Web Locks API is available. Completing an order clears the bag and form.
 
 The tab’s session storage holds only the latest random fictional reference, unit count, delivery method code and total in cents. These fields support a confirmation refresh. The schema excludes names, email, addresses and payment data. Checkout uses local state throughout and has no submission endpoint, analytics integration or payment provider.
+
+## Editorial routes and content
+
+`/our-story` is a composed brand page. `/journal` uses the first record in `src/data/journal/articles.ts` as its lead essay and lists the rest in editorial order. `/journal/[slug]` generates one static route per record and returns 404 for unpublished slugs. The desktop navigation, mobile menu and footer share the same route definitions. The original homepage section IDs remain valid.
+
+To publish an essay, give it a stable slug, headline, section, publication date, description, registered collection and product ID, and related slugs. Choose an opening composition and supply its captioned media from the collection registry. Use chapters for the body, with optional inset photographs or a pull quote drawn from the text. One server-rendered layout supplies the reading order, publication line, article metadata, related links and product destination. Content can use any registered collection’s media. The integrity test checks editorial routes and product relationships.
+
+The standalone craftsmanship page passes short Journal link labels and URLs to the client explorer. Its current topic determines the reading link. The product-page explorer keeps its existing inspection flow. Article prose and metadata stay on the server.
+
+The mechanics essay describes conventional winding and regulation. The general mechanism was checked against [Seiko’s mechanical-watch explanation](https://www.seikowatches.com/jp-ja/customerservice/knowledge/mechanical) and [automatic winding instructions](https://www.seikowatches.com/instructions/html/SEIKO_4R35_4R36_D_EN/WMVESYwdvkxzuv). Model-specific figures and instructions do not apply to Contour.
+
+The dial essay uses stamping as a general example of how relief and colour can be set in separate operations. The technical reference is [Grand Seiko’s account of stamping and colouring a dial](https://www.grand-seiko.com/us-en/collections/evolution9/chronosje-2).

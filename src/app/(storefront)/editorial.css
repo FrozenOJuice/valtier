@@ -1,0 +1,575 @@
+.ed-frame {
+  width: min(100%, 88rem);
+  padding-inline: var(--shop-pad);
+  margin-inline: auto;
+}
+.editorial h1,
+.editorial h2,
+.editorial h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.editorial h1 {
+  font-size: clamp(3.7rem, 7.6vw, 8.5rem);
+  line-height: 0.97;
+}
+.editorial h2 {
+  font-size: clamp(2.55rem, 4.5vw, 5rem);
+  line-height: 1.03;
+}
+.editorial figure {
+  margin: 0;
+}
+.editorial img {
+  display: block;
+}
+.editorial figcaption,
+.editorial small,
+.publication-line,
+.ed-back {
+  font: 400 0.81rem/1.5 var(--font-sans);
+  color: var(--color-muted);
+}
+.editorial figcaption {
+  padding-top: 9px;
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.ed-link,
+.ed-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-underline-offset: 5px;
+}
+.ed-link {
+  font: 0.87rem/1.4 var(--font-sans);
+  text-decoration: underline;
+}
+.ed-link:hover,
+.ed-back:hover,
+.home-essay:hover,
+.watch-note h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.ed-deck {
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.6;
+}
+.journal-masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(26px, 3vw, 48px) 18px;
+  border-bottom: 2px solid var(--color-charcoal);
+}
+.journal-masthead h1 {
+  font-size: clamp(5.6rem, 10vw, 10rem);
+  line-height: 0.89;
+}
+.journal-masthead p {
+  max-width: 30ch;
+  margin: 0 0 3px;
+}
+.journal-feature-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.journal-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.35fr);
+  margin-block: 15px clamp(36px, 4.2vw, 68px);
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+.journal-feature-copy {
+  align-self: center;
+  padding: clamp(25px, 4.6vw, 76px);
+}
+.journal-feature .shop-kicker,
+.journal-feature .ed-deck,
+.opening-bench .article-cover p,
+.opening-bench .article-cover figcaption,
+.opening-bench .ed-back {
+  color: var(--color-limestone);
+}
+.journal-feature h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(3.5rem, 5.8vw, 6.2rem);
+}
+.journal-feature .ed-link {
+  margin-top: 19px;
+}
+.journal-feature-photo {
+  position: relative;
+  min-height: clamp(340px, 34vw, 535px);
+  display: block;
+  min-width: 0;
+}
+.journal-feature-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+.journal-feature :focus-visible,
+.opening-bench .ed-back:focus-visible,
+.study-reading:focus-visible {
+  outline-color: var(--color-ivory);
+  outline-offset: -2px;
+}
+.journal-contents {
+  display: grid;
+  grid-template-columns: 1fr 2.7fr;
+  gap: clamp(22px, 4vw, 64px);
+  padding-bottom: clamp(42px, 6vw, 86px);
+}
+.journal-contents h2,
+.reading-links h2 {
+  font-size: clamp(2.1rem, 3.3vw, 3.4rem);
+}
+.journal-contents article {
+  border-top: 1px solid var(--color-rule);
+}
+.journal-contents article:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.journal-contents article a {
+  display: grid;
+  grid-template-columns: clamp(100px, 11vw, 153px) minmax(0, 1fr) auto;
+  gap: clamp(15px, 2vw, 34px);
+  align-items: center;
+  padding-block: 20px;
+}
+.journal-contents img {
+  width: 100%;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+}
+.journal-contents h3 {
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  line-height: 1.05;
+  margin: 3px 0 7px;
+}
+.journal-contents article p {
+  max-width: 55ch;
+  font-size: 0.92rem;
+}
+.journal-contents i,
+.reading-links i {
+  font-style: normal;
+  font-size: 1.3rem;
+}
+.journal-contents a:hover h3,
+.reading-links a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.story-cover {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-limestone);
+}
+.story-cover picture img {
+  width: 100%;
+  height: min(36vw, 610px);
+  object-fit: cover;
+  object-position: 50% 0% !important;
+}
+.story-cover-type {
+  position: absolute;
+  left: max(var(--shop-pad), calc((100% - 80rem) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 44%;
+}
+.story-cover-type h1 {
+  font-size: clamp(3rem, 6.35vw, 7.2rem);
+  margin-top: 14px;
+}
+.story-cover-type .shop-kicker {
+  color: var(--color-charcoal);
+}
+.story-letter,
+.story-ending,
+.story-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(28px, 7vw, 120px);
+  padding-block: clamp(48px, 6.5vw, 100px);
+}
+.story-letter .letter-lead {
+  font: 400 clamp(2.15rem, 3.5vw, 3.9rem)/1.12 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+  margin-bottom: 21px;
+}
+.story-page section p:not(.letter-lead) {
+  max-width: 58ch;
+  line-height: 1.75;
+}
+.story-material {
+  background: #e7e1d7;
+}
+.story-spread {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+}
+.story-spread figure {
+  max-width: 34rem;
+}
+.story-spread img {
+  width: 100%;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+}
+.story-spread p,
+.story-ending p {
+  margin-top: 16px;
+}
+.story-page .ed-link {
+  margin-top: 17px;
+}
+.story-ending {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  align-items: center;
+}
+.story-ending figure {
+  max-width: 373px;
+  justify-self: end;
+}
+.story-signoff {
+  padding-bottom: clamp(34px, 4vw, 62px);
+}
+.story-signoff a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-block: 1px solid var(--color-bronze);
+  padding-block: 18px;
+  font: 400 clamp(1.8rem, 3.1vw, 3rem)/1.1 var(--font-display);
+}
+.article-cover {
+  padding: 8px 0 clamp(24px, 3.4vw, 52px);
+  border-bottom: 1px solid var(--color-rule);
+}
+.article-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5.3vw, 88px);
+  padding-top: 12px;
+}
+.article-heading h1 {
+  margin: 15px 0 20px;
+}
+.publication-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 22px;
+}
+.publication-line time {
+  border-left: 1px solid currentColor;
+  padding-left: 16px;
+}
+.article-plates img {
+  width: 100%;
+  object-fit: cover;
+}
+.opening-portrait .article-plates {
+  grid-column: 1;
+  grid-row: 1;
+}
+.opening-portrait .article-heading {
+  grid-column: 2;
+  grid-row: 1;
+}
+.opening-portrait .article-plates img {
+  aspect-ratio: 1.14;
+}
+.opening-pair .article-opening {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+.opening-pair .article-plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.opening-pair .article-plates figure + figure {
+  margin-top: clamp(30px, 7vw, 120px);
+}
+.opening-pair .article-plates img {
+  aspect-ratio: 1;
+}
+.opening-bench .article-cover {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+.opening-bench .article-opening {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  padding-block: 18px;
+}
+.opening-bench .article-heading h1 {
+  font-size: clamp(3.35rem, 6.2vw, 6.6rem);
+}
+.opening-bench .article-plates {
+  width: min(100%, 390px);
+  justify-self: end;
+}
+.opening-wide .article-opening {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+}
+.opening-wide .article-plates img {
+  aspect-ratio: 1.65;
+  object-position: 50% 73% !important;
+}
+.article-body {
+  max-width: 74rem;
+  padding-block: clamp(28px, 4vw, 60px);
+}
+.article-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.86fr);
+  gap: clamp(28px, 6vw, 100px);
+  align-items: center;
+  padding-block: clamp(16px, 2.5vw, 38px);
+}
+.chapter-text {
+  max-width: 61ch;
+}
+.chapter-text h2 {
+  font-size: clamp(2.35rem, 3.6vw, 3.8rem);
+  margin-bottom: 16px;
+}
+.chapter-text p {
+  line-height: 1.78;
+  text-wrap: pretty;
+  color: var(--color-charcoal);
+}
+.chapter-text p + p {
+  margin-top: 14px;
+}
+.margin-plate {
+  width: min(100%, 340px);
+  align-self: center;
+}
+.margin-plate img {
+  width: 100%;
+}
+.margin-quote {
+  border-top: 1px solid var(--color-bronze);
+  padding-top: 19px;
+}
+.margin-quote p {
+  font: italic 400 clamp(1.9rem, 2.8vw, 3.1rem)/1.13 var(--font-display);
+  color: var(--color-charcoal);
+}
+.article-end {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(26px, 3vw, 50px) clamp(42px, 5vw, 80px);
+  border-top: 1px solid var(--color-rule);
+}
+.watch-note {
+  display: flex;
+  align-items: start;
+  gap: 18px;
+}
+.watch-note img {
+  width: clamp(65px, 6vw, 86px);
+  height: auto;
+}
+.watch-note h2 {
+  font-size: clamp(1.8rem, 2.4vw, 2.7rem);
+  margin-block: 6px 2px;
+}
+.watch-note h2 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.reading-links h2 {
+  margin-bottom: 12px;
+}
+.reading-links li {
+  border-top: 1px solid var(--color-rule);
+}
+.reading-links a {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  padding-block: 14px;
+}
+.reading-links a span {
+  font: 400 clamp(1.55rem, 2.1vw, 2.25rem)/1.1 var(--font-display);
+}
+.study-reading {
+  color: var(--color-ivory);
+  align-self: start;
+  margin-top: 8px;
+}
+.journal-images figure {
+  position: relative;
+}
+.home-essay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 52rem) {
+  .journal-feature-copy {
+    padding: 25px;
+  }
+  .journal-feature h2 {
+    font-size: 3.35rem;
+  }
+  .article-opening {
+    gap: 24px;
+  }
+  .reading-links a {
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+  }
+  .reading-links a small {
+    grid-column: 1/-1;
+  }
+  .ed-frame {
+    padding-inline: var(--shop-pad);
+  }
+}
+@media (max-width: 45rem) {
+  .journal-masthead {
+    display: block;
+  }
+  .journal-masthead p {
+    margin: 12px 0 0;
+    max-width: 38ch;
+  }
+  .journal-feature,
+  .journal-contents,
+  .article-opening,
+  .opening-wide .article-opening,
+  .opening-pair .article-opening,
+  .opening-bench .article-opening,
+  .story-letter,
+  .story-spread,
+  .story-ending,
+  .article-end,
+  .article-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journal-feature-photo {
+    min-height: 0;
+    aspect-ratio: 1.65;
+    grid-row: 1;
+  }
+  .journal-feature-photo img {
+    height: 100%;
+    max-height: none;
+  }
+  .journal-feature .ed-link {
+    margin-top: 10px;
+  }
+  .journal-contents article a {
+    grid-template-columns: clamp(65px, 20vw, 105px) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .journal-contents article p {
+    display: none;
+  }
+  .cover-break {
+    display: none;
+  }
+  .story-cover {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .story-cover-type {
+    position: static;
+    transform: none;
+    max-width: none;
+    padding: 25px var(--shop-pad);
+    background: var(--color-ivory);
+  }
+  .story-cover-type h1 {
+    font-size: clamp(3.7rem, 12vw, 5.3rem);
+    margin: 8px 0 0;
+  }
+  .story-cover picture img {
+    object-position: 50% 42% !important;
+    height: auto;
+    aspect-ratio: 1.65;
+  }
+  .story-letter,
+  .story-spread,
+  .story-ending {
+    gap: 19px;
+    padding-block: 36px;
+  }
+  .story-ending figure {
+    justify-self: start;
+  }
+  .article-chapter {
+    gap: 22px;
+    padding-block: 20px;
+  }
+  .article-heading h1 {
+    font-size: clamp(3.3rem, 11vw, 4.4rem);
+    margin: 9px 0 14px;
+  }
+  .publication-line {
+    margin-top: 12px;
+  }
+  .opening-portrait .article-heading,
+  .opening-portrait .article-plates {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .article-plates img,
+  .opening-portrait .article-plates img {
+    aspect-ratio: 1.35;
+  }
+  .opening-bench .article-plates {
+    justify-self: start;
+  }
+  .opening-bench .article-plates img {
+    aspect-ratio: auto;
+  }
+  .opening-wide .article-plates img {
+    aspect-ratio: 1.65;
+  }
+  .opening-pair .article-plates img {
+    aspect-ratio: 1;
+  }
+  .margin-plate {
+    max-width: 85%;
+  }
+  .margin-quote {
+    max-width: 29ch;
+    margin-left: 10%;
+  }
+  .article-body {
+    padding-block: 16px 28px;
+  }
+  .article-end {
+    gap: 26px;
+  }
+}

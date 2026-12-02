@@ -28,7 +28,7 @@ Use 140 ms transitions for local feedback. The email example uses Motion for a s
 
 The main campaign pairs live type with an unobstructed watch image. At phone widths the portrait source leads, followed by the headline and discovery action. Four dial views share scale and framing for comparison. Smaller editorial crops run as an inset photo essay with captions. The storefront has a shared header and footer; the internal manual retains its own navigation.
 
-The sticky header links to Timepieces, Craftsmanship and the named homepage sections. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.
+The sticky header links to Timepieces, Craftsmanship, Journal and Our Story. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.
 
 ## Catalogue and collections
 
@@ -51,3 +51,11 @@ Use a separate line for each finish with its image, reference, quantity, unit pr
 Keep checkout labels visible, associate inline errors with their fields and focus the first invalid control. Each step has a named heading, a current-step indicator and a route back to completed steps. Use native autofill tokens for contact and Canadian shipping fields. Ask visitors to use fictional details. The demo payment selection collects no credentials.
 
 Show CAD values with two decimals in transaction summaries. Keep subtotal, delivery, demo tax and total in reading order. Place the final submission action directly beneath the total. On narrow screens the summary follows the form in a single column.
+
+## Editorial pages
+
+Use the display serif for headlines and pull quotes, and the existing sans serif for article text and photographic captions. Keep body paragraphs within a comfortable reading measure. The story cover uses the upper part of the landscape campaign and keeps its title in the negative space to the left of the dial. Phones use the matched Ivory front, with the title on its own ivory surface above the image.
+
+Choose the opening to suit the subject. A portrait shows the complete design, paired dial crops support comparison, and a small bench study gives the mechanical essay a quieter opening. Keep temporary macro crops within their useful scale. Captions explain what to look for. A pull quote repeats an excerpt visually and is hidden from assistive technology so the passage is read once.
+
+Give each article one headline, a publication line, chapter headings, related reading and a named link to its timepiece. Navigation and explanatory material remain available without animation or hover. Keep the enlarged study buttons and equivalent text controls in the craftsmanship guide.

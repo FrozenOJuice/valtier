@@ -115,6 +115,7 @@ test("legacy bag migration, wishlist transfers, removal and synchronized counts"
     .getByRole("navigation", { name: "Your selections" })
     .getByRole("link", { name: "Wishlist" })
     .click();
+  await expect(page).toHaveURL(/\/wishlist$/);
   await page.reload();
   await expect(page.getByRole("link", { name: "Contour Ivory", exact: true })).toHaveAttribute(
     "href",

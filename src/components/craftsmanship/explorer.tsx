@@ -1,13 +1,21 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import type { CraftStudy } from "@/data/craftsmanship";
 import { imageProps } from "@/components/storefront/media-image";
 
-export function CraftExplorer({ studies }: { studies: CraftStudy[] }) {
+export function CraftExplorer({
+  studies,
+  readings,
+}: {
+  studies: CraftStudy[];
+  readings?: Record<string, { title: string; href: string }>;
+}) {
   const [scene, setScene] = useState(0);
   const [annotation, setAnnotation] = useState(0);
   const study = studies[scene]!;
+  const reading = readings?.[study.topic];
   const point = study.points[annotation]!;
   return (
     <div className="craft-explorer">
@@ -73,6 +81,11 @@ export function CraftExplorer({ studies }: { studies: CraftStudy[] }) {
           <p className="annotation-detail" aria-live="polite">
             {point.text}
           </p>
+          {reading && (
+            <Link className="ed-link study-reading" href={reading.href}>
+              Journal · {reading.title} <span aria-hidden="true">↗</span>
+            </Link>
+          )}
         </div>
       </div>
     </div>

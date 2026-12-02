@@ -4,6 +4,7 @@ import { Campaign } from "@/components/storefront/campaign";
 import { AssetImage } from "@/components/storefront/media-image";
 import { ProductCard } from "@/components/catalogue/product-card";
 import { collectionImage } from "@/data/media";
+import { articles, articlePath } from "@/data/journal/articles";
 import { contourCollection } from "@/data/catalogue";
 
 const description =
@@ -19,23 +20,6 @@ export const metadata: Metadata = {
     locale: "en_CA",
   },
 };
-const journal = [
-  {
-    id: "crown-detail",
-    title: "The signed crown",
-    text: "Fine ridges catch the light along the edge of the steel case.",
-  },
-  {
-    id: "bracelet-detail",
-    title: "A study in brushed steel",
-    text: "A satin finish follows the grain of each articulated link.",
-  },
-  {
-    id: "still-life",
-    title: "Verdant at rest",
-    text: "Forest green, worn leather and the long shadows of the terrace.",
-  },
-];
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
@@ -138,16 +122,23 @@ export default function Home() {
       >
         <p className="shop-kicker">Journal</p>
         <h2 id="journal-title">Material studies</h2>
+        <Link className="underlink" href="/journal">
+          Visit the Journal
+        </Link>
         <div className="journal-images">
-          {journal.map((item) => (
-            <figure key={item.id}>
+          {articles.slice(1, 4).map((item) => (
+            <figure key={item.slug}>
               <AssetImage
-                asset={collectionImage("contour", item.id)}
+                asset={item.thumbnail ?? item.cover.image}
                 sizes="(max-width: 42rem) 87vw, (max-width: 68rem) 29vw, 375px"
               />
               <figcaption>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <h3>
+                  <Link className="home-essay" href={articlePath(item.slug)}>
+                    {item.title}
+                  </Link>
+                </h3>
+                <p>{item.description}</p>
               </figcaption>
             </figure>
           ))}
@@ -169,6 +160,9 @@ export default function Home() {
             measured proportion and a bracelet that follows the wrist give Contour its
             character.
           </p>
+          <Link className="underlink" href="/our-story">
+            Read our story
+          </Link>
         </div>
       </section>
     </main>

@@ -21,9 +21,21 @@ Open the [shopping bag](http://localhost:3000/bag) to change quantities or move 
 
 The demo includes standard Canadian delivery or CAD $25 express delivery. A fictional flat 5% tax applies to merchandise plus delivery, rounded to the nearest cent. One Contour with standard delivery totals CAD $3,622.50. The confirmation displays a fictional reference. Contact and shipping details stay in form memory. Payment uses a fixed demo method with no credential fields.
 
+Read [Our Story](http://localhost:3000/our-story) for the design intention behind Contour. The [Journal](http://localhost:3000/journal) collects four essays on the silhouette, dial, movement and bracelet. Each essay leads to two related readings and a featured finish. On the [craftsmanship guide](http://localhost:3000/craftsmanship), selecting a study also selects a relevant essay.
+
 The [design system](http://localhost:3000/design-system) remains available for typography, colour, spacing and component review.
 
 ### Visual review
+
+| Phase 7 page                      | Desktop · 1440 px                                         | Tablet · 820 px                                         | Mobile · 390 px                                         |
+| --------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| Our Story                         | [Desktop](docs/review/phase-7/story-desktop.webp)         | [Tablet](docs/review/phase-7/story-tablet.webp)         | [Mobile](docs/review/phase-7/story-mobile.webp)         |
+| Journal                           | [Desktop](docs/review/phase-7/journal-desktop.webp)       | [Tablet](docs/review/phase-7/journal-tablet.webp)       | [Mobile](docs/review/phase-7/journal-mobile.webp)       |
+| The design of Contour             | [Desktop](docs/review/phase-7/design-desktop.webp)        | [Tablet](docs/review/phase-7/design-tablet.webp)        | [Mobile](docs/review/phase-7/design-mobile.webp)        |
+| The art of dial finishing         | [Desktop](docs/review/phase-7/dial-desktop.webp)          | [Tablet](docs/review/phase-7/dial-tablet.webp)          | [Mobile](docs/review/phase-7/dial-mobile.webp)          |
+| Understanding automatic movements | [Desktop](docs/review/phase-7/movement-desktop.webp)      | [Tablet](docs/review/phase-7/movement-tablet.webp)      | [Mobile](docs/review/phase-7/movement-mobile.webp)      |
+| The integrated bracelet           | [Desktop](docs/review/phase-7/bracelet-desktop.webp)      | [Tablet](docs/review/phase-7/bracelet-tablet.webp)      | [Mobile](docs/review/phase-7/bracelet-mobile.webp)      |
+| Craftsmanship                     | [Desktop](docs/review/phase-7/craftsmanship-desktop.webp) | [Tablet](docs/review/phase-7/craftsmanship-tablet.webp) | [Mobile](docs/review/phase-7/craftsmanship-mobile.webp) |
 
 | Phase 6 page | Desktop · 1440 px                                        | Tablet · 820 px                                        | Mobile · 390 px                                        |
 | ------------ | -------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
