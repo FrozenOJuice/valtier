@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import type { MediaImage } from "@/data/media";
+import { siteOrigin } from "./deployment";
 
-function configuredOrigin(value: string | undefined) {
-  if (!value) return undefined;
-  const url = new URL(value);
-  if (!["https:", "http:"].includes(url.protocol) || url.origin + "/" !== url.href)
-    throw new Error(
-      "SITE_URL must be an HTTP(S) origin without credentials, path, query or fragment.",
-    );
-  return url;
-}
-export const siteOrigin = configuredOrigin(process.env.SITE_URL);
+export { siteOrigin };
+
 export function pageMetadata(
   path: string,
   title: string,

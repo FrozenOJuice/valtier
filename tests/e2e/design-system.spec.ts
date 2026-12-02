@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { showDesignSystem } from "../../src/lib/deployment";
+
+test.skip(!showDesignSystem, "Component specimens run in local review builds.");
 
 test("review the foundations and copy a colour", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

@@ -1,88 +1,53 @@
 # Valtier
 
-Valtier is a fictional contemporary mechanical watchmaker. Explore the Contour collection, inspect its construction and complete a simulated guest order in Canadian dollars.
+Valtier is a frontend portfolio project for a fictional luxury watchmaker. Its first collection, Contour, follows one 39 mm automatic watch through four dial finishes. Visitors can compare them, inspect the construction and complete a simulated Canadian guest order. The watch imagery is AI-generated. Checkout uses fictional details and a demo payment method.
 
-See the [Phase 8C engineering audit and measurements](docs/review/engineering-quality.md) and the [Phase 8A storefront walkthrough and screenshots](docs/review/final-audit.md). The [Phase 8B photography checklist](docs/visual-assets.md#prioritized-production-checklist) remains open.
+![Valtier's desktop homepage with the Contour Ivory watch beside the campaign headline](docs/portfolio/campaign.webp)
 
-## Review locally
+[Portfolio case study](docs/portfolio/case-study.md) · [Release and rollback guide](docs/deployment.md)
 
-Use Node.js 22.13 or later and npm. From the repository root, run:
+## Inside the storefront
+
+- **Discovery.** Search by name or dial colour, filter and sort the catalogue, then share the resulting URL. Each finish has a dedicated product page with its reference, CAD price, fullscreen gallery and technical specifications. [Phone product view](docs/portfolio/verdant.webp)
+- **Craftsmanship.** Six annotated photographic studies explain the dial, crystal, case, bracelet, crown and movement. Each numbered point has a corresponding text control. A reader can continue from a detail into the relevant Journal essay. [Explore the dial](docs/portfolio/construction.webp)
+- **Editorial.** The Journal uses a shared reading layout with different openings. In the dial-finishing essay, Ivory and Midnight sit side by side so the reader can compare how light reveals the same texture. [Tablet article](docs/portfolio/journal.webp)
+- **Shopping.** The bag and wishlist survive a reload. Guest checkout supports address validation, delivery choice, review and a fictional receipt. Contact and address fields stay in memory. [Bag on tablet](docs/review/phase-8a/selected-tablet.webp) · [Order review on phone](docs/review/phase-8a/order-review-mobile.webp)
+
+## Frontend architecture
+
+| Concern                | Implementation                                                                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Routes and content     | Next.js App Router and strict TypeScript. Server components render the product and editorial content from typed local records.                                                                                     |
+| Photography and layout | A collection manifest carries each image’s dimensions, crop focus and description. Responsive images, local Instrument Serif and Inter, and shared Tailwind CSS tokens carry the visual system across breakpoints. |
+| Interactions           | Client components handle the gallery, annotations and drawers. Motion and CSS transitions respect reduced-motion settings. The shared layout loads drawer code when a shopper opens a panel.                       |
+| Commerce               | Zustand holds bag and wishlist selections. React Hook Form and Zod manage the guest form. Integer-cent pricing keeps the bag, review and receipt in agreement.                                                     |
+
+The project runs without a commerce backend, API credentials or a payment provider. [Architecture and data ownership](docs/architecture.md)
+
+## Performance and testing
+
+On the Phase 8C **local production builds**, median mobile Lighthouse performance was **97** for Home, **96** for Timepieces and **97** for Contour Ivory. All three desktop medians were **100**. The populated checkout’s mobile layout shift fell from **0.328 to 0.000**. Our Story measured **94** on mobile. These are lab measurements with simulated throttling. [Conditions and route-by-route measurements](docs/review/engineering-quality.md)
+
+Vitest covers catalogue data, image records, prices and deployment settings. Playwright exercises real browser navigation, keyboard focus, axe accessibility checks and the journey from discovery to receipt, including checks for guest data in requests and browser storage. In Phase 8D, 24 unit tests and 70 desktop and mobile Chromium checks passed. A separate production rehearsal passed 20 release checks across Chromium, Firefox and WebKit. [Release verification](docs/deployment.md#local-verification)
+
+## Run locally
+
+Use Node.js 26.x and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the [storefront](http://localhost:3000/). Use **Discover Contour** to visit the collection, open a watch to inspect its three views, or save a finish and reopen it from the wishlist. Search accepts a collection name or dial colour. From a product page, add the selected finish to the bag. The header shows total quantity. The preview links to the full bag and checkout.
-
-Browse [Timepieces](http://localhost:3000/timepieces) or [Contour](http://localhost:3000/collections/contour). Select a dial colour, type a search, or sort by name. The URL follows the view, including on reload and browser history navigation. Try [blue dials](http://localhost:3000/timepieces?q=blue).
-
-Open [Contour Ivory](http://localhost:3000/timepieces/contour-ivory), switch dial colours, and select a thumbnail. Open the fullscreen gallery to zoom and pan. Visit [Craftsmanship](http://localhost:3000/craftsmanship) to explore six studies using the numbered points or their text labels.
-
-Open the [shopping bag](http://localhost:3000/bag) to change quantities or move a finish to the [wishlist](http://localhost:3000/wishlist). Bag and wishlist selections survive reloads. At [checkout](http://localhost:3000/checkout), use fictional details such as Avery Sample, `avery@example.test`, 24 Sample Lane, Calgary, AB, T2P 1A1. Choose a delivery method, select demo payment and review the total before placing the order. Reloading an unfinished checkout clears its contact and address fields.
-
-The demo includes standard Canadian delivery or CAD $25 express delivery. A fictional flat 5% tax applies to merchandise plus delivery, rounded to the nearest cent. One Contour with standard delivery totals CAD $3,622.50. The confirmation displays a fictional reference. Contact and shipping details stay in form memory. Payment uses a fixed demo method with no credential fields.
-
-Read [Our Story](http://localhost:3000/our-story) for the design intention behind Contour. The [Journal](http://localhost:3000/journal) collects four essays on the silhouette, dial, movement and bracelet. Each essay leads to two related readings and a featured finish. On the [craftsmanship guide](http://localhost:3000/craftsmanship), selecting a study also selects a relevant essay.
-
-The [design system](http://localhost:3000/design-system) remains available for typography, colour, spacing and component review.
-
-### Visual review
-
-| Phase 7 page                      | Desktop · 1440 px                                         | Tablet · 820 px                                         | Mobile · 390 px                                         |
-| --------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
-| Our Story                         | [Desktop](docs/review/phase-7/story-desktop.webp)         | [Tablet](docs/review/phase-7/story-tablet.webp)         | [Mobile](docs/review/phase-7/story-mobile.webp)         |
-| Journal                           | [Desktop](docs/review/phase-7/journal-desktop.webp)       | [Tablet](docs/review/phase-7/journal-tablet.webp)       | [Mobile](docs/review/phase-7/journal-mobile.webp)       |
-| The design of Contour             | [Desktop](docs/review/phase-7/design-desktop.webp)        | [Tablet](docs/review/phase-7/design-tablet.webp)        | [Mobile](docs/review/phase-7/design-mobile.webp)        |
-| The art of dial finishing         | [Desktop](docs/review/phase-7/dial-desktop.webp)          | [Tablet](docs/review/phase-7/dial-tablet.webp)          | [Mobile](docs/review/phase-7/dial-mobile.webp)          |
-| Understanding automatic movements | [Desktop](docs/review/phase-7/movement-desktop.webp)      | [Tablet](docs/review/phase-7/movement-tablet.webp)      | [Mobile](docs/review/phase-7/movement-mobile.webp)      |
-| The integrated bracelet           | [Desktop](docs/review/phase-7/bracelet-desktop.webp)      | [Tablet](docs/review/phase-7/bracelet-tablet.webp)      | [Mobile](docs/review/phase-7/bracelet-mobile.webp)      |
-| Craftsmanship                     | [Desktop](docs/review/phase-7/craftsmanship-desktop.webp) | [Tablet](docs/review/phase-7/craftsmanship-tablet.webp) | [Mobile](docs/review/phase-7/craftsmanship-mobile.webp) |
-
-| Phase 6 page | Desktop · 1440 px                                        | Tablet · 820 px                                        | Mobile · 390 px                                        |
-| ------------ | -------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| Shopping bag | [Desktop](docs/review/phase-6/bag-desktop.webp)          | [Tablet](docs/review/phase-6/bag-tablet.webp)          | [Mobile](docs/review/phase-6/bag-mobile.webp)          |
-| Wishlist     | [Desktop](docs/review/phase-6/wishlist-desktop.webp)     | [Tablet](docs/review/phase-6/wishlist-tablet.webp)     | [Mobile](docs/review/phase-6/wishlist-mobile.webp)     |
-| Order review | [Desktop](docs/review/phase-6/review-desktop.webp)       | [Tablet](docs/review/phase-6/review-tablet.webp)       | [Mobile](docs/review/phase-6/review-mobile.webp)       |
-| Confirmation | [Desktop](docs/review/phase-6/confirmation-desktop.webp) | [Tablet](docs/review/phase-6/confirmation-tablet.webp) | [Mobile](docs/review/phase-6/confirmation-mobile.webp) |
-
-The [shipping address capture](docs/review/phase-6/address-tablet.webp) shows the tablet form and order summary together.
-
-| Phase 5 page  | Desktop                                                   | Tablet                                                  | Mobile                                                  |
-| ------------- | --------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
-| Contour Ivory | [1440 px](docs/review/phase-5/product-desktop.webp)       | [820 px](docs/review/phase-5/product-tablet.webp)       | [390 px](docs/review/phase-5/product-mobile.webp)       |
-| Craftsmanship | [1440 px](docs/review/phase-5/craftsmanship-desktop.webp) | [820 px](docs/review/phase-5/craftsmanship-tablet.webp) | [390 px](docs/review/phase-5/craftsmanship-mobile.webp) |
-
-Additional interaction captures show the [fullscreen dial gallery](docs/review/phase-5/gallery-desktop.webp) and the [mobile purchase bar](docs/review/phase-5/purchase-mobile.webp).
-
-Historical Phase 3 homepage captures are available for [desktop](docs/review/phase-3/home-desktop.webp), [tablet](docs/review/phase-3/home-tablet.webp) and [mobile](docs/review/phase-3/home-mobile.webp).
-
-| Phase 4 page | Desktop                                                | Tablet                                               | Mobile                                               |
-| ------------ | ------------------------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------- |
-| Timepieces   | [1440 px](docs/review/phase-4/timepieces-desktop.webp) | [820 px](docs/review/phase-4/timepieces-tablet.webp) | [390 px](docs/review/phase-4/timepieces-mobile.webp) |
-| Contour      | [1440 px](docs/review/phase-4/contour-desktop.webp)    | [820 px](docs/review/phase-4/contour-tablet.webp)    | [390 px](docs/review/phase-4/contour-mobile.webp)    |
-
-## Validate
+Open the [storefront](http://localhost:3000/) or [local design system](http://localhost:3000/design-system). To try checkout, choose Midnight, add it to the bag, set the quantity to two and use fictional Canadian contact and address details. Express delivery brings the demo total to CAD $7,271.25.
 
 ```sh
 npx playwright install chromium
 npm run check
 ```
 
-The check runs Prettier, ESLint, strict type checking, Vitest, the production build and Playwright. Browser tests start a production server on loopback port 3117. Run `npm run format` to apply formatting. After a build, `npm run start` serves the production preview.
+The check runs Prettier, ESLint, strict TypeScript, Vitest, the production build and desktop and mobile Chromium tests. After the build, install the additional engines with `npx playwright install firefox webkit` and run `npm run test:cross-browser`. Playwright starts its own local production server on port 3117.
 
-## Project notes
+## Release status
 
-- [Vision and storefront scope](docs/vision.md)
-- [UI, accessibility and interaction standards](docs/ui-standards.md)
-- [Architecture and data ownership](docs/architecture.md)
-- [Development roadmap](docs/roadmap.md)
-- [Visual asset and photography brief](docs/visual-assets.md)
-
-## Production configuration
-
-Set `SITE_URL` to the canonical HTTPS origin for the public build and server. Leave it unset for private previews. The configured build publishes absolute canonicals, share images, `/sitemap.xml` and `/robots.txt`. A preview opts out of indexing. See [.env.example](.env.example).
-
-Use a Next.js Node server or compatible host with the image optimizer and Sharp available. Preserve cache keys for responsive image width, quality and negotiated format. Replace a photograph under a new filename while keeping its semantic asset ID stable. The [engineering audit](docs/review/engineering-quality.md) includes cache behaviour, security headers and the repeatable Lighthouse procedure.
-
-For additional browser coverage, install Firefox and WebKit with `npx playwright install firefox webkit`, build the project, then run `npm run test:cross-browser`. The default `npm run check` includes desktop and mobile Chromium.
+Prepared for Vercel. The production domain and release approval are pending. Physical-device and live screen-reader checks remain open, together with the people-free photography replacements. [Release procedure](docs/deployment.md) · [Photography checklist](docs/visual-assets.md#prioritized-production-checklist) · [Storefront audit](docs/review/final-audit.md)

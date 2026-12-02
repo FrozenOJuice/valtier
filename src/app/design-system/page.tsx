@@ -1,4 +1,6 @@
 import "./preview.css";
+import { notFound } from "next/navigation";
+import { showDesignSystem } from "@/lib/deployment";
 import type { Metadata } from "next";
 import { BrandHeader } from "@/components/preview/brand-header";
 import { CollectionDemo } from "@/components/preview/collection-demo";
@@ -31,6 +33,7 @@ function SectionTitle({
   );
 }
 export default function DesignSystem() {
+  if (!showDesignSystem) notFound();
   return (
     <>
       <a href="#foundations" className="skip-link">

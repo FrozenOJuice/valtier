@@ -1,6 +1,6 @@
 # Visual asset brief
 
-The supplied front series sets the working Contour geometry. Preserve the 39 mm case, integrated bracelet, applied indices and date window at **3 o’clock** in every view. The current web photographs are generated concept artwork. The internal manual uses a separate schematic at `public/brand/dial-study.webp`.
+The supplied front series sets the working Contour geometry. Preserve the 39 mm case, integrated bracelet, applied indices and date window at **3 o’clock** in every view. The current web photographs are generated concept artwork. The internal manual uses a separate schematic at `src/app/design-system/dial-study.webp`.
 
 ## Permanent people-free photography standard
 

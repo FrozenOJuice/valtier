@@ -20,7 +20,7 @@ The media adapter reads the supplied manifest once per collection. Components re
 
 The campaign uses an art-directed picture element with Next-generated source sets. Other placements use Next Image. Real dimensions or explicit aspect ratios reserve space before download. The homepage prioritises the active campaign source. Product pages prioritise the selected gallery photograph.
 
-The internal preview keeps its React Hook Form and Zod specimen. No backend, environment variables or accounts are required. Deployment access controls are needed for private review of the internal route. See the [README](../README.md) for validation commands.
+The internal preview keeps its React Hook Form and Zod specimen. No backend, environment variables or accounts are required. The design manual and its schematic are for local review. Hosted builds return HTTP 404 on its route. See the [README](../README.md) for validation commands.
 
 ## Discovery routes and state
 
@@ -64,4 +64,4 @@ The dial essay uses stamping as a general example of how relief and colour can b
 
 The storefront shell renders on the server. Its small client runtime restores saved selections and synchronizes tabs. Opening a drawer loads its UI and catalogue data. The shell no longer serializes product records for a closed drawer. The bag and wishlist validate restored IDs against the lightweight collection definitions. When adding a collection, register its finish definitions in `src/data/product-ids.ts` and its matching product records in `src/data/catalogue.ts`. The catalogue integrity test checks that the restoration set matches the published products.
 
-Public titles, clean canonical paths and share previews are assembled in `src/lib/site.ts`. The sitemap draws from the catalogue and Journal registries. The homepage describes the fictional portfolio as a WebSite and the essays carry Article microdata. Transactional routes and the internal manual opt out of indexing. Configure `SITE_URL` at build and runtime as described in the [engineering review](review/engineering-quality.md).
+Public titles, clean canonical paths and share previews are assembled in `src/lib/site.ts`. The sitemap draws from the catalogue and Journal registries. The homepage describes the fictional portfolio as a WebSite and the essays carry Article microdata. Transactional routes opt out of indexing. `src/lib/deployment.ts` derives the canonical origin and internal manual availability from the build environment. See the [release guide](deployment.md) for hosted configuration and preview indexing.

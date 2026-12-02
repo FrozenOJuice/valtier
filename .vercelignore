@@ -1,0 +1,10 @@
+.vercel
+.env*
+docs/review
+docs/references
+docs/portfolio
+test-results
+playwright-report
+coverage
+src/app/design-system
+src/components/preview
