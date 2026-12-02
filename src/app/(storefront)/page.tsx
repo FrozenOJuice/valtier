@@ -125,6 +125,9 @@ export default function Home() {
               sizes="(max-width: 42rem) 80vw, 300px"
             />
           </details>
+          <Link className="underlink" href="/craftsmanship">
+            Explore the construction
+          </Link>
         </div>
       </section>
       <section

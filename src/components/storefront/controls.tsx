@@ -21,20 +21,6 @@ export function PanelButton({
     </button>
   );
 }
-export function FinishButton({ id, children }: { id: string; children: React.ReactNode }) {
-  const open = useShopUi((s) => s.open);
-  return (
-    <button
-      type="button"
-      className="finish-link"
-      aria-haspopup="dialog"
-      onClick={() => open({ finish: id })}
-    >
-      <span className="sr-only">Explore </span>
-      {children}
-    </button>
-  );
-}
 export function SaveButton({ id, name }: { id: string; name: string }) {
   const saved = useWishlist((s) => s.saved.includes(id));
   const toggle = useWishlist((s) => s.toggle);

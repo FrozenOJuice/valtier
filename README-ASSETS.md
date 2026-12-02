@@ -22,3 +22,5 @@ The portrait and on-wrist studies were retired in Phase 4 and moved into the int
 - Replace the temporary and inconsistent views before portfolio launch. Test every crop in its actual layout, especially on mobile.
 
 The manifest distinguishes selected drafts from temporary crops and records intrinsic dimensions, alt text, source, and notes. Focal points are provisional crop-center defaults.
+
+Phase 5 uses these drafts in fullscreen product galleries and interactive construction studies. The [final photography list](docs/visual-assets.md#final-product-and-annotation-photography) identifies the missing macros and replacement checks for annotated crops.

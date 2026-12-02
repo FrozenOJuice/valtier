@@ -66,10 +66,10 @@ test("collection links, legacy wishlist and cross-page inspection", async ({ pag
   await expect(dialog.getByRole("status")).toHaveText("2 timepieces");
   await dialog.getByRole("button", { name: /Remove Contour Ivory/ }).click();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: /Explore Contour Verdant/ }).click();
-  await dialog.getByRole("button", { name: "Angle", exact: true }).click();
-  await expect(dialog.getByRole("img")).toHaveAttribute("alt", /Verdant angled/);
-  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: /Explore Contour Verdant/ }).click();
+  await page.getByRole("button", { name: "Show angle view" }).click();
+  await expect(page.locator(".gallery-zoom img")).toHaveAttribute("alt", /Verdant angled/);
+  await page.goBack();
   await page.getByRole("link", { name: /Contour Explore collection/ }).click();
   await expect(page).toHaveURL(/\/collections\/contour$/);
 });

@@ -12,17 +12,14 @@ test("search, inspect a dial and retain a favourite after reload", async ({ page
   await query.fill("unlisted");
   await expect(dialog.getByRole("status")).toContainText("No matching");
   await query.fill("verdant");
-  await dialog.getByRole("button", { name: /Contour Verdant/ }).click();
-  await dialog.getByRole("button", { name: "Angle", exact: true }).click();
-  await expect(dialog.getByRole("img")).toHaveAttribute("alt", /Verdant angled/);
-  await dialog.getByRole("button", { name: "Dial", exact: true }).click();
-  await expect(dialog.getByRole("img")).toHaveAttribute("alt", /Close-up/);
-  await expect(dialog.getByText("Date at 3 o’clock")).toBeVisible();
-  await dialog.getByRole("button", { name: "Save to wishlist" }).click();
-  await dialog.getByRole("button", { name: "Back to search" }).click();
-  await expect(query).toHaveValue("verdant");
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
+  await dialog.getByRole("link", { name: /Contour Verdant/ }).click();
+  await expect(page).toHaveURL(/timepieces\/contour-verdant$/);
+  await page.getByRole("button", { name: "Show angle view" }).click();
+  await expect(page.locator(".gallery-zoom img")).toHaveAttribute("alt", /Verdant angled/);
+  await page.getByRole("button", { name: "Show dial view" }).click();
+  await expect(page.locator(".gallery-zoom img")).toHaveAttribute("alt", /Close-up/);
+  await expect(page.getByText("Date at 3 o’clock", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Save Contour Verdant", exact: true }).click();
   await page.reload();
   await page.getByRole("button", { name: "Open wishlist" }).click();
   await expect(dialog.getByRole("button", { name: /Remove Contour Verdant/ })).toBeVisible();
@@ -47,22 +44,15 @@ test("navigation, campaign, materials and bag direct visitors to real content", 
     nav = page.getByRole("navigation", { name: "Mobile navigation" });
   }
   await nav.getByRole("link", { name: "Craftsmanship" }).click();
-  await expect(page).toHaveURL(/#craftsmanship$/);
-  await page.getByText("Case & bracelet", { exact: true }).click();
-  await expect(
-    page.locator("#craftsmanship").getByAltText(/satin-brushed integrated bracelet/),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/craftsmanship$/);
+  await page.getByRole("button", { name: "Bracelet", exact: true }).click();
+  await expect(page.getByAltText(/satin-brushed integrated bracelet/)).toBeVisible();
   await page.getByRole("button", { name: "Open shopping bag" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Purchasing is planned");
+  await expect(page.getByRole("dialog")).toContainText("Your bag is empty.");
   await page.getByRole("dialog").getByRole("link", { name: "Explore timepieces" }).click();
   await expect(page).toHaveURL(/\/timepieces$/);
-  for (const name of ["ivory", "midnight", "graphite", "verdant"]) {
-    await page
-      .getByRole("button", { name: new RegExp("Explore Contour " + name, "i") })
-      .click();
-    await expect(page.getByRole("dialog")).toContainText("CAD $3,450");
-    await page.keyboard.press("Escape");
-  }
+  await page.getByRole("link", { name: /Explore Contour Ivory/i }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contour Ivory");
 });
 
 test("homepage and search panel pass automated accessibility checks", async ({ page }) => {

@@ -1,9 +1,11 @@
 "use client";
+import { productPath } from "@/features/catalogue/routes";
 import Image from "next/image";
 import { useState } from "react";
-import { FinishButton, SaveButton } from "@/components/storefront/controls";
+import Link from "next/link";
+import { SaveButton } from "@/components/storefront/controls";
 import { AssetImage, imageProps } from "@/components/storefront/media-image";
-import type { CatalogueProduct } from "@/data/catalogue";
+import { type CatalogueProduct } from "@/data/catalogue";
 export function ProductCard({ product }: { product: CatalogueProduct }) {
   const [inspectAngle, setInspectAngle] = useState(false);
   const [angleReady, setAngleReady] = useState(false);
@@ -18,7 +20,8 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
         if (event.target.matches(":focus-visible")) setInspectAngle(true);
       }}
     >
-      <FinishButton id={product.id}>
+      <Link className="finish-link" href={productPath(product.id)}>
+        <span className="sr-only">Explore </span>
         <span className="product-images">
           <AssetImage asset={product.views.Front} sizes={sizes} />
           {inspectAngle && (
@@ -36,7 +39,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
         </span>
         <span className="product-name">{product.name}</span>
         <span className="product-price">{product.price}</span>
-      </FinishButton>
+      </Link>
       <SaveButton id={product.id} name={product.name} />
     </article>
   );

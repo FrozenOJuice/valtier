@@ -1,9 +1,12 @@
+import { contourStudies, type CraftStudy } from "./craftsmanship";
 import { contour, contourPrice } from "./contour";
 import { collectionImage, contourFinishes, type MediaImage } from "./media";
 
 export type CatalogueProduct = {
   id: string;
   name: string;
+  reference: string;
+  description: string;
   dial: string;
   dialId: string;
   colour: string;
@@ -14,6 +17,7 @@ export type CatalogueProduct = {
   views: Record<"Front" | "Angle" | "Dial", MediaImage>;
 };
 export type WatchCollection = {
+  studies?: (product: CatalogueProduct) => CraftStudy[];
   slug: string;
   name: string;
   description: string;
@@ -21,6 +25,28 @@ export type WatchCollection = {
   feature: MediaImage;
   facts: readonly string[];
   products: CatalogueProduct[];
+};
+const finishCopy = {
+  ivory: {
+    reference: "VT-C39-01",
+    description:
+      "A warm ivory dial catches the light between applied indices. Brushed steel carries the outline of the 39 mm case into the integrated bracelet.",
+  },
+  midnight: {
+    reference: "VT-C39-02",
+    description:
+      "A deep blue dial sets the applied indices against a field of fine texture. The integrated steel bracelet follows the edges of the 39 mm case.",
+  },
+  graphite: {
+    reference: "VT-C39-03",
+    description:
+      "A charcoal dial echoes the darker edges of brushed steel. Applied indices and a date at three o’clock give the textured surface a clear rhythm.",
+  },
+  verdant: {
+    reference: "VT-C39-04",
+    description:
+      "A forest-green dial brings depth to the cool steel of the case and bracelet. Its fine texture sits beneath a sapphire crystal, framed by applied indices.",
+  },
 };
 const dialKeywords = {
   ivory: "cream white",
@@ -30,6 +56,7 @@ const dialKeywords = {
 };
 export const contourCollection: WatchCollection = {
   slug: "contour",
+  studies: contourStudies,
   name: contour.name,
   description:
     "A textured dial framed by brushed steel. Four finishes share a 39 mm case, an integrated bracelet and an automatic movement.",
@@ -39,6 +66,7 @@ export const contourCollection: WatchCollection = {
   products: contourFinishes.map((finish) => ({
     id: "contour-" + finish.id,
     name: contour.name + " " + finish.name,
+    ...finishCopy[finish.id],
     dial: finish.name,
     dialId: finish.id,
     colour: finish.colour,

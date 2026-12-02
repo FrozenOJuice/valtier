@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { contour } from "@/data/contour";
-export type Panel = "menu" | "search" | "wishlist" | "bag" | { finish: string };
+export type Panel = "menu" | "search" | "wishlist" | "bag";
 type Ui = { panel: Panel | null; open: (panel: Panel) => void; close: () => void };
 export const useShopUi = create<Ui>((set) => ({
   panel: null,
@@ -40,6 +40,33 @@ export const useWishlist = create<Wishlist>()(
           ...current,
           saved: Array.isArray(stored)
             ? [...new Set(stored.filter((id) => typeof id === "string"))]
+            : [],
+        };
+      },
+    },
+  ),
+);
+
+type Bag = { items: string[]; add: (id: string) => void; remove: (id: string) => void };
+export const useBag = create<Bag>()(
+  persist(
+    (set) => ({
+      items: [],
+      add: (id) =>
+        set(({ items }) => ({ items: items.includes(id) ? items : [...items, id] })),
+      remove: (id) => set(({ items }) => ({ items: items.filter((item) => item !== id) })),
+    }),
+    {
+      name: "valtier-bag-preview",
+      storage: createJSONStorage(() => window.localStorage),
+      skipHydration: true,
+      partialize: ({ items }) => ({ items }),
+      merge: (persisted, current) => {
+        const items = (persisted as Partial<Bag> | null)?.items;
+        return {
+          ...current,
+          items: Array.isArray(items)
+            ? [...new Set(items.filter((id) => typeof id === "string"))]
             : [],
         };
       },

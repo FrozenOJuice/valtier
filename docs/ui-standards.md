@@ -28,10 +28,18 @@ Use 140 ms transitions for local feedback. The email example uses Motion for a s
 
 The main campaign pairs live type with an unobstructed watch image. At phone widths the portrait source leads, followed by the headline and discovery action. Four dial views share scale and framing for comparison. Smaller editorial crops run as an inset photo essay with captions. The storefront has a shared header and footer; the internal manual retains its own navigation.
 
-The sticky header links to Timepieces and the named homepage sections. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.
+The sticky header links to Timepieces, Craftsmanship and the named homepage sections. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.
 
 ## Catalogue and collections
 
 Lead catalogue pages with upright Instrument Serif titles and use italics sparingly in editorial headlines. The catalogue gives the grid priority; a collection can introduce its materials and specifications in a short photographic cover.
 
-Use consistent 4:5 product frames. Hovering with a mouse or focusing a card with the keyboard reveals the angled view. Touch users can open the same view in the inspection panel. Keep the wishlist action separate from the product button. Label colour swatches in text and indicate selection with a stronger edge. Only show filters that distinguish products in the current scope. Respect reduced motion for the image transition.
+Use consistent 4:5 product frames. Hovering with a mouse or focusing a card with the keyboard reveals the angled view. Touch users can open the product page and select the Angle thumbnail. Keep the wishlist button separate from the product link. Label colour swatches in text and indicate selection with a stronger edge. Only show filters that distinguish products in the current scope. Respect reduced motion for the image transition.
+
+## Product inspection and purchase
+
+Present the name, reference, price, dial choice and purchase action together. Give each dial swatch a named link and identify the current page. On phones, repeat the purchase action in a fixed bar after the inline controls have scrolled above the sticky header.
+
+Show the complete watch in a reserved image frame. Give each thumbnail a label and a pressed state. In fullscreen, use Previous and Next or the horizontal arrow keys to change images at fit size. At 2×, use touch, a trackpad or the focused viewport’s arrow keys to pan. Escape closes the viewer and restores focus.
+
+Provide each photographic point with a numbered button, a text equivalent and an announced description. Keep the full image visible so the markers stay on their subjects. Honour reduced motion for both chapter changes and catalogue transitions.
