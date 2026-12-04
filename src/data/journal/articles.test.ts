@@ -6,7 +6,8 @@ it("resolves unique editorial routes, connected readings and their collection's 
   for (const article of articles) {
     const collection = collections.find((c) => c.slug === article.collection);
     const product = catalogueProducts.find((p) => p.id === article.productId);
-    expect(collection?.products).toContain(product);
+    expect(collection?.slug).toBeDefined();
+    expect(product?.collectionSlug).toBe(collection?.slug);
     expect(article.related).not.toContain(article.slug);
     for (const slug of article.related) expect(findArticle(slug)).toBeDefined();
     expect(article.cover.image.src).toMatch(/^\/(campaign|products|editorial)\//);

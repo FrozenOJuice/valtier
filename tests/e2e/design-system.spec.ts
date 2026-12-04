@@ -9,9 +9,9 @@ test("review the foundations and copy a colour", async ({ page, context }) => {
   await page.goto("/design-system");
   await expect(page).toHaveURL(/\/design-system$/);
   await expect(page.getByRole("heading", { name: "Time, refined." })).toBeVisible();
-  await page.getByRole("button", { name: /Copy Bronze.*#918477/ }).click();
-  await expect(page.getByText("Bronze copied · #918477")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("#918477");
+  await page.getByRole("button", { name: /Copy Cobalt.*#263EC3/ }).click();
+  await expect(page.getByText("Cobalt copied · #263EC3")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("#263EC3");
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
   ).toBe(true);
@@ -24,7 +24,7 @@ test("selected dial appears in the keyboard-accessible details dialog", async ({
   await page.getByRole("link", { name: "Components", exact: true }).click();
   const trigger = page.getByRole("button", { name: "Preview details" });
   await trigger.click();
-  const details = page.getByRole("dialog", { name: "Contour Verdant" });
+  const details = page.getByRole("dialog", { name: "Bloom Verdant" });
   await expect(details).toBeVisible();
   await expect(details.getByText("CAD $3,450")).toBeVisible();
   await expect(details.getByText("100 m")).toBeVisible();

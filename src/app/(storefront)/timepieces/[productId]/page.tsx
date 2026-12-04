@@ -1,3 +1,4 @@
+import { FinishLink, WatchesReturn } from "@/components/catalogue/return-link";
 import { pageMetadata } from "@/lib/site";
 import { productPath } from "@/features/catalogue/routes";
 import type { Metadata } from "next";
@@ -7,7 +8,6 @@ import { catalogueProducts, collections } from "@/data/catalogue";
 import { ProductGallery } from "@/components/product/gallery";
 import { Purchase } from "@/components/product/purchase";
 import { ProductCard } from "@/components/catalogue/product-card";
-import { CraftExplorer } from "@/components/craftsmanship/explorer";
 
 type Props = { params: Promise<{ productId: string }> };
 export const dynamicParams = false;
@@ -20,78 +20,89 @@ async function resolveProduct({ params }: Props) {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const product = await resolveProduct(props);
-  return pageMetadata(
+  const metadata = pageMetadata(
     productPath(product.id),
     product.name + " — Valtier",
     "Fictional portfolio timepiece. " + product.description,
-    product.views.Front,
+    product.views.Front.dialTreatment ? undefined : product.views.Front,
   );
+  return product.archived ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 export default async function ProductPage(props: Props) {
   const product = await resolveProduct(props);
-  const collection = collections.find((c) => c.products.some((p) => p.id === product.id))!;
+  const collection = collections.find((c) => c.slug === product.collectionSlug)!;
   const related = collection.products.filter((p) => p.id !== product.id).slice(0, 3);
-  const studies = collection.studies?.(product);
+
   return (
     <main id="main-content" tabIndex={-1} className="product-page">
       <div className="product-frame">
         <nav aria-label="Breadcrumb" className="crumbs">
           <ol>
             <li>
-              <Link href="/timepieces">Timepieces</Link>
+              <WatchesReturn />
             </li>
             <li>
               <Link href={"/collections/" + collection.slug}>{collection.name}</Link>
             </li>
-            <li aria-current="page">{product.dial}</li>
+            <li aria-current="page">{product.name}</li>
           </ol>
         </nav>
         <div className="product-lead">
           <div className="product-identity">
-            <p className="shop-kicker">Ref. {product.reference}</p>
-            <h1>{product.name}</h1>
-            <p className="pdp-price">{product.price}</p>
+            <h1>
+              <span>{collection.name} </span>
+              {product.dial}
+            </h1>
+            <a className="pdp-section-link" href="#specifications">
+              Technical specifications
+            </a>
           </div>
           <ProductGallery key={product.id} product={product} />
           <div className="product-intro">
             <div className="dial-choice">
-              <p>Dial colour</p>
-              <nav aria-label="Dial colour" className="finish-picker">
-                {collection.products.map((p) => (
-                  <Link
-                    key={p.id}
-                    href={productPath(p.id)}
-                    scroll={false}
-                    aria-current={p.id === product.id ? "page" : undefined}
-                    aria-label={p.name}
-                    title={p.dial}
-                  >
-                    <span style={{ backgroundColor: p.colour }} />
+              <p>{collection.finishLabel ?? "Finish"}</p>
+              <nav aria-label={collection.finishLabel ?? "Finish"} className="finish-picker">
+                {(product.archived
+                  ? [...collection.products, product]
+                  : collection.products
+                ).map((p) => (
+                  <FinishLink key={p.id} id={p.id} name={p.name} current={p.id === product.id}>
+                    <span aria-hidden="true" style={{ backgroundColor: p.colour }} />
                     {p.dial}
-                  </Link>
+                  </FinishLink>
                 ))}
               </nav>
             </div>
+            <p className="pdp-price">{product.price}</p>
             <Purchase
               key={product.id}
               id={product.id}
               name={product.name}
               price={product.price}
             />
-            <p className="pdp-description">{product.description}</p>
-            <div className="intro-links">
-              <a href="#specifications">Technical specifications</a>
-              {studies && <a href="#construction">Explore craftsmanship</a>}
-            </div>
           </div>
         </div>
       </div>
-      <section id="specifications" className="product-frame pdp-specs">
+      <section
+        id="specifications"
+        className="product-frame pdp-specs"
+        aria-labelledby="specifications-title"
+        tabIndex={-1}
+      >
         <div>
-          <p className="shop-kicker">{product.reference}</p>
-          <h2>Technical specifications</h2>
+          <h2 id="specifications-title">Technical specifications</h2>
+          <p className="pdp-description">{product.description}</p>
+          {collection.constructionHref && (
+            <Link className="pdp-section-link" href={collection.constructionHref}>
+              Inspect craftsmanship
+            </Link>
+          )}
         </div>
         <dl>
+          <div>
+            <dt>Reference number</dt>
+            <dd>{product.reference}</dd>
+          </div>
           {Object.entries(product.specifications).map(([k, v]) => (
             <div key={k}>
               <dt>{k}</dt>
@@ -100,29 +111,14 @@ export default async function ProductPage(props: Props) {
           ))}
         </dl>
       </section>
-      {studies && (
-        <section id="construction" className="pdp-craft">
-          <div className="product-frame">
-            <p className="shop-kicker">Craftsmanship</p>
-            <div className="study-heading">
-              <h2>Anatomy of {collection.name}</h2>
-              <p>Select a study, then a point on the photograph.</p>
-            </div>
-            <CraftExplorer key={product.id} studies={studies} />
-          </div>
-        </section>
-      )}
       {related.length > 0 && (
         <section className="product-frame related-section">
           <div className="related-heading">
             <h2>Related timepieces</h2>
-            <Link className="underlink" href={"/collections/" + collection.slug}>
-              View collection
-            </Link>
           </div>
           <div className="related-grid">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} frontOnly />
             ))}
           </div>
         </section>

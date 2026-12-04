@@ -11,7 +11,7 @@ import { SectionNav } from "@/components/preview/section-nav";
 export const metadata: Metadata = {
   title: "Design System — Valtier",
   description:
-    "Valtier’s internal reference for brand foundations, interface components, and the Contour collection.",
+    "Valtier’s internal reference for brand foundations, interface components, and the Bloom collection.",
   robots: { index: false, follow: false },
 };
 
@@ -44,7 +44,7 @@ export default function DesignSystem() {
       <main className="frame">
         <section id="foundations" className="chapter">
           <SectionTitle label="Foundations" title="Colour palette">
-            Five tones drawn from brushed metal, natural stone and the watchmaker’s bench.
+            Platinum surfaces, graphite type and a cobalt accent frame the six dial colours.
           </SectionTitle>
           <Palette />
         </section>
@@ -57,7 +57,7 @@ export default function DesignSystem() {
                 Aa<span>Rr</span>
               </div>
               <h3>Instrument Serif</h3>
-              <p>For editorial headlines, collection names and the Valtier signature.</p>
+              <p>For essay details, reading notes and the collection signature.</p>
             </article>
             <article className="specimen type-specimen">
               <span className="eyebrow">Interface sans</span>
@@ -65,7 +65,7 @@ export default function DesignSystem() {
                 Aa<span>09</span>
               </div>
               <h3>Inter</h3>
-              <p>For product specifications, prices, navigation and form controls.</p>
+              <p>For display titles, prices, navigation and form controls.</p>
             </article>
           </div>
           <div className="spacing-scale">
@@ -85,7 +85,7 @@ export default function DesignSystem() {
           <ComponentsDemo />
         </section>
         <section id="collection" className="chapter">
-          <SectionTitle label="Collection" title="Contour variants" />
+          <SectionTitle label="Collection" title="Bloom variants" />
           <CollectionDemo />
         </section>
       </main>

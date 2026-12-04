@@ -19,7 +19,10 @@ export function QuantityControl({
       >
         −
       </button>
-      <span>{value}</span>
+      <span role="status" aria-atomic="true">
+        <span className="sr-only">{name} quantity: </span>
+        {value}
+      </span>
       <button
         type="button"
         aria-label={"Increase " + name + " quantity"}

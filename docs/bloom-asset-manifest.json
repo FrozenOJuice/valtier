@@ -1,0 +1,418 @@
+[
+  {
+    "path": "public/products/bloom/ivory/bloom-ivory-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Bloom Ivory, front view with ivory textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_shot_of.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 150648,
+    "id": "ivory.front"
+  },
+  {
+    "path": "public/products/bloom/ivory/bloom-ivory-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1024,
+    "height": 1280,
+    "alt": "Bloom Ivory angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_highly_detailed_photorealistic_product_close_up.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 178838,
+    "id": "ivory.three-quarter"
+  },
+  {
+    "path": "public/products/bloom/ivory/bloom-ivory-dial-macro-v2.webp",
+    "kind": "dial-macro",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Close-up of the Bloom Ivory dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-ivory-dial-macro.webp",
+    "status": "selected-draft",
+    "note": "Illustrative dial macro with applied indices and framed 3 o’clock date.",
+    "bytes": 346204,
+    "id": "ivory.dial-macro"
+  },
+  {
+    "path": "public/products/bloom/midnight/bloom-midnight-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Bloom Midnight, front view with deep navy textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_detail_studio_product_shot_that_is.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 141868,
+    "id": "midnight.front"
+  },
+  {
+    "path": "public/products/bloom/midnight/bloom-midnight-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1121,
+    "height": 1402,
+    "alt": "Bloom Midnight angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_end_product_photography_close_up_of.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 194548,
+    "id": "midnight.three-quarter"
+  },
+  {
+    "path": "public/products/bloom/midnight/bloom-midnight-dial-macro-v2.webp",
+    "kind": "dial-macro",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Close-up of the Bloom Midnight dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-midnight-dial-macro.webp",
+    "status": "selected-draft",
+    "note": "Illustrative dial macro with applied indices and framed 3 o’clock date.",
+    "bytes": 352396,
+    "id": "midnight.dial-macro"
+  },
+  {
+    "path": "public/products/bloom/graphite/bloom-graphite-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Bloom Graphite, front view with charcoal gray textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_hyper_realistic_high_detail_studio_product_phot.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 138346,
+    "id": "graphite.front"
+  },
+  {
+    "path": "public/products/bloom/graphite/bloom-graphite-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1024,
+    "height": 1280,
+    "alt": "Bloom Graphite angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_crisp_high_end_watch_product_photograph_in_a_st.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 227396,
+    "id": "graphite.three-quarter"
+  },
+  {
+    "path": "public/products/bloom/graphite/bloom-graphite-dial-macro.webp",
+    "kind": "dial-macro",
+    "width": 530,
+    "height": 530,
+    "alt": "Close-up of the Bloom Graphite dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_hyper_realistic_high_detail_studio_product_phot.png",
+    "status": "temporary-crop",
+    "note": "Native crop of the matching front render, not an independent high-resolution macro. No enlargement.",
+    "bytes": 88414,
+    "id": "graphite.dial-macro"
+  },
+  {
+    "path": "public/products/bloom/verdant/bloom-verdant-front.webp",
+    "kind": "front",
+    "width": 819,
+    "height": 1024,
+    "alt": "Bloom Verdant, front view with forest green textured dial and integrated steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_studio_product_shot_of_the_same_valtie.png",
+    "status": "selected-draft",
+    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
+    "bytes": 143252,
+    "id": "verdant.front"
+  },
+  {
+    "path": "public/products/bloom/verdant/bloom-verdant-three-quarter.webp",
+    "kind": "three-quarter",
+    "width": 1121,
+    "height": 1402,
+    "alt": "Bloom Verdant angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "source": "a_crisp_high_detail_photorealistic_product_shot.png",
+    "status": "selected-draft",
+    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
+    "bytes": 212002,
+    "id": "verdant.three-quarter"
+  },
+  {
+    "path": "public/products/bloom/verdant/bloom-verdant-dial-macro-v2.webp",
+    "kind": "dial-macro",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Close-up of the Bloom Verdant dial texture, polished indices, hands and date window.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-verdant-dial-macro.webp",
+    "status": "selected-draft",
+    "note": "Illustrative dial macro with applied indices and framed 3 o’clock date.",
+    "bytes": 313558,
+    "id": "verdant.dial-macro"
+  },
+  {
+    "path": "public/products/bloom/shared/bloom-side-profile-v2.webp",
+    "kind": "side-profile",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Side view of the Bloom steel case and signed crown.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-side-profile.webp",
+    "status": "selected-draft",
+    "note": "Illustrative case profile with the signed crown and first links visible.",
+    "bytes": 81356,
+    "id": "side-profile"
+  },
+  {
+    "path": "public/products/bloom/shared/bloom-full-side-profile.webp",
+    "kind": "side-profile",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen using the Bloom case profile and Ivory three-quarter photograph",
+    "status": "selected-draft",
+    "note": "Shared product gallery cutout with the whole closed bracelet and transparent alpha.",
+    "bytes": 138256,
+    "id": "full-side-profile"
+  },
+  {
+    "path": "public/products/bloom/shared/bloom-caseback-v2.webp",
+    "kind": "caseback",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Illustrative view of the Bloom exhibition caseback and automatic movement.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-caseback.webp",
+    "status": "selected-draft",
+    "note": "Illustrative exhibition caseback showing the rotor. No specific calibre is depicted.",
+    "bytes": 244132,
+    "id": "caseback"
+  },
+  {
+    "path": "public/campaign/bloom/bloom-hero-desktop.webp",
+    "kind": "hero-desktop",
+    "width": 1536,
+    "height": 1024,
+    "alt": "Bloom Ivory in a warm neutral studio setting.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_high_end_product_photography_scene_a_crisp_pho.png",
+    "status": "selected-draft",
+    "note": "Standalone alternate product render selected for negative space; dial differs slightly from front view. Text overlays belong in the UI.",
+    "bytes": 150508,
+    "id": "hero-desktop"
+  },
+  {
+    "path": "public/campaign/bloom/bloom-hero-mobile.webp",
+    "kind": "hero-mobile",
+    "width": 819,
+    "height": 1024,
+    "alt": "Bloom Ivory with a close view of its steel bracelet and ivory dial.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "source": "a_high_end_product_photography_scene_a_crisp_pho.png",
+    "status": "temporary-crop",
+    "note": "Responsive crop of desktop artwork; not independently art-directed.",
+    "bytes": 146794,
+    "id": "hero-mobile"
+  },
+  {
+    "path": "docs/references/retired/contour-portrait.webp",
+    "kind": "lifestyle",
+    "width": 390,
+    "height": 222,
+    "alt": "Lifestyle portrait of a person wearing a Bloom Ivory watch in warm architectural light.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "retired-people",
+    "note": "Internal historical reference. Replace with an object-only still life before final polish.",
+    "bytes": 17124,
+    "id": "portrait"
+  },
+  {
+    "path": "docs/references/retired/contour-on-wrist.webp",
+    "kind": "lifestyle",
+    "width": 361,
+    "height": 222,
+    "alt": "Bloom Midnight on a wrist beside a cream knit sleeve.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "retired-people",
+    "note": "Internal historical reference. Replace with an object-only still life before final polish.",
+    "bytes": 23786,
+    "id": "on-wrist"
+  },
+  {
+    "path": "public/editorial/bloom/bloom-still-life.webp",
+    "kind": "lifestyle",
+    "width": 373,
+    "height": 222,
+    "alt": "Bloom Verdant resting on a leather book on a sunlit terrace.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "a_polished_cinematic_product_photography_catalog.png",
+    "status": "temporary-crop",
+    "note": "Low-resolution contact-sheet crop; replace with separately generated photography before final polish.",
+    "bytes": 22816,
+    "id": "still-life"
+  },
+  {
+    "path": "public/editorial/bloom/bloom-watchmaking-v2.webp",
+    "kind": "craftsmanship",
+    "width": 1672,
+    "height": 941,
+    "alt": "Illustrative close-up of a mechanical movement and watchmaking tools.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-watchmaking.webp",
+    "status": "selected-draft",
+    "note": "People-free tabletop movement study. Illustrative components.",
+    "bytes": 215098,
+    "id": "watchmaking"
+  },
+  {
+    "path": "public/editorial/bloom/bloom-crown-detail-v2.webp",
+    "kind": "craftsmanship",
+    "width": 1254,
+    "height": 1254,
+    "alt": "Close-up of the ridged crown and polished edge of the Bloom steel case.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-crown-detail.webp",
+    "status": "selected-draft",
+    "note": "An illustrative macro keeping the date window and crown aligned at three o’clock.",
+    "bytes": 187786,
+    "id": "crown-detail"
+  },
+  {
+    "path": "public/editorial/bloom/bloom-bracelet-detail-v2.webp",
+    "kind": "craftsmanship",
+    "width": 1448,
+    "height": 1086,
+    "alt": "Close-up of the satin-brushed integrated bracelet links.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-bracelet-detail.webp",
+    "status": "selected-draft",
+    "note": "A closer study of the satin grain and polished gaps between the bracelet links.",
+    "bytes": 158600,
+    "id": "bracelet-detail"
+  },
+  {
+    "path": "public/products/bloom/ivory/bloom-ivory-angle-cutout.webp",
+    "kind": "three-quarter",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Bloom Ivory angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-ivory-three-quarter.webp",
+    "status": "selected-draft",
+    "note": "Illustrative three-quarter studio view with a transparent silhouette and visible bracelet.",
+    "bytes": 158902,
+    "id": "ivory.angle-cutout"
+  },
+  {
+    "path": "public/products/bloom/midnight/bloom-midnight-angle-cutout.webp",
+    "kind": "three-quarter",
+    "width": 1121,
+    "height": 1403,
+    "alt": "Bloom Midnight angled to show its steel case, crown and bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "source": "ImageGen reference edit of bloom-midnight-three-quarter.webp",
+    "status": "selected-draft",
+    "note": "Illustrative three-quarter studio view with a transparent silhouette and visible bracelet.",
+    "bytes": 180828,
+    "id": "midnight.angle-cutout"
+  },
+  {
+    "path": "public/products/bloom/verdant/bloom-verdant-angle-cutout-v2.webp",
+    "kind": "three-quarter",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Bloom Verdant angled to show its green dial, steel case and complete bracelet.",
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "source": "ImageGen reference edit of the Verdant cutout and three-quarter photo",
+    "status": "selected-draft",
+    "note": "Illustrative cutout with joined rear links and a visible clasp. Transparent around and inside the bracelet.",
+    "bytes": 193974,
+    "id": "verdant.angle-cutout"
+  }
+]

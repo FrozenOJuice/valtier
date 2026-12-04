@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     icon:
       "/_next/image?" +
       new URLSearchParams({
-        url: collectionImage("contour", "graphite.dial-macro").src,
+        url: collectionImage("bloom", "graphite.dial-macro").src,
         w: "32",
         q: "75",
       }),

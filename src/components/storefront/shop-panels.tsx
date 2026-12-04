@@ -1,27 +1,26 @@
 "use client";
 import { productPath } from "@/features/catalogue/routes";
-import { bagLines, cad, itemCount, totals } from "@/features/commerce/bag";
+import { itemCount } from "@/features/commerce/bag";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { catalogueProducts } from "@/data/catalogue";
 import { matchesSearch } from "@/features/catalogue/query";
-import { useBag, useShopUi, useWishlist } from "@/features/storefront/state";
-import { AssetImage } from "./media-image";
+import { useShopUi } from "@/features/storefront/state";
+import { SearchField } from "@/components/ui/search-field";
+import { WatchPhoto } from "./media-image";
 import { NavigationLinks } from "./navigation-links";
 import { Icon } from "./icon";
 
 export default function ShopPanels() {
   const panel = useShopUi((s) => s.panel);
-  const items = useBag((s) => s.items);
-  const remove = useBag((s) => s.remove);
   const close = useShopUi((s) => s.close);
-  const saved = useWishlist((s) => s.saved);
-  const toggle = useWishlist((s) => s.toggle);
   const dialog = useRef<HTMLDialogElement>(null);
   const focusAfterClose = useRef<HTMLElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<string>(() =>
+    typeof history.state?.watchQuery === "string" ? history.state.watchQuery : "",
+  );
 
   useEffect(() => {
     const node = dialog.current;
@@ -39,7 +38,8 @@ export default function ShopPanels() {
     (panel === "search" ? search.current : heading.current)?.focus({ preventScroll: true });
   }, [panel]);
   function dismiss() {
-    dialog.current?.close();
+    if (history.state?.valtierPanel === panel) history.back();
+    else dialog.current?.close();
   }
   function onClosed() {
     focusAfterClose.current?.focus({ preventScroll: true });
@@ -50,22 +50,14 @@ export default function ShopPanels() {
   const titles = {
     menu: "Navigation",
     search: "Search timepieces",
-    wishlist: "Your wishlist",
-    bag: "Shopping bag",
   };
   const title = panel ? titles[panel] : "";
-  const amounts = totals(bagLines(items));
-  const matches = catalogueProducts.filter((v) =>
-    panel === "bag"
-      ? items.some((line) => line.id === v.id)
-      : panel === "wishlist"
-        ? saved.includes(v.id)
-        : matchesSearch(v, query),
-  );
+  const matches = catalogueProducts.filter((v) => !v.archived && matchesSearch(v, query));
   return (
     <dialog
       ref={dialog}
       className="shop-panel"
+      data-panel={panel ?? undefined}
       aria-labelledby="panel-title"
       onClose={onClosed}
       onKeyDown={(event) => {
@@ -97,119 +89,69 @@ export default function ShopPanels() {
               <Icon name="close" />
             </button>
           </div>
+          {panel === "search" && (
+            <div className="panel-controls">
+              <div className="field">
+                <label htmlFor="find-watch">Collection, finish or material</label>
+                <SearchField
+                  inputRef={search}
+                  id="find-watch"
+                  autoComplete="off"
+                  value={query}
+                  onChange={(value) => {
+                    setQuery(value);
+                    history.replaceState({ ...history.state, watchQuery: value }, "");
+                  }}
+                />
+              </div>
+            </div>
+          )}
           <div className="panel-body">
             {panel === "menu" && (
               <nav aria-label="Mobile navigation" className="mobile-links">
-                <NavigationLinks onNavigate={dismiss} />
+                <NavigationLinks onNavigate={close} />
               </nav>
             )}
-
             {panel === "search" && (
-              <div className="field">
-                <label htmlFor="find-watch">Collection or dial colour</label>
-                <input
-                  ref={search}
-                  type="search"
-                  id="find-watch"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Try Midnight"
-                />
-              </div>
-            )}
-            {(panel === "search" || panel === "wishlist" || panel === "bag") && (
               <>
                 <p className="panel-status" role="status">
                   {matches.length
-                    ? itemCount(panel === "bag" ? amounts.count : matches.length)
-                    : panel === "search"
-                      ? "No matching timepieces. Try another dial colour."
-                      : panel === "bag"
-                        ? "Your bag is empty."
-                        : "Your wishlist is empty. Select the heart beside a dial to save it."}
+                    ? itemCount(matches.length)
+                    : "No matching watches. Try another name, finish or material."}
                 </p>
-                {panel !== "search" && !matches.length && (
-                  <Link className="button button-solid" href="/timepieces" onClick={dismiss}>
-                    Explore timepieces
-                  </Link>
-                )}
                 <ul className="result-list">
                   {matches.map((v) => (
                     <li key={v.id}>
-                      <Link className="result-link" href={productPath(v.id)} onClick={dismiss}>
-                        <AssetImage decorative asset={v.views.Front} sizes="64px" />
+                      <Link
+                        className="result-link"
+                        href={productPath(v.id)}
+                        onNavigate={close}
+                      >
+                        <WatchPhoto asset={v.views.Front} sizes="72px" />
                         <span>
                           {v.name}
-                          <small>
-                            {panel === "bag" &&
-                              "Qty " +
-                                items.find((line) => line.id === v.id)?.quantity +
-                                " · "}
-                            {v.price}
-                          </small>
+                          <small>{v.price}</small>
                         </span>
                       </Link>
-                      {panel !== "search" && (
-                        <button
-                          className="icon-button"
-                          aria-label={`Remove ${v.name} from ${panel}`}
-                          onClick={(event) => {
-                            const line = event.currentTarget.closest("li");
-                            const neighbour =
-                              line?.nextElementSibling ?? line?.previousElementSibling;
-                            (
-                              neighbour?.querySelector<HTMLElement>("a") ?? heading.current
-                            )?.focus();
-                            if (panel === "bag") remove(v.id);
-                            else toggle(v.id);
-                          }}
-                        >
-                          <Icon name="close" />
-                        </button>
-                      )}
                     </li>
                   ))}
                 </ul>
               </>
             )}
           </div>
-          {panel !== "menu" && matches.length > 0 && (
+          {panel === "search" && matches.length > 0 && (
             <div className="panel-foot">
-              {panel === "search" && (
-                <Link
-                  className="underlink"
-                  href={
-                    query.trim()
-                      ? "/timepieces?" + new URLSearchParams({ q: query }).toString()
-                      : "/timepieces"
-                  }
-                  onClick={dismiss}
-                >
-                  View catalogue results
-                </Link>
-              )}
-              {panel === "bag" && (
-                <div className="preview-subtotal">
-                  <span>Subtotal</span>
-                  <strong>{cad(amounts.subtotal)}</strong>
-                </div>
-              )}
-              {(panel === "bag" || panel === "wishlist") && (
-                <div className="preview-actions">
-                  <Link
-                    className="button button-outline"
-                    href={panel === "bag" ? "/bag" : "/wishlist"}
-                    onClick={dismiss}
-                  >
-                    {panel === "bag" ? "View shopping bag" : "View wishlist"}
-                  </Link>
-                  {panel === "bag" && (
-                    <Link className="button button-solid" href="/checkout" onClick={dismiss}>
-                      Checkout
-                    </Link>
-                  )}
-                </div>
-              )}
+              <Link
+                className="button button-solid"
+                href={
+                  query.trim()
+                    ? "/timepieces?" + new URLSearchParams({ q: query }).toString()
+                    : "/timepieces"
+                }
+                onNavigate={close}
+              >
+                View results in Watches
+              </Link>
             </div>
           )}
         </>

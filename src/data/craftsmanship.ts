@@ -9,7 +9,7 @@ export type CraftStudy = {
   image: MediaImage;
   points: [Point, Point];
 };
-export function contourStudies(product: CatalogueProduct): CraftStudy[] {
+export function bloomStudies(product: CatalogueProduct): CraftStudy[] {
   return [
     {
       topic: "Dial",
@@ -55,13 +55,13 @@ export function contourStudies(product: CatalogueProduct): CraftStudy[] {
       topic: "Case",
       subject: "Case profile",
       title: "The steel profile",
-      image: collectionImage("contour", "side-profile"),
+      image: collectionImage("bloom", "side-profile"),
       points: [
         {
           label: "Brushed case",
           text: "The 39 mm stainless steel case has a brushed flank. Seen from the side, its lines continue into the first bracelet links.",
           x: 35,
-          y: 53,
+          y: 48,
         },
         {
           label: "Polished edge",
@@ -75,7 +75,7 @@ export function contourStudies(product: CatalogueProduct): CraftStudy[] {
       topic: "Bracelet",
       subject: "Steel link detail",
       title: "An integrated line",
-      image: collectionImage("contour", "bracelet-detail"),
+      image: collectionImage("bloom", "bracelet-detail"),
       points: [
         {
           label: "Brushed links",
@@ -95,19 +95,19 @@ export function contourStudies(product: CatalogueProduct): CraftStudy[] {
       topic: "Crown",
       subject: "Ivory reference view",
       title: "At three o’clock",
-      image: collectionImage("contour", "crown-detail"),
+      image: collectionImage("bloom", "crown-detail"),
       points: [
         {
           label: "Crown ridges",
           text: "Ridges around the crown provide a surface to grip. The crown sits on the same axis as the three o’clock marker.",
           x: 81,
-          y: 46,
+          y: 50,
         },
         {
           label: "Date window",
           text: "A framed aperture at three o’clock shows the date against the textured dial.",
           x: 34,
-          y: 47,
+          y: 46,
         },
       ],
     },
@@ -115,19 +115,84 @@ export function contourStudies(product: CatalogueProduct): CraftStudy[] {
       topic: "Movement",
       subject: "Illustrative movement study",
       title: "Through the caseback",
-      image: collectionImage("contour", "caseback"),
+      image: collectionImage("bloom", "caseback"),
       points: [
         {
           label: "Automatic winding",
           text: "In an automatic watch, the rotor turns with the motion of the wrist to wind the mainspring. The curved weight is visible in this illustrative movement study.",
           x: 50,
-          y: 66,
+          y: 57,
         },
         {
           label: "Exhibition caseback",
           text: "A transparent window in the back of the case gives a view of the automatic movement.",
           x: 62,
           y: 41,
+        },
+      ],
+    },
+  ];
+}
+
+export function apertureStudies(p: CatalogueProduct): CraftStudy[] {
+  return [
+    {
+      topic: "Bridges",
+      subject: p.dial + " · movement",
+      title: "Across the opening",
+      image: p.views.Dial,
+      points: [
+        {
+          label: "Bridge bevel",
+          text: "A bright bevel traces the edge of the diagonal bridge. Its narrow reflection makes the thickness of the metal visible.",
+          x: 38,
+          y: 36,
+        },
+        {
+          label: "Wheel train",
+          text: "Between the bridges the wheels remain visible below the hands. The gaps give the movement a second visual plane.",
+          x: 61,
+          y: 64,
+        },
+      ],
+    },
+    {
+      topic: "Profile",
+      subject: p.dial + " · case",
+      title: "The case in section",
+      image: p.views.Profile!,
+      points: [
+        {
+          label: "Case flank",
+          text: "The round 40 mm case encloses the movement between the front sapphire crystal and the exhibition back.",
+          x: 49,
+          y: 51,
+        },
+        {
+          label: "Lug",
+          text: "The lugs turn down to meet the leather strap, bringing the circular case to a narrower attachment.",
+          x: 25,
+          y: 53,
+        },
+      ],
+    },
+    {
+      topic: "Rotor",
+      subject: p.dial + " · reverse",
+      title: "A moving weight",
+      image: p.views.Caseback!,
+      points: [
+        {
+          label: "Winding weight",
+          text: "The automatic rotor winds the mainspring as the watch moves. Aperture has a 48-hour power reserve.",
+          x: 50,
+          y: 59,
+        },
+        {
+          label: "Exhibition back",
+          text: "A sapphire window frames the rotor and the finished bridges on the reverse of the movement.",
+          x: 40,
+          y: 39,
         },
       ],
     },

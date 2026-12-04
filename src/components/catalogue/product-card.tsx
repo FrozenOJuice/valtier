@@ -1,55 +1,101 @@
 "use client";
 import { productPath } from "@/features/catalogue/routes";
-import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { SaveButton } from "@/components/storefront/controls";
-import { imageProps } from "@/components/storefront/media-image";
+import { AssetImage, WatchPhoto } from "@/components/storefront/media-image";
 import { type CatalogueProduct } from "@/data/catalogue";
 export function ProductCard({
   product,
   lead = false,
+  discovery = false,
+  browseQuery,
+  frontOnly = false,
+  showPrice = true,
 }: {
   product: CatalogueProduct;
   lead?: boolean;
+  discovery?: boolean;
+  browseQuery?: string;
+  frontOnly?: boolean;
+  showPrice?: boolean;
 }) {
   const [inspectAngle, setInspectAngle] = useState(false);
   const [angleReady, setAngleReady] = useState(false);
-  const sizes = "(max-width: 42rem) 46vw, (max-width: 60rem) 44vw, 23vw";
+  const sizes = "(max-width: 42rem) 46vw, 30vw";
+  const Photograph = discovery ? WatchPhoto : AssetImage;
   return (
     <article
+      id={discovery ? product.id : undefined}
       className="product-card"
+      data-collection={product.collectionSlug}
+      style={{ "--card-tone": product.colour } as React.CSSProperties}
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setInspectAngle(true);
+        if (!frontOnly && event.pointerType === "mouse") setInspectAngle(true);
       }}
       onFocusCapture={(event) => {
-        if (event.target.matches(":focus-visible")) setInspectAngle(true);
+        if (!frontOnly && event.target.matches(":focus-visible")) setInspectAngle(true);
       }}
     >
-      <Link prefetch={false} className="finish-link" href={productPath(product.id)}>
+      <Link
+        prefetch={false}
+        className="finish-link"
+        onNavigate={() => {
+          if (discovery) {
+            const y = window.scrollY;
+            history.replaceState({ ...history.state, watchScroll: y }, "");
+            try {
+              sessionStorage.setItem(
+                "valtier-scroll:" + location.search + "#" + product.id,
+                String(y),
+              );
+            } catch {}
+          }
+        }}
+        href={
+          productPath(product.id) +
+          (discovery
+            ? "?" + new URLSearchParams({ browse: browseQuery ?? "", origin: product.id })
+            : "")
+        }
+      >
         <span className="sr-only">Explore </span>
-        <span className="product-images">
-          <Image
-            {...imageProps(product.views.Front, sizes)}
+        <span
+          className={frontOnly ? "product-images related-image watch-photo" : "product-images"}
+          style={
+            frontOnly
+              ? ({
+                  "--photo-ratio": product.views.Front.width / product.views.Front.height,
+                  "--watch-outline": product.views.Front.outline,
+                } as React.CSSProperties)
+              : undefined
+          }
+        >
+          <Photograph
+            asset={product.views.Front}
+            sizes={sizes}
             loading={lead ? "eager" : "lazy"}
             fetchPriority={lead ? "high" : undefined}
-            alt=""
+            decorative
           />
           {inspectAngle && (
             <span
               className={angleReady ? "product-angle angle-ready" : "product-angle"}
               aria-hidden="true"
             >
-              <Image
-                {...imageProps(product.views.Angle, sizes)}
-                alt={product.views.Angle.alt}
+              <Photograph
+                asset={product.views.Angle}
+                sizes={sizes}
                 onLoad={() => setAngleReady(true)}
               />
             </span>
           )}
         </span>
-        <span className="product-name">{product.name}</span>
-        <span className="product-price">{product.price}</span>
+        <span className="product-name">
+          <span className="card-family">{product.name.slice(0, -product.dial.length)}</span>
+          {product.dial}
+        </span>
+        {showPrice && <span className="product-price">{product.price}</span>}
       </Link>
       <SaveButton id={product.id} name={product.name} />
     </article>

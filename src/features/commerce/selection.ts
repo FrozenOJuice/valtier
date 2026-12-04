@@ -6,7 +6,11 @@ export function restoreBag(value: unknown): BagItem[] {
   if (!Array.isArray(value)) return [];
   const lines = new Map<string, BagItem>();
   for (const entry of value) {
-    const line = typeof entry === "string" ? { id: entry, quantity: 1 } : entry;
+    const item = typeof entry === "string" ? { id: entry, quantity: 1 } : entry;
+    const line =
+      typeof item?.id === "string"
+        ? { ...item, id: item.id.replace(/^contour-/, "bloom-") }
+        : null;
     if (
       !line ||
       !productIds.has(line.id) ||

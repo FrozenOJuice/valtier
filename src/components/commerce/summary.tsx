@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
-import { AssetImage } from "@/components/storefront/media-image";
-import {
-  cad,
-  itemCount,
-  totals,
-  type DeliveryMethod,
-  type OrderLine,
-} from "@/features/commerce/bag";
+import { WatchPhoto } from "@/components/storefront/media-image";
+import { cad, totals, type DeliveryMethod, type OrderLine } from "@/features/commerce/bag";
 
 export function OrderSummary({
   lines,
@@ -24,20 +18,20 @@ export function OrderSummary({
     <aside className="order-summary" aria-label="Order summary">
       <div className="summary-heading">
         <h2>Order summary</h2>
-        <span>{itemCount(amounts.count)}</span>
       </div>
       {showItems && (
         <ul className="summary-lines">
           {lines.map(({ product, quantity, amount }) => (
             <li key={product.id}>
-              <AssetImage decorative asset={product.views.Front} sizes="58px" />
-              <div>
+              <WatchPhoto asset={product.views.Front} sizes="60px" />
+              <div className="summary-line-details">
                 <strong>{product.name}</strong>
                 <small>
-                  Qty {quantity} · {product.reference}
+                  Qty {quantity} ·{" "}
+                  <span className="summary-line-reference">{product.reference}</span>
                 </small>
               </div>
-              <span>{cad(amount)}</span>
+              <span className="summary-line-amount">{cad(amount)}</span>
             </li>
           ))}
         </ul>
@@ -62,7 +56,9 @@ export function OrderSummary({
       </dl>
       {children}
       <p className="summary-note">
-        Shipping and tax are simulated. All amounts are in Canadian dollars.
+        {showItems
+          ? "Shipping and tax are simulated."
+          : "Shipping and tax are simulated. All amounts are in Canadian dollars."}
       </p>
     </aside>
   );

@@ -35,7 +35,7 @@ const routes = selectedRoutes.length ? selectedRoutes : discovered;
 if (routes.some((route) => !discovered.includes(route))) throw new Error("Unknown route");
 const samples = selectedRoutes.length
   ? selectedRoutes
-  : ["/", "/timepieces", "/timepieces/contour-ivory"];
+  : ["/", "/timepieces", "/timepieces/bloom-ivory"];
 writeFileSync(output, "");
 const chrome = await launch({
   chromeFlags: ["--headless", "--disable-extensions", "--disable-background-networking"],
@@ -55,13 +55,13 @@ async function openPage(path, profile) {
       localStorage.setItem(
         "valtier-bag-preview",
         JSON.stringify({
-          state: { items: [{ id: "contour-ivory", quantity: 1 }] },
+          state: { items: [{ id: "bloom-ivory", quantity: 1 }] },
           version: 1,
         }),
       );
       localStorage.setItem(
         "valtier-contour-wishlist",
-        JSON.stringify({ state: { saved: ["contour-ivory"] }, version: 1 }),
+        JSON.stringify({ state: { saved: ["bloom-ivory"] }, version: 1 }),
       );
       sessionStorage.setItem(
         "valtier-demo-receipt",

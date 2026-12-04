@@ -5,21 +5,21 @@ import { checkoutSchema, initialFields } from "./checkout";
 it("restores legacy items and rejects corrupt or discontinued lines", () => {
   expect(
     restoreBag([
-      "contour-ivory",
-      "contour-ivory",
+      "bloom-ivory",
+      "bloom-ivory",
       null,
-      { id: "contour-verdant", quantity: 500 },
+      { id: "bloom-verdant", quantity: 500 },
       { id: "old-watch", quantity: 1 },
-      { id: "contour-midnight", quantity: 1.5 },
+      { id: "bloom-midnight", quantity: 1.5 },
     ]),
   ).toEqual([
-    { id: "contour-ivory", quantity: 1 },
-    { id: "contour-verdant", quantity: maximumQuantity },
+    { id: "bloom-ivory", quantity: 1 },
+    { id: "bloom-verdant", quantity: maximumQuantity },
   ]);
   expect(restoreBag({})).toEqual([]);
 });
 it("calculates demo charges in integer cents from catalogue prices and quantity", () => {
-  const lines = bagLines([{ id: "contour-midnight", quantity: 2 }]);
+  const lines = bagLines([{ id: "bloom-midnight", quantity: 2 }]);
   expect(totals(lines)).toEqual({
     count: 2,
     subtotal: 690000,

@@ -1,18 +1,25 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readReceipt } from "@/features/commerce/checkout";
 import { cad, deliveryMethods, itemCount } from "@/features/commerce/bag";
 import { useShopUi } from "@/features/storefront/state";
 function ReceiptDetails() {
   const [receipt] = useState(readReceipt);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
   return receipt ? (
-    <section className="receipt">
-      <p className="shop-kicker">Simulated order</p>
-      <h1>Order confirmed.</h1>
-      <p>Your demo order is complete. No payment was taken and no shipment will be made.</p>
-      <dl className="receipt-details">
-        <div>
+    <section className="receipt receipt-complete">
+      <header className="receipt-message">
+        <h1 ref={heading} tabIndex={-1}>
+          Order confirmed
+        </h1>
+        <p>This was a simulated order. No payment was taken and no watches will be shipped.</p>
+      </header>
+      <dl className="receipt-register">
+        <div className="receipt-reference">
           <dt>Order reference</dt>
           <dd>{receipt.reference}</dd>
         </div>
@@ -25,17 +32,21 @@ function ReceiptDetails() {
           <dd>{deliveryMethods[receipt.delivery].name}</dd>
         </div>
         <div className="grand-total">
-          <dt>Order total</dt>
+          <dt>Demo order total</dt>
           <dd>{cad(receipt.total)}</dd>
         </div>
       </dl>
-      <Link className="button button-solid" href="/timepieces">
-        Continue exploring
-      </Link>
+      <div className="receipt-actions">
+        <Link className="button button-solid" href="/timepieces">
+          Browse watches
+        </Link>
+      </div>
     </section>
   ) : (
-    <section className="receipt">
-      <h1>No completed order</h1>
+    <section className="receipt receipt-empty">
+      <h1 ref={heading} tabIndex={-1}>
+        No completed order
+      </h1>
       <p>Complete a simulated checkout to see your order reference here.</p>
       <Link className="button button-solid" href="/bag">
         View shopping bag
@@ -47,7 +58,7 @@ export function Confirmation() {
   const ready = useShopUi((s) => s.ready);
   return (
     <main tabIndex={-1} id="main-content" className="transaction-frame receipt-page">
-      {ready ? <ReceiptDetails /> : <p>Loading order confirmation…</p>}
+      {ready ? <ReceiptDetails /> : <p role="status">Loading order confirmation…</p>}
     </main>
   );
 }

@@ -1,5 +1,7 @@
 import type { CatalogueProduct } from "../../data/catalogue";
 export const orders = {
+  "price-asc": "Price, low to high",
+  "price-desc": "Price, high to low",
   featured: "Collection order",
   "name-asc": "Name, A–Z",
   "name-desc": "Name, Z–A",
@@ -35,7 +37,10 @@ export function discover(products: CatalogueProduct[], query: ReturnType<typeof 
     (p) =>
       (!query.dials.length || query.dials.includes(p.dialId)) && matchesSearch(p, query.q),
   );
-  if (query.sort !== "featured") {
+  if (query.sort === "price-asc" || query.sort === "price-desc") {
+    const direction = query.sort === "price-asc" ? 1 : -1;
+    results.sort((a, b) => direction * (a.priceInCents - b.priceInCents));
+  } else if (query.sort !== "featured") {
     const direction = query.sort === "name-asc" ? 1 : -1;
     results.sort((a, b) => direction * a.name.localeCompare(b.name, "en-CA"));
   }

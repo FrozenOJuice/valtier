@@ -77,6 +77,12 @@ input {
   font-size: 0.875rem;
   border: 1px solid var(--color-charcoal);
 }
+.button {
+  border-radius: 3px;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
 .button-solid {
   color: var(--color-ivory);
   background: var(--color-charcoal);
@@ -146,21 +152,93 @@ dialog::backdrop {
   border: 1px solid var(--color-bronze);
 }
 .quantity-control button {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   font-size: 1.2rem;
+}
+.quantity-control button:not(:disabled):hover {
+  background: var(--color-limestone);
 }
 .quantity-control button:disabled {
   color: var(--color-muted);
-}
-.quantity-control button:disabled {
   opacity: 0.55;
   cursor: default;
 }
-.quantity-control span {
+.quantity-control > span {
   min-width: 24px;
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+.bag-indicator {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  vertical-align: middle;
+  width: 44px;
+  height: 44px;
+}
+.bag-count {
+  display: grid;
+  position: absolute;
+  place-items: center;
+  min-inline-size: 16px;
+  block-size: 16px;
+  padding-inline: 3px;
+  border-radius: 100px;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  font: 550 0.67rem/1 var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.commerce-glyph {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .commerce-glyph[data-feedback] > svg {
+    animation: commerce-lift 340ms var(--ease-interface);
+  }
+  .commerce-glyph[data-feedback]::after {
+    position: absolute;
+    inset: -9px;
+    content: "";
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 6%, var(--color-focus) 1px, transparent 1.8px),
+      radial-gradient(circle at 13% 23%, var(--color-focus) 1px, transparent 1.8px),
+      radial-gradient(circle at 87% 23%, var(--color-focus) 1px, transparent 1.8px),
+      radial-gradient(circle at 8% 61%, var(--color-focus) 1px, transparent 1.8px),
+      radial-gradient(circle at 92% 61%, var(--color-focus) 1px, transparent 1.8px);
+    animation: commerce-sparks 380ms var(--ease-interface) both;
+  }
+  .bag-indicator .commerce-glyph[data-feedback]::after {
+    inset: -6px;
+    border: 1px solid var(--color-focus);
+    border-radius: 50%;
+    background: none;
+  }
+  @keyframes commerce-lift {
+    35% {
+      transform: translateY(-2px) scale(1.18);
+    }
+    68% {
+      transform: translateY(0) scale(0.97);
+    }
+  }
+  @keyframes commerce-sparks {
+    from {
+      opacity: 0.85;
+      transform: scale(0.55);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.16);
+    }
+  }
 }
 
 h1 em,

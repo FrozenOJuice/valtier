@@ -1,19 +1,27 @@
 import Link from "next/link";
-import { PanelButton } from "@/components/storefront/controls";
-import { NavigationLinks } from "@/components/storefront/navigation-links";
+import { PanelButton, ShoppingLink, SkipContent } from "@/components/storefront/controls";
+import { NavigationLinks, MobileLocation } from "@/components/storefront/navigation-links";
 import { StorefrontRuntime } from "@/components/storefront/storefront-runtime";
 import "./storefront.css";
 import "./editorial.css";
 import "./discovery.css";
 import "./product.css";
 import "./commerce.css";
+import "./visual.css";
+import "./collections.css";
+import "./refinement.css";
+import "./checkout.css";
 
-export function StorefrontShell({ children }: { children: React.ReactNode }) {
+export function StorefrontShell({
+  children,
+  routeUnavailable = false,
+}: {
+  children: React.ReactNode;
+  routeUnavailable?: boolean;
+}) {
   return (
     <div className="storefront">
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
+      <SkipContent />
       <header className="shop-header">
         <div className="shop-frame header-row">
           <PanelButton name="menu" label="Open navigation" />
@@ -21,35 +29,42 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             VALTIER
           </Link>
           <nav aria-label="Main navigation" className="desktop-nav">
-            <NavigationLinks />
+            <NavigationLinks routeUnavailable={routeUnavailable} />
           </nav>
           <div className="shop-tools">
             <PanelButton name="search" label="Search timepieces" />
-            <PanelButton name="wishlist" label="Open wishlist" />
-            <PanelButton name="bag" label="Open shopping bag" />
+            <ShoppingLink name="wishlist" />
+            <ShoppingLink name="bag" />
           </div>
         </div>
+        {!routeUnavailable && <MobileLocation />}
       </header>
       {children}
       <footer className="shop-footer">
         <div className="shop-frame">
-          <div className="footer-nav">
-            <Link className="wordmark shop-wordmark" aria-label="Valtier home" href="/">
+          <div className="footer-directory">
+            <Link className="footer-wordmark" aria-label="Valtier home" href="/">
               VALTIER
             </Link>
-            <nav aria-label="Footer navigation">
-              <NavigationLinks />
-              <Link prefetch={false} href="/wishlist">
-                View your wishlist
-              </Link>
-              <Link prefetch={false} href="/bag">
-                View your bag
-              </Link>
-            </nav>
-          </div>
-          <div className="footer-note">
-            <span>Valtier is a fictional portfolio storefront. Imagery is AI-generated.</span>
-            <span>Canada · CAD</span>
+            <div className="footer-nav">
+              <div>
+                <p>Valtier</p>
+                <nav aria-label="Footer navigation">
+                  <NavigationLinks routeUnavailable={routeUnavailable} />
+                </nav>
+              </div>
+              <div>
+                <p>Your selections</p>
+                <nav aria-label="Shopping links">
+                  <Link prefetch={false} href="/wishlist">
+                    Wishlist
+                  </Link>
+                  <Link prefetch={false} href="/bag">
+                    Shopping bag
+                  </Link>
+                </nav>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

@@ -6,52 +6,55 @@ import { JournalPhoto } from "@/components/editorial/publication";
 export const metadata: Metadata = pageMetadata(
   "/journal",
   "Journal — Valtier",
-  "Essays on watch design, dial surfaces, automatic movements and the construction of Contour.",
-  articles[0]!.cover.image,
+  "Essays on watch design, dial surfaces, automatic movements and the construction of Bloom and Aperture.",
+  articles[0]!.thumbnail ?? articles[0]!.cover.image,
 );
 export default function Journal() {
-  const [lead, ...others] = articles;
-  if (!lead) throw new Error("The Journal needs a lead article.");
+  const [lead, ...otherArticles] = articles;
+  if (!lead) return null;
   return (
-    <main id="main-content" tabIndex={-1} className="editorial journal-index ed-frame">
-      <header className="journal-masthead">
+    <main id="main-content" tabIndex={-1} className="editorial issue-index ed-frame">
+      <header className="issue-mast">
         <h1>Journal</h1>
-        <p>Notes on the shape, surface and mechanics of a watch.</p>
       </header>
-      <article className="journal-feature">
-        <div className="journal-feature-copy">
-          <p className="shop-kicker">{lead.section}</p>
-          <h2>{lead.title}</h2>
-          <p className="ed-deck">{lead.description}</p>
-          <Link className="ed-link journal-feature-link" href={articlePath(lead.slug)}>
-            Read the essay<span className="sr-only">, {lead.title}</span>
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <div className="journal-feature-photo">
-          <JournalPhoto image={lead.cover.image} sizes="(max-width:45rem) 92vw, 60vw" lead />
-        </div>
+      <article className="issue-lead">
+        <Link href={articlePath(lead.slug)}>
+          <div className="issue-photo">
+            <JournalPhoto
+              image={lead.thumbnail ?? lead.cover.image}
+              sizes="(max-width:45rem) 95vw, 640px"
+              lead
+            />
+          </div>
+          <div className="issue-feature-copy">
+            <p className="shop-kicker">{lead.section}</p>
+            <h2>{lead.title}</h2>
+            <p>{lead.description}</p>
+            <span className="editorial-action">Read the essay</span>
+          </div>
+        </Link>
       </article>
-      <section className="journal-contents">
-        <h2>More essays</h2>
-        <div>
-          {others.map((story) => (
-            <article key={story.slug}>
-              <Link href={articlePath(story.slug)}>
+      <section className="journal-index" aria-labelledby="journal-essays">
+        <h2 id="journal-essays">Essays</h2>
+        <ul>
+          {otherArticles.map((article) => (
+            <li key={article.slug}>
+              <div className="issue-photo">
                 <JournalPhoto
-                  image={story.thumbnail ?? story.cover.image}
-                  sizes="(max-width:45rem) 95px, 150px"
+                  image={article.thumbnail ?? article.cover.image}
+                  sizes="(max-width:45rem) 29vw, 176px"
                 />
-                <div>
-                  <small>{story.section}</small>
-                  <h3>{story.title}</h3>
-                  <p>{story.description}</p>
-                </div>
-                <i aria-hidden="true">↗</i>
-              </Link>
-            </article>
+              </div>
+              <div className="issue-caption">
+                <small>{article.section}</small>
+                <h3>
+                  <Link href={articlePath(article.slug)}>{article.title}</Link>
+                </h3>
+                <p>{article.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </main>
   );

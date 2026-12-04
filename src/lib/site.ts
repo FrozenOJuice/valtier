@@ -8,7 +8,7 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  image: MediaImage,
+  image: MediaImage | undefined,
   article?: { section: string; published: string },
 ): Metadata {
   return {
@@ -29,16 +29,17 @@ export function pageMetadata(
       siteName: article ? "Valtier Journal" : "Valtier · Fictional watchmaking portfolio",
       locale: "en_CA",
       url: siteOrigin ? new URL(path, siteOrigin) : undefined,
-      images: siteOrigin
-        ? [
-            {
-              url: new URL(image.src, siteOrigin),
-              width: image.width,
-              height: image.height,
-              alt: image.alt,
-            },
-          ]
-        : undefined,
+      images:
+        siteOrigin && image
+          ? [
+              {
+                url: new URL(image.src, siteOrigin),
+                width: image.width,
+                height: image.height,
+                alt: image.alt,
+              },
+            ]
+          : undefined,
     },
   };
 }

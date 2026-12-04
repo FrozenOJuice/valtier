@@ -1,7 +1,7 @@
 import { siteOrigin } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
-import { imageProps } from "@/components/storefront/media-image";
+import { imageProps, WatchPhoto } from "@/components/storefront/media-image";
 import type { MediaImage } from "@/data/media";
 import { articlePath, findArticle, type Article } from "@/data/journal/articles";
 import { catalogueProducts } from "@/data/catalogue";
@@ -20,6 +20,7 @@ export function JournalPhoto({
     <Image
       {...imageProps(image, sizes)}
       alt={image.alt}
+      quality={lead ? 85 : undefined}
       loading={lead ? "eager" : "lazy"}
       fetchPriority={lead ? "high" : undefined}
     />
@@ -38,7 +39,6 @@ export function ReadingLinks({ slugs }: { slugs: string[] }) {
               <Link href={articlePath(slug)}>
                 <small>{story.section}</small>
                 <span>{story.title}</span>
-                <i aria-hidden="true">↗</i>
               </Link>
             </li>
           );
@@ -67,9 +67,14 @@ export function ArticleLayout({ article }: { article: Article }) {
         <link itemProp="image" href={article.cover.image.src} />
         <header className="article-cover">
           <div className="ed-frame">
-            <Link className="ed-back" href="/journal">
-              ← Journal
-            </Link>
+            <nav aria-label="Breadcrumb" className="crumbs">
+              <ol>
+                <li>
+                  <Link href="/journal">Journal</Link>
+                </li>
+                <li aria-current="page">{article.title}</li>
+              </ol>
+            </nav>
             <div className="article-opening">
               <div className="article-heading">
                 <p className="shop-kicker" itemProp="articleSection">
@@ -116,44 +121,59 @@ export function ArticleLayout({ article }: { article: Article }) {
             </div>
           </div>
         </header>
-        <div className="ed-frame article-body" itemProp="articleBody">
-          {article.chapters.map((chapter) => (
-            <section className="article-chapter" key={chapter.title}>
-              <div className="chapter-text">
-                <h2>{chapter.title}</h2>
-                {chapter.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              {chapter.plate && (
-                <figure className="margin-plate">
-                  <JournalPhoto
-                    image={chapter.plate.image}
-                    sizes="(max-width:45rem) 80vw, 340px"
-                  />
-                  <figcaption>{chapter.plate.caption}</figcaption>
-                </figure>
-              )}
-              {chapter.pull && (
-                <aside className="margin-quote" aria-hidden="true">
-                  <p>“{chapter.pull}”</p>
-                </aside>
-              )}
-            </section>
-          ))}
+        <div className="ed-frame reader-layout">
+          <nav className="chapter-index" aria-label="Essay contents">
+            <p className="shop-kicker">In this essay</p>
+            <ol>
+              {article.chapters.map((chapter, i) => (
+                <li key={chapter.title}>
+                  <Link href={"#chapter-" + (i + 1)}>{chapter.title}</Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="article-body" itemProp="articleBody">
+            {article.chapters.map((chapter, i) => (
+              <section
+                className="article-chapter"
+                id={"chapter-" + (i + 1)}
+                aria-labelledby={"chapter-title-" + (i + 1)}
+                tabIndex={-1}
+                key={chapter.title}
+              >
+                <div className="chapter-text">
+                  <h2 id={"chapter-title-" + (i + 1)}>{chapter.title}</h2>
+                  {chapter.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                {chapter.plate && (
+                  <figure className="margin-plate">
+                    <JournalPhoto
+                      image={chapter.plate.image}
+                      sizes="(max-width:45rem) 80vw, 340px"
+                    />
+                    <figcaption>{chapter.plate.caption}</figcaption>
+                  </figure>
+                )}
+                {chapter.pull && (
+                  <aside className="margin-quote" aria-hidden="true">
+                    <p>“{chapter.pull}”</p>
+                  </aside>
+                )}
+              </section>
+            ))}
+          </div>
         </div>
       </article>
       <div className="ed-frame article-end">
         <div className="watch-note">
-          <JournalPhoto image={product.views.Front} sizes="86px" />
+          <WatchPhoto asset={product.views.Front} sizes="160px" />
           <div>
             <small>Timepiece in this story</small>
             <h2>
               <Link href={productPath(product.id)}>{product.name}</Link>
             </h2>
-            <Link className="ed-link" href="/craftsmanship">
-              Explore craftsmanship
-            </Link>
           </div>
         </div>
         <ReadingLinks slugs={article.related} />

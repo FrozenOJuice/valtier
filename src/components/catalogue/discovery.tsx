@@ -1,12 +1,15 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { useSyncExternalStore, useRef } from "react";
+import { useSyncExternalStore, useRef, useLayoutEffect } from "react";
 import type { CatalogueProduct } from "@/data/catalogue";
 import { discover, orders, readQuery } from "@/features/catalogue/query";
-import { Icon } from "@/components/storefront/icon";
+import { Dropdown } from "@/components/ui/dropdown";
+import { SearchField } from "@/components/ui/search-field";
 import { ProductCard } from "./product-card";
 
-// Native controls need the new URL synchronously, including while Next is transitioning.
+const sortChoices = Object.entries(orders).map(([value, label]) => ({ value, label }));
+
+// Controls need the new URL synchronously, including while Next is transitioning.
 function subscribeToQuery(notify: () => void) {
   window.addEventListener("popstate", notify);
   window.addEventListener("catalogue-query-change", notify);
@@ -18,13 +21,48 @@ function subscribeToQuery(notify: () => void) {
 const currentQuery = () => window.location.search.slice(1);
 
 export function Discovery({ products }: { products: CatalogueProduct[] }) {
+  useLayoutEffect(() => {
+    try {
+      const target = location.hash.startsWith("#return-")
+        ? document.getElementById(location.hash.slice(8))
+        : null;
+      const saved = target
+        ? sessionStorage.getItem("valtier-scroll:" + location.search + "#" + target.id)
+        : null;
+      const y = saved !== null ? Number(saved) : history.state?.watchScroll;
+      if (target || typeof y === "number") {
+        // Let the route commit and native history restoration settle before positioning the grid.
+        let frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => {
+            target?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+            if (typeof y === "number") window.scrollTo({ top: y, behavior: "instant" });
+            else target?.scrollIntoView({ block: "center" });
+          });
+        });
+        return () => cancelAnimationFrame(frame);
+      }
+    } catch {}
+  }, []);
   const params = useSearchParams();
+  // Next can reuse this screen while committing a new search URL.
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event("catalogue-query-change"));
+  }, [params]);
   const serialized = useSyncExternalStore(subscribeToQuery, currentQuery, () =>
     params.toString(),
   );
   const query = readQuery(new URLSearchParams(serialized), products);
-  const results = discover(products, query);
-  const colours = [...new Map(products.map((product) => [product.dialId, product])).values()];
+  const requestedCollection = new URLSearchParams(serialized).get("collection");
+  const collection = products.some((p) => p.collectionSlug === requestedCollection)
+    ? requestedCollection
+    : null;
+  const results = discover(
+    collection ? products.filter((p) => p.collectionSlug === collection) : products,
+    query,
+  );
+  const families = [
+    ...new Map(products.map((p) => [p.collectionSlug, p.collection])).entries(),
+  ];
   const editingSearch = useRef(false);
   const resultCount = useRef<HTMLSpanElement>(null);
   function change(edit: (params: URLSearchParams) => void, replace = false) {
@@ -37,63 +75,82 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
   }
   function reset() {
     change((p) => {
+      p.delete("collection");
       p.delete("q");
       p.delete("dial");
       p.delete("sort");
     });
     resultCount.current?.focus({ preventScroll: true });
   }
+
+  const tools = (
+    <div className="discovery-tools">
+      <div className="query-field">
+        <label htmlFor="catalogue-query">Search timepieces</label>
+        <SearchField
+          id="catalogue-query"
+          showIcon
+          placeholder="Name or finish"
+          value={query.q}
+          onBlur={() => {
+            editingSearch.current = false;
+          }}
+          onChange={(text) => {
+            change((p) => {
+              if (text) p.set("q", text);
+              else p.delete("q");
+            }, editingSearch.current);
+            editingSearch.current = true;
+          }}
+        />
+      </div>
+      {families.length > 1 && (
+        <fieldset className="collection-filter">
+          <legend>Collection</legend>
+          <div className="collection-options">
+            {[["", "All watches"], ...families].map(([slug, name]) => (
+              <label key={slug}>
+                <input
+                  type="radio"
+                  name="catalogue-collection"
+                  value={slug}
+                  checked={slug === (collection ?? "")}
+                  onChange={() =>
+                    change((params) => {
+                      params.delete("dial");
+                      if (slug) params.set("collection", slug);
+                      else params.delete("collection");
+                    })
+                  }
+                />
+                <span>{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {results.length > 0 && (
+        <div className="sort-field">
+          <label htmlFor="watch-sort">Sort by</label>
+          <Dropdown
+            id="watch-sort"
+            label="Sort by"
+            value={query.sort}
+            options={sortChoices}
+            onChange={(value) =>
+              change((p) => {
+                if (value === "featured") p.delete("sort");
+                else p.set("sort", value);
+              })
+            }
+          />
+        </div>
+      )}
+    </div>
+  );
   return (
     <section className="results-section shop-frame" aria-label="Watch discovery">
-      <div className="discovery-tools">
-        {colours.length > 1 && (
-          <fieldset className="dial-filters">
-            <legend>Dial colour</legend>
-            <div className="colour-options">
-              {colours.map((p) => (
-                <label key={p.dialId}>
-                  <input
-                    type="checkbox"
-                    checked={query.dials.includes(p.dialId)}
-                    onChange={(e) => {
-                      const checked = e.currentTarget.checked;
-                      change((params) => {
-                        params.delete("dial", p.dialId);
-                        if (checked) params.append("dial", p.dialId);
-                      });
-                    }}
-                  />
-                  <span className="dial-dot" style={{ backgroundColor: p.colour }} />
-                  <span>{p.dial}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )}
-        <div className="query-field">
-          <label htmlFor="catalogue-query">Search timepieces</label>
-          <div>
-            <Icon name="search" />
-            <input
-              id="catalogue-query"
-              type="search"
-              placeholder="Name or dial colour"
-              value={query.q}
-              onBlur={() => {
-                editingSearch.current = false;
-              }}
-              onChange={(e) => {
-                const text = e.currentTarget.value;
-                change((p) => {
-                  if (text) p.set("q", text);
-                  else p.delete("q");
-                }, editingSearch.current);
-                editingSearch.current = true;
-              }}
-            />
-          </div>
-        </div>
-      </div>
+      {tools}
       <div className="results-line">
         <div className="count-tools">
           <span role="status" aria-live="polite" ref={resultCount} tabIndex={-1}>
@@ -104,38 +161,23 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
               <button onClick={reset}>Reset view</button>
             )}
         </div>
-        {results.length > 0 && (
-          <label className="sort-field">
-            Sort by{" "}
-            <select
-              value={query.sort}
-              onChange={(e) => {
-                const value = e.currentTarget.value;
-                change((p) => {
-                  if (value === "featured") p.delete("sort");
-                  else p.set("sort", value);
-                });
-              }}
-            >
-              {Object.entries(orders).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
       </div>
       {results.length > 0 ? (
         <div className="catalogue-grid">
           {results.map((product, index) => (
-            <ProductCard key={product.id} product={product} lead={index === 0} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              lead={index === 0}
+              browseQuery={serialized}
+              discovery
+            />
           ))}
         </div>
       ) : (
         <div className="empty-results">
           <h2>No matching timepieces</h2>
-          <p>Try another search or clear your dial selection.</p>
+          <p>Change your search or reset the filters to see the full collection.</p>
           <button className="button button-outline" onClick={reset}>
             Show all timepieces
           </button>

@@ -1,6 +1,6 @@
 # Working on Valtier
 
-Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. Review the storefront at `/`, the catalogue at `/timepieces`, the collection at `/collections/contour`, product pages at `/timepieces/[productId]`, the photographic studies at `/craftsmanship`, editorial pages at `/our-story` and `/journal`, the shopping flow at `/bag`, `/wishlist` and `/checkout`, and the internal manual at `/design-system`.
+Start with the [product vision](docs/vision.md) and [roadmap](docs/roadmap.md) to identify the current phase. Review the storefront at `/`, Watches at `/timepieces` and the collection exhibitions at `/collections/bloom` and `/collections/aperture`, product pages at `/timepieces/[productId]`, the photographic studies at `/craftsmanship`, editorial pages at `/our-story` and `/journal`, the shopping flow at `/bag`, `/wishlist` and `/checkout`, and the internal manual at `/design-system`.
 
 - Follow the [UI standards](docs/ui-standards.md) when changing typography, colours, responsive behaviour, focus or motion.
 - Follow the [architecture guide](docs/architecture.md) for route boundaries, reusable controls, shared client state, form validation and catalogue data.

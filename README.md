@@ -1,34 +1,28 @@
 # Valtier
 
-Valtier is a frontend portfolio project for a fictional luxury watchmaker. Its first collection, Contour, follows one 39 mm automatic watch through four dial finishes. Visitors can compare them, inspect the construction and complete a simulated Canadian guest order. The watch imagery is AI-generated. Checkout uses fictional details and a demo payment method.
+Valtier is a frontend portfolio project for a fictional luxury watchmaker. The storefront pairs six textured steel Bloom watches with five openworked Aperture editions. Visitors can compare all eleven, inspect their construction, read the Journal and complete a simulated Canadian guest order. The watch imagery is AI-generated. Checkout uses fictional details and a demo payment method.
 
-![Valtier's desktop homepage with the Contour Ivory watch beside the campaign headline](docs/portfolio/campaign.webp)
+![Valtier’s Arrival wordmark above the Explore collections control](docs/portfolio/screenshots/arrival-desktop.webp)
 
-[Portfolio case study](docs/portfolio/case-study.md) · [Release and rollback guide](docs/deployment.md)
+[Portfolio case study](docs/portfolio/case-study.md) · [Final acceptance audit](docs/review/final-acceptance.md) · [Deployment and rollback](docs/deployment.md)
 
 ## Inside the storefront
 
-- **Discovery.** Search by name or dial colour, filter and sort the catalogue, then share the resulting URL. Each finish has a dedicated product page with its reference, CAD price, fullscreen gallery and technical specifications. [Phone product view](docs/portfolio/verdant.webp)
-- **Craftsmanship.** Six annotated photographic studies explain the dial, crystal, case, bracelet, crown and movement. Each numbered point has a corresponding text control. A reader can continue from a detail into the relevant Journal essay. [Explore the dial](docs/portfolio/construction.webp)
-- **Editorial.** The Journal uses a shared reading layout with different openings. In the dial-finishing essay, Ivory and Midnight sit side by side so the reader can compare how light reveals the same texture. [Tablet article](docs/portfolio/journal.webp)
-- **Shopping.** The bag and wishlist survive a reload. Guest checkout supports address validation, delivery choice, review and a fictional receipt. Contact and address fields stay in memory. [Bag on tablet](docs/review/phase-8a/selected-tablet.webp) · [Order review on phone](docs/review/phase-8a/order-review-mobile.webp)
+- **Arrival and Bloom.** Scroll from the typography-led opening into Bloom’s six-watch radial. Select a watch to rotate the arrangement into a three-watch preview, or choose an adjacent finish. [Bloom exhibition](docs/portfolio/screenshots/bloom-desktop.webp)
+- **Aperture.** Move between five editions and three photographs through an optical ring. The selected finish and view survive a trip to the product page and back. [Aperture exhibition](docs/portfolio/screenshots/aperture-desktop.webp)
+- **Watches.** One catalogue combines collection filters, material and finish search, sorting and product inspection. A contextual breadcrumb restores the originating query, scroll position and card focus after inspection. [Catalogue](docs/portfolio/screenshots/watches-desktop.webp) · [Phone product](docs/portfolio/screenshots/nocturne-phone.webp)
+- **Craftsmanship and Journal.** The photographic viewer shifts its point of magnification between labelled details. Five essays connect those studies to the watches and their design. [Construction viewer](docs/portfolio/screenshots/craftsmanship-tablet.webp) · [Journal](docs/portfolio/screenshots/journal-tablet.webp)
+- **Shopping.** Wishlist and bag selections persist locally and synchronize across tabs. Checkout keeps contact and shipping details in memory and shows a refreshable receipt with an invented reference. [Order review](docs/portfolio/screenshots/order-review-phone.webp) · [Receipt](docs/portfolio/screenshots/receipt-phone.webp)
 
-## Frontend architecture
+## Architecture and verification
 
-| Concern                | Implementation                                                                                                                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Routes and content     | Next.js App Router and strict TypeScript. Server components render the product and editorial content from typed local records.                                                                                     |
-| Photography and layout | A collection manifest carries each image’s dimensions, crop focus and description. Responsive images, local Instrument Serif and Inter, and shared Tailwind CSS tokens carry the visual system across breakpoints. |
-| Interactions           | Client components handle the gallery, annotations and drawers. Motion and CSS transitions respect reduced-motion settings. The shared layout loads drawer code when a shopper opens a panel.                       |
-| Commerce               | Zustand holds bag and wishlist selections. React Hook Form and Zod manage the guest form. Integer-cent pricing keeps the bag, review and receipt in agreement.                                                     |
+Next.js App Router and strict TypeScript render the editorial and product routes from local records. Inter, Instrument Serif, Tailwind CSS and route styles define the visual system. Responsive Next Image sources share intrinsic dimensions and focal points. Client components handle galleries, catalogue history, the native search dialog and reduced-motion-aware transitions.
 
-The project runs without a commerce backend, API credentials or a payment provider. [Architecture and data ownership](docs/architecture.md)
+The collection registry drives shared product pages, browsing, search, saved selections and metadata. A new collection can use the standard editorial presentation. Bloom and Aperture opt into their own exhibitions. Historical Midnight and Graphite remain resolvable for saved selections. [Adding a collection](docs/architecture.md#adding-a-collection)
 
-## Performance and testing
+Zustand holds selections, React Hook Form and Zod validate guest checkout, and integer-cent calculations share the same pricing across bag, review and receipt. Vitest tests model and asset integrity. Playwright exercises real browser navigation, axe checks and the complete shopping journey, including verification that guest details stay out of requests and browser storage. The acceptance report records current production-build Lighthouse measurements, tested browser engines and release requirements. [Final acceptance results](docs/review/final-acceptance.md)
 
-On the Phase 8C **local production builds**, median mobile Lighthouse performance was **97** for Home, **96** for Timepieces and **97** for Contour Ivory. All three desktop medians were **100**. The populated checkout’s mobile layout shift fell from **0.328 to 0.000**. Our Story measured **94** on mobile. These are lab measurements with simulated throttling. [Conditions and route-by-route measurements](docs/review/engineering-quality.md)
-
-Vitest covers catalogue data, image records, prices and deployment settings. Playwright exercises real browser navigation, keyboard focus, axe accessibility checks and the journey from discovery to receipt, including checks for guest data in requests and browser storage. In Phase 8D, 24 unit tests and 70 desktop and mobile Chromium checks passed. A separate production rehearsal passed 20 release checks across Chromium, Firefox and WebKit. [Release verification](docs/deployment.md#local-verification)
+The final local production rehearsal recorded mobile Lighthouse medians of 100 for Home, 98 for Watches and 92 for checkout. The build passed 26 unit tests and 184 browser checks across Chromium, Firefox and WebKit. [Measurement conditions and raw results](docs/review/final-acceptance.md#performance-and-discovery)
 
 ## Run locally
 
@@ -39,15 +33,15 @@ npm ci
 npm run dev
 ```
 
-Open the [storefront](http://localhost:3000/) or [local design system](http://localhost:3000/design-system). To try checkout, choose Midnight, add it to the bag, set the quantity to two and use fictional Canadian contact and address details. Express delivery brings the demo total to CAD $7,271.25.
+Open the [storefront](http://localhost:3000/) or [local design system](http://localhost:3000/design-system). To try the mixed order from acceptance testing, add two Bloom Amaranth watches and one Aperture Nocturne. Choose **Fill demo details**, **Express delivery**, and **Use demo payment**. Review and confirmation show a simulated total of CAD $26,696.25.
 
 ```sh
 npx playwright install chromium
 npm run check
 ```
 
-The check runs Prettier, ESLint, strict TypeScript, Vitest, the production build and desktop and mobile Chromium tests. After the build, install the additional engines with `npx playwright install firefox webkit` and run `npm run test:cross-browser`. Playwright starts its own local production server on port 3117.
+The check runs formatting, lint, strict type checking, Vitest, the production build and desktop and mobile Chromium tests. After building, install the additional engines with `npx playwright install firefox webkit` and run `npm run test:cross-browser`. Playwright starts the production server on port 3117.
 
-## Release status
+## Release
 
-Prepared for Vercel. The production domain and release approval are pending. Physical-device and live screen-reader checks remain open, together with the people-free photography replacements. [Release procedure](docs/deployment.md) · [Photography checklist](docs/visual-assets.md#prioritized-production-checklist) · [Storefront audit](docs/review/final-audit.md)
+The canonical production domain and release approval are pending. Physical-device and live screen-reader checks remain open. Generated photography and four Bloom dial tints remain portfolio imagery, with replacement requirements tracked for Phase 8B. [Deployment guide](docs/deployment.md) · [Photography checklist](docs/visual-assets.md#prioritized-production-checklist)

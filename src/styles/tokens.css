@@ -1,12 +1,12 @@
 @theme static {
-  --color-ivory: #f4f0e9;
-  --color-limestone: #d8d0c3;
-  --color-silver: #a6a7a5;
-  --color-bronze: #918477;
-  --color-charcoal: #292824;
-  --color-muted: #655f56;
-  --color-rule: #cec6b9;
-  --color-focus: #755731;
+  --color-ivory: #f2f4f8;
+  --color-limestone: #dde2ec;
+  --color-silver: #a8b2c5;
+  --color-bronze: #758095;
+  --color-charcoal: #141a29;
+  --color-muted: #4e596d;
+  --color-rule: #c9cfdb;
+  --color-focus: #263ec3;
   --color-error: #8e352d;
   --font-display: var(--valtier-display), Georgia, serif;
   --font-sans: var(--valtier-sans), Arial, sans-serif;

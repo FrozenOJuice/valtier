@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 const swatches = [
-  { name: "Ivory", hex: "#F4F0E9" },
-  { name: "Limestone", hex: "#D8D0C3" },
-  { name: "Silver", hex: "#A6A7A5" },
-  { name: "Bronze", hex: "#918477" },
-  { name: "Charcoal", hex: "#292824" },
+  { name: "Platinum", hex: "#F2F4F8" },
+  { name: "Mist", hex: "#DDE2EC" },
+  { name: "Silver", hex: "#A8B2C5" },
+  { name: "Cobalt", hex: "#263EC3" },
+  { name: "Graphite", hex: "#141A29" },
 ] as const;
 export function Palette() {
   const [feedback, setFeedback] = useState("");
@@ -23,10 +23,7 @@ export function Palette() {
         {swatches.map(({ name, hex }) => (
           <button type="button" key={name} className="swatch" onClick={() => copy(name, hex)}>
             <span className="sr-only">Copy </span>
-            <span
-              className="colour-chip"
-              style={{ backgroundColor: `var(--color-${name.toLowerCase()})` }}
-            >
+            <span className="colour-chip" style={{ backgroundColor: hex }}>
               <span className="copy-glyph" aria-hidden="true" />
             </span>
             <span className="colour-info">

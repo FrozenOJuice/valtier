@@ -94,52 +94,13 @@ html:has(.storefront) {
   border-block: 1px solid var(--color-rule);
 }
 .discovery-tools legend,
-.query-field > label {
+.query-field > label,
+.sort-field > label {
   display: block;
   font: 500 0.75rem/1.4 var(--font-sans);
   letter-spacing: 0.04em;
   color: var(--color-muted);
   margin-bottom: 5px;
-}
-.colour-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.colour-options label {
-  cursor: pointer;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  gap: 8px;
-  border: 1px solid var(--color-rule);
-  padding: 6px 12px;
-  font-size: 0.86rem;
-}
-.colour-options input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-.colour-options label:has(input:checked) {
-  border-color: var(--color-charcoal);
-  box-shadow: inset 0 -2px var(--color-charcoal);
-}
-.colour-options label:has(input:focus-visible) {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-.dial-dot {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 1px solid #514d454a;
-  border-radius: 50%;
-  flex: none;
 }
 .query-field > div {
   display: flex;
@@ -167,8 +128,7 @@ html:has(.storefront) {
   color: var(--color-muted);
 }
 .results-line,
-.count-tools,
-.sort-field {
+.count-tools {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -183,17 +143,6 @@ html:has(.storefront) {
   text-decoration: underline;
   text-underline-offset: 3px;
   min-height: 36px;
-}
-.sort-field {
-  gap: 7px;
-}
-.sort-field select {
-  cursor: pointer;
-  min-height: 40px;
-  color: var(--color-charcoal);
-  appearance: auto;
-  font: inherit;
-  background: transparent;
 }
 .catalogue-grid {
   display: grid;
@@ -265,70 +214,14 @@ html:has(.storefront) {
 .empty-results .button {
   margin-top: 20px;
 }
-.collection-cover {
-  margin: 10px 0 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--color-charcoal);
-  color: var(--color-ivory);
-}
-.collection-cover-copy {
-  padding: clamp(34px, 4vw, 65px) var(--shop-pad) clamp(34px, 4vw, 65px)
-    max(var(--shop-pad), calc((100vw - var(--measure)) / 2 + var(--shop-pad)));
-  align-self: center;
-}
-.collection-cover-copy .shop-kicker,
-.collection-cover-copy p {
-  color: var(--color-limestone);
-}
-.collection-cover-copy h1 {
-  font-size: clamp(5rem, 8.5vw, 9rem);
-  margin: 12px 0;
-}
-.collection-cover-copy p {
-  max-width: 42ch;
-}
-.collection-cover-copy ul {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 22px;
-  font-size: 0.85rem;
-}
-.collection-cover-copy li + li {
-  padding-left: 12px;
-  border-left: 1px solid var(--color-bronze);
-}
-.collection-cover-photo {
-  position: relative;
-  overflow: hidden;
-}
-.collection-cover-photo img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  object-fit: cover;
-}
-.collection-cover + .results-section .discovery-tools {
-  border-top: 0;
-}
 @media (max-width: 60rem) {
   .catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .collection-cover-copy {
-    padding-block: 30px;
   }
 }
 @media (max-width: 52rem) {
   .storefront {
     --header-height: 65px;
-  }
-  .colour-options {
-    gap: 5px;
-  }
-  .colour-options label {
-    padding-inline: 9px;
   }
 }
 @media (max-width: 42rem) {
@@ -373,19 +266,6 @@ html:has(.storefront) {
   .query-field > label {
     margin-bottom: 3px;
   }
-  .colour-options label {
-    font-size: 0.8rem;
-    padding-inline: 8px;
-    gap: 5px;
-    min-height: 38px;
-  }
-  .colour-options {
-    gap: 4px;
-  }
-  .colour-options .dial-dot {
-    width: 11px;
-    height: 11px;
-  }
   .results-line {
     gap: 4px;
     min-height: 55px;
@@ -394,36 +274,10 @@ html:has(.storefront) {
     gap: 7px;
     flex-wrap: wrap;
   }
-  .sort-field {
-    gap: 4px;
-    flex-shrink: 0;
-  }
   .product-name {
     font-size: 1.48rem;
   }
   .catalogue-grid {
     gap: 22px 12px;
-  }
-  .collection-cover {
-    grid-template-columns: minmax(0, 1fr) 36%;
-  }
-  .collection-cover-copy {
-    padding: 20px var(--shop-pad);
-  }
-  .collection-cover-copy h1 {
-    font-size: clamp(3.1rem, 11vw, 4.4rem);
-    margin-block: 6px;
-  }
-  .collection-cover-copy ul {
-    flex-wrap: wrap;
-    margin-top: 12px;
-    gap: 6px;
-    font-size: 0.75rem;
-  }
-  .collection-cover-copy li + li {
-    padding-left: 6px;
-  }
-  .collection-cover-copy p {
-    font-size: 0.875rem;
   }
 }

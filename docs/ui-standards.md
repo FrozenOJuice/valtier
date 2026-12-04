@@ -2,15 +2,15 @@
 
 ## Colour and type
 
-| Token     | Value   | Role                                    |
-| --------- | ------- | --------------------------------------- |
-| Ivory     | #F4F0E9 | Page surface and light text             |
-| Limestone | #D8D0C3 | Secondary surfaces and restrained fills |
-| Silver    | #A6A7A5 | Metallic detail                         |
-| Bronze    | #918477 | Rules, borders and mechanical detail    |
-| Charcoal  | #292824 | Primary text and actions                |
+| Token    | Value   | Role                            |
+| -------- | ------- | ------------------------------- |
+| Platinum | #F2F4F8 | Primary field and reversed type |
+| Mist     | #DDE2EC | Silver surfaces                 |
+| Silver   | #A8B2C5 | Metallic detail                 |
+| Cobalt   | #263EC3 | Active navigation and focus     |
+| Graphite | #141A29 | Type and transaction summaries  |
 
-Use the semantic muted, focus, rule and error tokens for interface states. Keep small copy dark on light surfaces. Pair Instrument Serif regular and italic for editorial type with Inter for reading and controls. Both families ship locally. Use monospace for technical values such as hex codes. Body copy starts at 1 rem and secondary metadata at 0.75 rem.
+Use Inter for display titles, finish names, controls and body text. Instrument Serif gives essays, the collection signature and close-reading notes a distinct voice. Both families ship locally. Use monospace for technical values such as hex codes. Body copy starts at 1 rem and secondary metadata at 0.75 rem.
 
 ## Layout
 
@@ -22,50 +22,62 @@ Use semantic headings, native links and buttons, persistent field labels and vis
 
 Native radio groups support arrow keys. Native modal dialogs contain focus, support Escape and restore focus to their trigger. Link validation errors to their input. Announce copy and form outcomes through a live region.
 
-Use 140 ms transitions for local feedback. The email example uses Motion for a short confirmation fade. Respect reduced-motion preferences in CSS and Motion. Keep browsing, reading and navigation immediate.
+Use 140–240 ms transitions for local feedback with `--ease-interface`. Change colour, underline or lift an object slightly on hover and keyboard focus. Keep the frame, product name and controls anchored during an image or finish change. A deliberate exhibition transition can take longer when the choreography explains where the product went. Bloom opens in 600 ms and returns in 300 ms. Aperture uses a short lens push for the dial and an in-place focus transition for the rear photograph. Routine reading, selection and purchase actions respond immediately. Respect reduced motion in CSS and Motion.
+
+Give a successful add a brief lift at the bag icon and a save a small burst at the heart. Keep the bag count, filled heart and accessible confirmation immediate, including with reduced motion enabled.
+
+Keep shopping confirmations in a screen-reader live region and reflect the change in the corresponding control or list.
 
 ## Storefront compositions
 
-The main campaign pairs live type with an unobstructed watch image. At phone widths the portrait source leads, followed by the headline and discovery action. Four dial views share scale and framing for comparison. Smaller editorial crops run as an inset photo essay with captions. The storefront has a shared header and footer; the internal manual retains its own navigation.
+Keep homepage collection previews free of prices. Show prices in the shopping and dedicated collection experiences.
 
-The sticky header links to Timepieces, Craftsmanship, Journal and Our Story. At compact widths the same destinations move into a modal menu. Escape dismisses panels and restores trigger focus. Following a menu link moves focus to its section. Heart controls expose saved state with a pressed attribute and a filled outline. Material notes use native disclosures. Storefront motion is limited to the shared short feedback transitions and respects reduced motion.
+Arrival introduces the wordmark and one collection entry point. Bloom’s radial watches are local preview controls. Selecting one rotates the group, brings the adjacent watches into view and reveals the Shop link. Preserve the coordinated forward motion and fast return. Aperture holds a single photograph inside its optical frame. An edition change may move the photograph and ring, while a view change keeps its position stable.
+
+Use the homepage and product pages as the visual reference for the rest of the store. Give each screen one clear subject. Use cool silver fields for objects and editorial work, graphite for instruments and summaries, and colour sparingly for the object or selected state. Keep the scale confident while holding actions close to the content they affect. Prefer the owner-approved watch cutouts for shopping and reserve full photographic crops for editorial context.
+
+The mandatory [wayfinding standards and control audit](review/wayfinding.md) govern the shared header, route hierarchy, overlays and purchase flows. Desktop and mobile share the same destinations. Keep the active department visible and restore keyboard focus on dismissal.
 
 ## Catalogue and collections
 
-Lead catalogue pages with upright Instrument Serif titles and use italics sparingly in editorial headlines. The catalogue gives the grid priority; a collection can introduce its materials and specifications in a short photographic cover.
+Watches is the single searchable inventory. Group search, collection choices and sort in a left rail that stays below the desktop header while results scroll. Place the same controls immediately above results on smaller screens. Use one row or list for All watches and the available collections. Search covers names, finishes and materials. Preserve the query, originating watch and scroll position through product inspection.
 
-Use consistent 4:5 product frames. Hovering with a mouse or focusing a card with the keyboard reveals the angled view. Touch users can open the product page and select the Angle thumbnail. Keep the wishlist button separate from the product link. Label colour swatches in text and indicate selection with a stronger edge. Only show filters that distinguish products in the current scope. Respect reduced motion for the image transition.
+Carry the header search query into Watches when opening its results. Give search fields a 44 px clear button when they contain text and return focus to the field after clearing.
+
+Maintain a stable comparison frame within each grid. Watches can reveal the angled view on desktop hover or keyboard focus. Related watches use a consistent front cutout with a small lift and scale on hover. Touch users open the product page to inspect another view. Keep the wishlist control separate from the product link. Label finishes in text and indicate selection with a stronger edge. Use the shared dropdown for sorting and other single-select lists that need a compact control. Match the [select-only combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/) for keyboard and focus behaviour.
 
 ## Product inspection and purchase
 
-Present the name, reference, price, dial choice and purchase action together. Give each dial swatch a named link and identify the current page. On phones, repeat the purchase action in a fixed bar after the inline controls have scrolled above the sticky header.
+Place the name next to the watch and group the price, finish and purchase action together. Put the reference number in the specifications. Scroll smoothly to the specifications unless reduced motion is enabled. Give each finish a named link and identify the current page. On phones, repeat the purchase action in a fixed bar after the inline controls have scrolled above the sticky header.
 
-Show the complete watch in a reserved image frame. Give each thumbnail a label and a pressed state. In fullscreen, use Previous and Next or the horizontal arrow keys to change images at fit size. At 2×, use touch, a trackpad or the focused viewport’s arrow keys to pan. Escape closes the viewer and restores focus.
+Show the complete watch in a reserved image frame. Order the available views Front, Angle, Side, Dial and Caseback. Give each thumbnail a label and pressed state. Selecting a thumbnail updates the photograph inline. Use transparent masters or source-specific outlines so photo backdrops stay out of the shopping view.
 
-Provide each photographic point with a numbered button, a text equivalent and an announced description. Keep the full image visible so the markers stay on their subjects. Honour reduced motion for both chapter changes and catalogue transitions.
+Give each optical study named part and detail controls and an announced description. Preserve both choices when returning from a related essay. Honour reduced motion for both chapter changes and catalogue transitions.
 
 ## Bag, wishlist and checkout
 
-Use a separate line for each finish with its image, reference, quantity, unit price and line total. Quantity controls and named remove actions remain operable by keyboard. Announce changes in a polite status region and show the combined quantity on the bag control. The internal manual includes a working quantity specimen.
+Keep the Wishlist heading clear. Give each saved watch one linked front photograph and title, a readable price, and a separate action row with Add to bag and Remove. The product name identifies the finish. Keep reference numbers and quantities in the shopping bag, where they support order review.
 
-Keep checkout labels visible, associate inline errors with their fields and focus the first invalid control. Each step has a named heading, a current-step indicator and a route back to completed steps. Use native autofill tokens for contact and Canadian shipping fields. Ask visitors to use fictional details. The demo payment selection collects no credentials.
+Give each bag item a linked front photograph and title, with its reference and unit price beside the title. Stack Move to wishlist and Remove at the top right, alongside the product details. Use labelled heart and trash buttons on wide cards and keep accessible names when the icons stand alone on compact cards. Pair the quantity control with the item total in the row below. Keep the heading and summary free of repeated item counts. Announce quantity changes within the control and show the combined quantity in the header badge. The internal manual shows the quantity control and badge working together.
 
-Show CAD values with two decimals in transaction summaries. Keep subtotal, delivery, demo tax and total in reading order. Place the final submission action directly beneath the total. On narrow screens the summary follows the form in a single column.
+Keep checkout labels visible, associate inline errors with their fields and focus the first invalid control. Give Details and Review distinct page headings and a two-step progress indicator. Group contact, shipping, delivery and payment in the form. Give review one Edit details action next to the information it changes. Opt the demo checkout out of browser autofill. Offer fictional contact and shipping information through Fill demo details. The demo payment selection collects no credentials.
+
+Show CAD values with two decimals in transaction summaries. Keep subtotal, delivery, demo tax and total in reading order. Place the final submission action directly beneath the total. On narrow screens the summary follows the form in a single column. On confirmation, prioritize the order reference and demo total alongside a clear statement that the order produced no charge or shipment.
 
 ## Editorial pages
 
-Use the display serif for headlines and pull quotes, and the existing sans serif for article text and photographic captions. Keep body paragraphs within a comfortable reading measure. The story cover uses the upper part of the landscape campaign and keeps its title in the negative space to the left of the dial. Phones use the matched Ivory front, with the title on its own ivory surface above the image.
+Use Inter for the Journal masthead, lead story and article headlines. Use Instrument Serif for chapter headings and pull quotes. Feature one lead essay and give the rest a compact index with a thumbnail, subject and short description. Keep the article's chapter links beside its reading column on wide screens. Our Story opens with the complete Bloom profile and pairs each collection's design notes with its photograph and Journal link.
 
 Choose the opening to suit the subject. A portrait shows the complete design, paired dial crops support comparison, and a small bench study gives the mechanical essay a quieter opening. Keep temporary macro crops within their useful scale. Captions explain what to look for. A pull quote repeats an excerpt visually and is hidden from assistive technology so the passage is read once.
 
-Give each article one headline, a publication line, chapter headings, related reading and a named link to its timepiece. Navigation and explanatory material remain available without animation or hover. Keep the enlarged study buttons and equivalent text controls in the craftsmanship guide.
+Give each article one headline, a publication line, chapter headings, related reading and a named link to its timepiece. Navigation and explanatory material remain available without animation or hover. In Craftsmanship, place the part selector above the photographic viewer and group detail buttons with their explanation.
 
 ## Storefront continuity
 
 Align the header, discovery grids, product spread and editorial frames to the shared outer measure and storefront gutter. Narrower text and transaction columns keep their own reading widths. Scope display headlines to their composition so utility headings retain their assigned size.
 
-Mark the active navigation section, including the parent of a collection, product or article. Give phone header actions a 44 px target. Keep the drawer heading, dismissal and primary action in view while the result list scrolls. When removing a line, move keyboard focus to a neighbouring product or the drawer heading. Honour reduced motion on entry.
+Mark the active navigation section, including the parent of a collection, product or article. Give phone header actions a 44 px target. Keep drawer headings, dismissal, search and the results action visible while the list scrolls. Use destination names for links, clear verbs for controls and a strong primary action when a choice commits the next step. Reserve direction marks for meaningful movement cues. Leave decorative counters, generic promotional labels and repeated actions out of the layout. When removing a line, move keyboard focus to a neighbouring product or the page heading.
 
-Lead a phone product page with the reference, name and CAD price before the photograph. Label each dial swatch and put specifications directly after the purchase area. In the reading column, omit repeated pull quotes when they would sit immediately beneath their source paragraph.
+Use the same product page layout across collections. Present the reference number with the specifications and use named finish controls with a visible selected state. Keep related photographs on the same front view for comparison. In the reading column, omit repeated pull quotes when they would sit immediately beneath their source paragraph.
 
-Account for the sticky header when scrolling focused elements into view, and leave room below focus when the mobile purchase bar is visible. A dismissed gallery returns focus to the button that opened it, including pointer activation in WebKit. Search result photographs alongside a spoken watch name can use empty alternative text. Reserve the first screen of a transaction while local selections restore.
+Account for the sticky header when scrolling focused elements into view, and leave room below focus when the mobile purchase bar is visible. Search result photographs alongside a spoken watch name can use empty alternative text. Reserve the first screen of a transaction while local selections restore.

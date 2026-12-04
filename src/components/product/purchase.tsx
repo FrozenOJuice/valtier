@@ -1,53 +1,81 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { useBag, useShopUi } from "@/features/storefront/state";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useBag } from "@/features/storefront/state";
 import { SaveButton } from "@/components/storefront/controls";
+import { createPortal } from "react-dom";
+import Link from "next/link";
 import { Icon } from "@/components/storefront/icon";
 export function Purchase({ id, name, price }: { id: string; name: string; price: string }) {
   const add = useBag((s) => s.add);
   const inBag = useBag((s) => s.items.some((item) => item.id === id));
-  const open = useShopUi((s) => s.open);
+  const [added, setAdded] = useState(false);
   const anchor = useRef<HTMLDivElement>(null);
   const [pastPurchase, setPastPurchase] = useState(false);
   useEffect(() => {
     const el = anchor.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        setPastPurchase(
-          Boolean(entry && entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0)),
-        ),
-      { rootMargin: "-65px 0px 100% 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      setPastPurchase(el!.getBoundingClientRect().bottom <= 65);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const resize = new ResizeObserver(schedule);
+    resize.observe(el.closest("main") ?? el);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
-  function purchase(event: React.MouseEvent<HTMLButtonElement>) {
-    event.currentTarget.focus({ preventScroll: true });
-    if (!inBag) add(id);
-    open("bag");
-  }
-  const action = inBag ? "View in bag" : "Add to bag";
+  const purchaseGroup = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (added && inBag)
+      purchaseGroup.current?.querySelector("a")?.focus({ preventScroll: true });
+  }, [added, inBag]);
+  const action = inBag ? (
+    <Link className="button button-solid" href="/bag">
+      View shopping bag
+    </Link>
+  ) : (
+    <button
+      className="button button-solid"
+      onClick={(e) => {
+        purchaseGroup.current = e.currentTarget.parentElement;
+        add(id);
+        setAdded(true);
+      }}
+    >
+      <Icon name="bag" />
+      Add to bag
+    </button>
+  );
   return (
     <>
       <div ref={anchor} className="purchase-actions">
-        <button className="button button-solid" onClick={purchase}>
-          <Icon name="bag" />
-          {action}
-        </button>
+        {action}
         <SaveButton id={id} name={name} />
       </div>
-      {pastPurchase && (
-        <div className="mobile-purchase" aria-label="Purchase selected timepiece">
-          <div>
-            <strong>{name}</strong>
-            <small>{price}</small>
-          </div>
-          <button className="button button-solid" onClick={purchase}>
+      <p className="sr-only" role="status">
+        {added && inBag ? name + " added to your bag." : ""}
+      </p>
+      {pastPurchase &&
+        createPortal(
+          <div className="mobile-purchase" aria-label="Purchase selected timepiece">
+            <div>
+              <strong>{name}</strong>
+              <small>{price}</small>
+            </div>
             {action}
-          </button>
-        </div>
-      )}
+          </div>,
+          document.querySelector(".storefront") ?? document.body,
+        )}
     </>
   );
 }

@@ -602,3 +602,8 @@ footer:has(.footer-inner) {
 .sample-serif span {
   font-family: var(--valtier-italic), var(--font-display);
 }
+
+.collection-demo .button {
+  margin-top: 12px;
+  gap: 10px;
+}

@@ -42,13 +42,7 @@ export const checkoutSchema = z.object({
   payment: z.boolean().refine((value) => value, "Select the demo payment method to continue."),
 });
 export type CheckoutFields = z.infer<typeof checkoutSchema>;
-export const steps = ["Contact", "Address", "Delivery", "Payment", "Review"] as const;
-export const stepFields: (keyof CheckoutFields)[][] = [
-  ["name", "email"],
-  ["address", "apartment", "city", "province", "postal"],
-  ["delivery"],
-  ["payment"],
-];
+export const steps = ["Details", "Review"] as const;
 export const initialFields: CheckoutFields = {
   name: "",
   email: "",
@@ -59,6 +53,16 @@ export const initialFields: CheckoutFields = {
   postal: "",
   delivery: "standard",
   payment: false,
+};
+
+export const demoContactDetails: Omit<CheckoutFields, "delivery" | "payment"> = {
+  name: "Alex Example",
+  email: "alex@example.test",
+  address: "42 Fictional Avenue",
+  apartment: "",
+  city: "Calgary",
+  province: "AB",
+  postal: "T2P 1A1",
 };
 
 const receiptSchema = z.object({

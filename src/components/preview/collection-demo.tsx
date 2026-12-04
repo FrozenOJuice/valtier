@@ -1,26 +1,31 @@
 "use client";
-import { contour, contourPrice } from "@/data/contour";
+import Link from "next/link";
+import { productPath } from "@/features/catalogue/routes";
+import { bloom, bloomPrice } from "@/data/bloom";
 import { useSelection } from "@/features/collection/selection";
 export function CollectionDemo() {
   const selected = useSelection((state) => state.selected);
   const select = useSelection((state) => state.select);
-  const variant = contour.variants.find((item) => item.id === selected)!;
+  const variant = bloom.variants.find((item) => item.id === selected)!;
   return (
     <div className="collection-demo">
       <div>
         <div className="eyebrow">Dial selection</div>
         <h3>
-          Contour <em>{variant.name}</em>
+          Bloom <em>{variant.name}</em>
         </h3>
         <p>39 mm · Stainless steel · Automatic</p>
         <p className="price">
-          {contour.currency} {contourPrice}
+          {bloom.currency} {bloomPrice}
         </p>
+        <Link className="button button-outline" href={productPath("bloom-" + variant.id)}>
+          View Bloom {variant.name} <span aria-hidden="true">↗</span>
+        </Link>
       </div>
       <fieldset>
         <legend>Dial colour</legend>
         <div className="variant-options">
-          {contour.variants.map((option) => (
+          {bloom.variants.map((option) => (
             <label key={option.id}>
               <input
                 type="radio"
