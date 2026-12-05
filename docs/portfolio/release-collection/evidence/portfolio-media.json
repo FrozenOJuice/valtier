@@ -1,0 +1,108 @@
+{
+  "stills": [
+    {
+      "path": "stills/aperture-desktop.webp",
+      "bytes": 53542,
+      "sha256": "f103640f04c3385e3f719c9bf016d726aff58b4ab257eab75677ec38345f61fa"
+    },
+    {
+      "path": "stills/aperture-phone.webp",
+      "bytes": 34346,
+      "sha256": "dee183265f8a5f1b8c4ac2f21ffee50c07613372564670d4137f9cf01a5f62af"
+    },
+    {
+      "path": "stills/arrival-desktop.webp",
+      "bytes": 23764,
+      "sha256": "5c7abccc8fd38a73c77d6625367d1a12327a38fece7d0f21c8ed4cbb3240d917"
+    },
+    {
+      "path": "stills/arrival-phone.webp",
+      "bytes": 17532,
+      "sha256": "be025b059a6fc5c87ae53ed06eef2d7fa0ae645f1f5758425958e757e5726c63"
+    },
+    {
+      "path": "stills/bag-phone.webp",
+      "bytes": 36796,
+      "sha256": "5cec0d7242564a9f083cf67bf6c59917dd2b2fad17f631d88ebab15fbd33733a"
+    },
+    {
+      "path": "stills/bloom-radial-desktop.webp",
+      "bytes": 54942,
+      "sha256": "b5be52ff93b53c289e382372c3696bba28e25479a31dbd562b799b357a64fa0a"
+    },
+    {
+      "path": "stills/bloom-radial-phone.webp",
+      "bytes": 31586,
+      "sha256": "46ea45ca29ce4dc9ab2ef2432572cfb9f773ecfd09241d06acd2d066a7b4bb1c"
+    },
+    {
+      "path": "stills/checkout-details-phone.webp",
+      "bytes": 24852,
+      "sha256": "2e8bf6dd9c80ab82fe69dab782ff1eb2d9c4e0b71bcea935c28b05e760dc2816"
+    },
+    {
+      "path": "stills/checkout-review-phone.webp",
+      "bytes": 39794,
+      "sha256": "d280b985b56fb0fc4f8180f5402bbff40a39e159f06bfe168eedad7d8bea1e8f"
+    },
+    {
+      "path": "stills/craftsmanship-tablet.webp",
+      "bytes": 76506,
+      "sha256": "4fba9c108b68c2861a28d70aab494a6848281277d495bc204f85bcaa17dc7b84"
+    },
+    {
+      "path": "stills/nocturne-phone.webp",
+      "bytes": 30278,
+      "sha256": "92ea939c95a442e7fd7e499e30107729298a27d90d384a394e396f28e215da2e"
+    },
+    {
+      "path": "stills/receipt-phone.webp",
+      "bytes": 17720,
+      "sha256": "933e81f7a0f110de9fe6b08159f592b1abdedb42634480c32388e583ac0ab29e"
+    },
+    {
+      "path": "stills/verdant-corrected-front.webp",
+      "bytes": 21754,
+      "sha256": "203bfd29c1c7ec7a9c4d198c9120f711e1736eda46da403d1b3e1cfa54c4b593"
+    },
+    {
+      "path": "stills/verdant-desktop.webp",
+      "bytes": 40982,
+      "sha256": "627cb020f929060cd393d9d6bb7aee23dc31730b2da92b6333a9e2ebe025b717"
+    },
+    {
+      "path": "stills/watches-desktop.webp",
+      "bytes": 50892,
+      "sha256": "a354d921085d577e9c552cff832c6c900a7d1c8fe7bf06504e702c5b7caf844a"
+    }
+  ],
+  "recordings": [
+    {
+      "path": "recordings/aperture-optical-viewer.mp4",
+      "bytes": 577040,
+      "sha256": "ee7d33ba067b040168113d8ced6b0eb1faa5070517503921059e3d1b8a34a0f9",
+      "durationSeconds": 7.52,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "recordings/arrival-to-bloom.mp4",
+      "bytes": 663543,
+      "sha256": "e5c374e93b61c38c5aaf904cf7a1f61e5c57d4aaea56cda82d2a90fd9a17fb7e",
+      "durationSeconds": 7.04,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "recordings/mobile-demo-order.mp4",
+      "bytes": 200166,
+      "sha256": "3a93db50e46fd96d05b0ed708d9e8b28f49e794fee7b31f09f773baade584905",
+      "durationSeconds": 7.08,
+      "codec_name": "h264",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

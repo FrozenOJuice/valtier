@@ -1,0 +1,19 @@
+# Gallery photography acceptance
+
+Reviewed every available public gallery role on the [Bloom](evidence/bloom-view-audit.webp) and [Aperture](evidence/aperture-view-audit.webp) contact sheets from the latest production build. The [inventory](evidence/gallery-sources.json) records the front, angle, side and dial of all six Bloom finishes and the front, angle, side, dial and caseback of all five Aperture editions. The photographs reviewed are people-free, including visible reflections.
+
+| Watch             | Cross-view consistency and remaining work                                                                                                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bloom Ivory       | Corrected front lettering agrees with the angle and dial. Warm ivory, polished indices and three o’clock date carry across the views. Bracelet and bezel highlights differ with viewpoint.                 |
+| Bloom Azure       | Corrected Midnight front, matched dark-blue angle and macro share the registered tint. Dedicated masters should align hue and preserve neutral hands in every view.                                        |
+| Bloom Verdant     | Corrected front and editorial oblique agree with the angled cutout and dial. Cool steel, green relief and three o’clock date are visible. The angled and shared side views show continuous bracelet loops. |
+| Bloom Aureline    | Corrected Ivory base carries the golden study through front, angle and macro. Tint affects highlights on some indices. A matched set should isolate the coloured field.                                    |
+| Bloom Rose        | Corrected Ivory base keeps the steel and rose palette consistent. The pink study reads slightly differently against the brighter macro lighting.                                                           |
+| Bloom Amaranth    | Corrected Midnight base keeps the deep magenta family across the three dial views. Tint and exposure still vary between front and macro.                                                                   |
+| Aperture Argent   | Silver bridges, silver case and black leather carry through front and angle. The softer profile and reverse show less edge detail.                                                                         |
+| Aperture Obsidian | Graphite case and copper accents read in the front, angle and macro. The reverse carries a warm rotor accent. A matched set should resolve small differences in bridge and rotor geometry.                 |
+| Aperture Cobalt   | Blue bridge and dark blue strap distinguish the front and angle. The bridge macro keeps the blue accent. The profile and reverse are older, softer crops.                                                  |
+| Aperture Aurum    | Rose-gold case and brown leather remain recognizable at each full-watch angle. The lighter gold macro and warm rear rotor warrant a matched colour reference for final art.                                |
+| Aperture Nocturne | Violet bridges and black leather hold across the refreshed front, angle, dial and reverse. The profile still comes from the older, lower-resolution sheet.                                                 |
+
+Bloom uses one shared steel bracelet side view across its six dials. Aperture’s current side crops show the crown and case in profile, with the lower-resolution strap ends meeting the edge of the source. Generated proportions, finishing and internals remain illustrative. Phase 8B stays open for dedicated colour masters and coordinated geometry, materials, macro and rear references.

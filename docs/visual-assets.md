@@ -1,6 +1,6 @@
 # Visual asset brief
 
-The supplied front series sets the working Bloom geometry. Preserve the 39 mm case, integrated bracelet, applied indices and date window at **3 o’clock** in every view. The current web photographs are generated concept artwork. The internal manual uses a separate schematic at `src/app/design-system/dial-study.webp`.
+The supplied front series sets the working Bloom geometry. Preserve the 39 mm case, integrated bracelet, applied indices and date window at **3 o’clock** in every view. The current web photographs are generated concept artwork. The current front masters and editorial obliques carry the Bloom inscription. The [portfolio photography audit](portfolio/release-collection/photography-audit.md) records the live gallery sources and remaining inconsistencies. The internal manual uses a separate schematic at `src/app/design-system/dial-study.webp`.
 
 ## Bloom colour studies
 

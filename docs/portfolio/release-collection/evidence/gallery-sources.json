@@ -1,0 +1,374 @@
+{
+  "assets": [
+    {
+      "route": "/timepieces/bloom-ivory",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/ivory/bloom-ivory-front-bloom-lettering.webp",
+          "alt": "Bloom Ivory, front view with ivory textured dial and integrated steel bracelet.",
+          "sha256": "0e6e13685c012a47705f8c03f3c230c5c99ca6c78d1e55ba8ae6a98d089fc3ed"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/ivory/bloom-ivory-angle-cutout.webp",
+          "alt": "Bloom Ivory angled to show its steel case, crown and bracelet.",
+          "sha256": "fbff77fb7f7547a39d232b5b552730a220195c784bc22b319d8efff908a49323"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/ivory/bloom-ivory-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Ivory dial texture, polished indices, hands and date window.",
+          "sha256": "5ea0ac8c500260868d7db2103da1a85b5cd80a763659c2a0b7be66a4290743ea"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/bloom-azure",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/midnight/bloom-midnight-front-bloom-lettering.webp",
+          "alt": "Bloom Azure front colour study",
+          "sha256": "a69c8b38c11861b633465c5292de779c0304e88fce2cf2d0ef94b6a745862e2a"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/midnight/bloom-midnight-angle-cutout.webp",
+          "alt": "Bloom Azure angled colour study",
+          "sha256": "a05d27ce6fbcaa466d508a103f8e2658f8a27f486daf841518835f11cb8987ce"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/midnight/bloom-midnight-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Azure dial colour study",
+          "sha256": "a32ec7c71f31b7d045bdde2e4464e65e362963d25105cac4ac24545bc6d7f04e"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/bloom-verdant",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/verdant/bloom-verdant-front-bloom-lettering.webp",
+          "alt": "Bloom Verdant, front view with forest green textured dial and integrated steel bracelet.",
+          "sha256": "4db3fcef4c019e0edc1a0e5485683a6ea2e3f1b2f79a2503414d117747d8f06d"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/verdant/bloom-verdant-angle-cutout-v2.webp",
+          "alt": "Bloom Verdant angled to show its green dial, steel case and complete bracelet.",
+          "sha256": "ed89039ea73c50db6a4d6e881a154f99ef0f2a6fa54bc2fd807f0f20ee0a82e7"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/verdant/bloom-verdant-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Verdant dial texture, polished indices, hands and date window.",
+          "sha256": "da8448ae67959e6f6583bd887ffb920fa0d2c06c4d75abd66db0287d057b8dc8"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/bloom-aureline",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/ivory/bloom-ivory-front-bloom-lettering.webp",
+          "alt": "Bloom Aureline front colour study",
+          "sha256": "0e6e13685c012a47705f8c03f3c230c5c99ca6c78d1e55ba8ae6a98d089fc3ed"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/ivory/bloom-ivory-angle-cutout.webp",
+          "alt": "Bloom Aureline angled colour study",
+          "sha256": "fbff77fb7f7547a39d232b5b552730a220195c784bc22b319d8efff908a49323"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/ivory/bloom-ivory-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Aureline dial colour study",
+          "sha256": "5ea0ac8c500260868d7db2103da1a85b5cd80a763659c2a0b7be66a4290743ea"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/bloom-rose",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/ivory/bloom-ivory-front-bloom-lettering.webp",
+          "alt": "Bloom Rose front colour study",
+          "sha256": "0e6e13685c012a47705f8c03f3c230c5c99ca6c78d1e55ba8ae6a98d089fc3ed"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/ivory/bloom-ivory-angle-cutout.webp",
+          "alt": "Bloom Rose angled colour study",
+          "sha256": "fbff77fb7f7547a39d232b5b552730a220195c784bc22b319d8efff908a49323"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/ivory/bloom-ivory-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Rose dial colour study",
+          "sha256": "5ea0ac8c500260868d7db2103da1a85b5cd80a763659c2a0b7be66a4290743ea"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/bloom-amaranth",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/bloom/midnight/bloom-midnight-front-bloom-lettering.webp",
+          "alt": "Bloom Amaranth front colour study",
+          "sha256": "a69c8b38c11861b633465c5292de779c0304e88fce2cf2d0ef94b6a745862e2a"
+        },
+        {
+          "view": "angle",
+          "src": "/products/bloom/midnight/bloom-midnight-angle-cutout.webp",
+          "alt": "Bloom Amaranth angled colour study",
+          "sha256": "a05d27ce6fbcaa466d508a103f8e2658f8a27f486daf841518835f11cb8987ce"
+        },
+        {
+          "view": "side",
+          "src": "/products/bloom/shared/bloom-full-side-profile.webp",
+          "alt": "Side view of the Bloom watch showing the case, signed crown and complete steel bracelet.",
+          "sha256": "929d9c613bd04dab1835d17b197e34adc79555c15fccf4f384b01a059f8c4863"
+        },
+        {
+          "view": "dial",
+          "src": "/products/bloom/midnight/bloom-midnight-dial-macro-v2.webp",
+          "alt": "Close-up of the Bloom Amaranth dial colour study",
+          "sha256": "a32ec7c71f31b7d045bdde2e4464e65e362963d25105cac4ac24545bc6d7f04e"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/aperture-argent",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/aperture/argent/front-studio.webp",
+          "alt": "Aperture Argent, front view",
+          "sha256": "f826a390b50ddd323ef2de68f9d8a2038f94b03a58764bc84f89db4d047cd8f9"
+        },
+        {
+          "view": "angle",
+          "src": "/products/aperture/argent/angle-studio-v2.webp",
+          "alt": "Aperture Argent, three-quarter view",
+          "sha256": "e6f09252c9aae1f6d75795393c71d0ad2dbc75048ef47e6c5bff246b483b9d75"
+        },
+        {
+          "view": "side",
+          "src": "/products/aperture/argent/profile.webp",
+          "alt": "Aperture Argent, case and crown in profile",
+          "sha256": "23e7a86ad0e9c0167598f58ede442665fd53f0b05fa1f7ed8b39e20f53a4caa4"
+        },
+        {
+          "view": "dial",
+          "src": "/products/aperture/argent/dial.webp",
+          "alt": "Aperture Argent, openworked bridges, close detail",
+          "sha256": "ad67dc176c12238811ad0e26390dd8c8fa1c9b1c1adadf22227612d9edbe3dcc"
+        },
+        {
+          "view": "caseback",
+          "src": "/products/aperture/argent/caseback.webp",
+          "alt": "Aperture Argent, exhibition caseback and automatic rotor",
+          "sha256": "020ad5084d3211a4ce01f08a3baa47a573c0cfe9bee5740c26478d88f7118356"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/aperture-obsidian",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/aperture/obsidian/front-studio.webp",
+          "alt": "Aperture Obsidian, front view",
+          "sha256": "bc50d47e0ff76fe58febd66c59ae5b70b8457c58e4e5044ff07310e07bbfd35b"
+        },
+        {
+          "view": "angle",
+          "src": "/products/aperture/obsidian/angle-studio-v2.webp",
+          "alt": "Aperture Obsidian, three-quarter view",
+          "sha256": "f125d289254334c188f6cd0811d808993bf95d6626fe46a588c4b92c73ac527e"
+        },
+        {
+          "view": "side",
+          "src": "/products/aperture/obsidian/profile.webp",
+          "alt": "Aperture Obsidian, case and crown in profile",
+          "sha256": "700f3b43733dbb3b05ed5400f2724796abdf76156b49e51001a392149d106408"
+        },
+        {
+          "view": "dial",
+          "src": "/products/aperture/obsidian/dial.webp",
+          "alt": "Aperture Obsidian, openworked bridges, close detail",
+          "sha256": "998e6504a248ad76886bd70c7a0bac04b0e2388f55a5ed8b8ea1bd4d30abdd6d"
+        },
+        {
+          "view": "caseback",
+          "src": "/products/aperture/obsidian/caseback.webp",
+          "alt": "Aperture Obsidian, exhibition caseback and automatic rotor",
+          "sha256": "c78b45f86387aa994f964a1f75b61465ecb223c395fae81fdaf44e45604f1e2f"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/aperture-cobalt",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/aperture/cobalt/front-studio.webp",
+          "alt": "Aperture Cobalt, front view",
+          "sha256": "3e4620f5a3a4f5787362252728198ef08198ec8351afd5309f8001f37ee9dc6b"
+        },
+        {
+          "view": "angle",
+          "src": "/products/aperture/cobalt/angle-studio-v2.webp",
+          "alt": "Aperture Cobalt, three-quarter view",
+          "sha256": "378f93ea08e4a0e7239e26fb5514b84f11e5bf784d949e453caa634aa15c71c9"
+        },
+        {
+          "view": "side",
+          "src": "/products/aperture/cobalt/profile.webp",
+          "alt": "Aperture Cobalt, case and crown in profile",
+          "sha256": "b9dfdb3ee32f407b5067a481a8fd5cb547c5c688bcdfbb922894ddf70a0687cd"
+        },
+        {
+          "view": "dial",
+          "src": "/products/aperture/cobalt/dial.webp",
+          "alt": "Aperture Cobalt, openworked bridges, close detail",
+          "sha256": "0f106565bd2b62a8c6f8e8fd5f036e1b71b0f27b8e219ceead7ba258131cdf73"
+        },
+        {
+          "view": "caseback",
+          "src": "/products/aperture/cobalt/caseback.webp",
+          "alt": "Aperture Cobalt, exhibition caseback and automatic rotor",
+          "sha256": "8388c1bd8fe449b8d694e82f88b15d4d78f346a047e8cc9156c7e39e4b208827"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/aperture-aurum",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/aperture/aurum/front-studio.webp",
+          "alt": "Aperture Aurum, front view",
+          "sha256": "e3efbbeaa3ffec11dbe3c478e47da92995935274a3d47b07cb20374f3ef44b3a"
+        },
+        {
+          "view": "angle",
+          "src": "/products/aperture/aurum/angle-studio-v2.webp",
+          "alt": "Aperture Aurum, three-quarter view",
+          "sha256": "36cd54f1dc33182a3bb6eac621845180f9a818c21d81de416fc3a9b897e73542"
+        },
+        {
+          "view": "side",
+          "src": "/products/aperture/aurum/profile.webp",
+          "alt": "Aperture Aurum, case and crown in profile",
+          "sha256": "f9b06bcea5439191a736c01ca1a9c7558d577bdf470a01f1d9ea6bc46636716f"
+        },
+        {
+          "view": "dial",
+          "src": "/products/aperture/aurum/dial.webp",
+          "alt": "Aperture Aurum, openworked bridges, close detail",
+          "sha256": "e66b29c92ab3d96032f0333050d6ffc2a764abccddc15f8e718a08a24b2197c3"
+        },
+        {
+          "view": "caseback",
+          "src": "/products/aperture/aurum/caseback.webp",
+          "alt": "Aperture Aurum, exhibition caseback and automatic rotor",
+          "sha256": "5f454b2605427b4c109359a1502756ae4489b098f44af2348e91711e8eb63ee8"
+        }
+      ]
+    },
+    {
+      "route": "/timepieces/aperture-nocturne",
+      "photos": [
+        {
+          "view": "front",
+          "src": "/products/aperture/nocturne/front-studio.webp",
+          "alt": "Aperture Nocturne, front view",
+          "sha256": "ba5162d3435acef694314b6ab2acee0590fadd3e14e3d245c1253ae96961df3e"
+        },
+        {
+          "view": "angle",
+          "src": "/products/aperture/nocturne/angle-studio.webp",
+          "alt": "Aperture Nocturne, three-quarter view",
+          "sha256": "f0defd8b3a4db43f5656ed05d21afe264adcd67cdce9aaeb11d9aa008ed1e1ed"
+        },
+        {
+          "view": "side",
+          "src": "/products/aperture/nocturne/profile.webp",
+          "alt": "Aperture Nocturne, case and crown in profile",
+          "sha256": "17cbfd8888b9adfc74357064625affc53ca2b5a5ef0d0362858014662fa8c428"
+        },
+        {
+          "view": "dial",
+          "src": "/products/aperture/nocturne/dial-studio.webp",
+          "alt": "Aperture Nocturne, openworked bridges, close detail",
+          "sha256": "defbee50fc50576e8932306371f12313df00323a3bcacba54853eb3b06164def"
+        },
+        {
+          "view": "caseback",
+          "src": "/products/aperture/nocturne/caseback-studio.webp",
+          "alt": "Aperture Nocturne, exhibition caseback and automatic rotor",
+          "sha256": "417716e54d1a84ce899b24603622561fc4a326c753a73979517f35f01dd2a2de"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "desktop": {
+      "states": 36,
+      "overflows": 0,
+      "failedPhotos": 0,
+      "axeViolations": 0
+    },
+    "tablet": {
+      "states": 36,
+      "overflows": 0,
+      "failedPhotos": 0,
+      "axeViolations": null
+    },
+    "phone": {
+      "states": 36,
+      "overflows": 0,
+      "failedPhotos": 0,
+      "axeViolations": 0
+    }
+  },
+  "errors": []
+}

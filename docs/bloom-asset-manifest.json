@@ -1,6 +1,6 @@
 [
   {
-    "path": "public/products/bloom/ivory/bloom-ivory-front.webp",
+    "path": "public/products/bloom/ivory/bloom-ivory-front-bloom-lettering.webp",
     "kind": "front",
     "width": 819,
     "height": 1024,
@@ -9,14 +9,14 @@
       "x": 0.5,
       "y": 0.5
     },
-    "source": "a_highly_detailed_photorealistic_product_shot_of.png",
+    "source": "ImageGen lettering retouch of bloom-ivory-front.webp",
     "status": "selected-draft",
-    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
-    "bytes": 150648,
+    "note": "Original framing with updated BLOOM inscription above AUTOMATIC and unchanged three o’clock date. Previous source retained.",
+    "bytes": 85216,
     "id": "ivory.front"
   },
   {
-    "path": "public/products/bloom/ivory/bloom-ivory-three-quarter.webp",
+    "path": "public/products/bloom/ivory/bloom-ivory-three-quarter-bloom-lettering.webp",
     "kind": "three-quarter",
     "width": 1024,
     "height": 1280,
@@ -25,10 +25,10 @@
       "x": 0.5,
       "y": 0.5
     },
-    "source": "a_highly_detailed_photorealistic_product_close_up.png",
+    "source": "ImageGen lettering retouch of bloom-ivory-three-quarter.webp",
     "status": "selected-draft",
-    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
-    "bytes": 178838,
+    "note": "Original framing with updated BLOOM inscription above AUTOMATIC and unchanged three o’clock date. Previous source retained.",
+    "bytes": 103830,
     "id": "ivory.three-quarter"
   },
   {
@@ -48,7 +48,7 @@
     "id": "ivory.dial-macro"
   },
   {
-    "path": "public/products/bloom/midnight/bloom-midnight-front.webp",
+    "path": "public/products/bloom/midnight/bloom-midnight-front-bloom-lettering.webp",
     "kind": "front",
     "width": 819,
     "height": 1024,
@@ -57,10 +57,10 @@
       "x": 0.5,
       "y": 0.5
     },
-    "source": "a_crisp_high_detail_studio_product_shot_that_is.png",
+    "source": "ImageGen lettering retouch of bloom-midnight-front.webp",
     "status": "selected-draft",
-    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
-    "bytes": 141868,
+    "note": "Original framing with updated BLOOM inscription above AUTOMATIC and unchanged three o’clock date. Previous source retained.",
+    "bytes": 85880,
     "id": "midnight.front"
   },
   {
@@ -144,7 +144,7 @@
     "id": "graphite.dial-macro"
   },
   {
-    "path": "public/products/bloom/verdant/bloom-verdant-front.webp",
+    "path": "public/products/bloom/verdant/bloom-verdant-front-bloom-lettering.webp",
     "kind": "front",
     "width": 819,
     "height": 1024,
@@ -153,14 +153,14 @@
       "x": 0.5,
       "y": 0.5
     },
-    "source": "a_high_end_studio_product_shot_of_the_same_valtie.png",
+    "source": "ImageGen lettering retouch of bloom-verdant-front.webp",
     "status": "selected-draft",
-    "note": "Matching 3 o’clock date series; portrait crop from landscape source; below master-size brief.",
-    "bytes": 143252,
+    "note": "Original framing with updated BLOOM inscription above AUTOMATIC and unchanged three o’clock date. Previous source retained.",
+    "bytes": 88386,
     "id": "verdant.front"
   },
   {
-    "path": "public/products/bloom/verdant/bloom-verdant-three-quarter.webp",
+    "path": "public/products/bloom/verdant/bloom-verdant-three-quarter-bloom-lettering.webp",
     "kind": "three-quarter",
     "width": 1121,
     "height": 1402,
@@ -169,10 +169,10 @@
       "x": 0.5,
       "y": 0.32
     },
-    "source": "a_crisp_high_detail_photorealistic_product_shot.png",
+    "source": "ImageGen lettering retouch of bloom-verdant-three-quarter.webp",
     "status": "selected-draft",
-    "note": "Standalone render. Minor differences in lettering, texture, or hardware across angles; verify before final release.",
-    "bytes": 212002,
+    "note": "Original framing with updated BLOOM inscription above AUTOMATIC and unchanged three o’clock date. Previous source retained.",
+    "bytes": 128436,
     "id": "verdant.three-quarter"
   },
   {

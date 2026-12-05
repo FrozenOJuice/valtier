@@ -4,7 +4,7 @@ Valtier is a frontend portfolio project for a fictional luxury watchmaker. The s
 
 ![Valtier’s Arrival wordmark above the Explore collections control](docs/portfolio/screenshots/arrival-desktop.webp)
 
-[Portfolio case study](docs/portfolio/case-study.md) · [Final acceptance audit](docs/review/final-acceptance.md) · [Deployment and rollback](docs/deployment.md)
+[Current portfolio collection](docs/portfolio/release-collection/) · [Portfolio case study](docs/portfolio/case-study.md) · [Final acceptance audit](docs/review/final-acceptance.md) · [Deployment and rollback](docs/deployment.md)
 
 ## Inside the storefront
 
@@ -22,7 +22,7 @@ The collection registry drives shared product pages, browsing, search, saved sel
 
 Zustand holds selections, React Hook Form and Zod validate guest checkout, and integer-cent calculations share the same pricing across bag, review and receipt. Vitest tests model and asset integrity. Playwright exercises real browser navigation, axe checks and the complete shopping journey, including verification that guest details stay out of requests and browser storage. The acceptance report records current production-build Lighthouse measurements, tested browser engines and release requirements. [Final acceptance results](docs/review/final-acceptance.md)
 
-The final local production rehearsal recorded mobile Lighthouse medians of 100 for Home, 98 for Watches and 92 for checkout. The build passed 26 unit tests and 184 browser checks across Chromium, Firefox and WebKit. [Measurement conditions and raw results](docs/review/final-acceptance.md#performance-and-discovery)
+The latest paired mobile Lighthouse retest recorded a median of 98 for Watches and 99 for checkout. The earlier acceptance survey measured 100 for Home. Run details, browser coverage and remaining release checks are documented with the portfolio collection. [Latest acceptance results](docs/portfolio/release-collection/acceptance.md)
 
 ## Run locally
 

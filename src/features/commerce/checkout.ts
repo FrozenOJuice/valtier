@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/mini";
 import { type DeliveryMethod } from "./bag";
 
 export const provinces = {
@@ -19,27 +19,38 @@ export const provinces = {
 const required = (label: string) =>
   z
     .string()
-    .trim()
-    .min(1, "Enter " + label + ".")
-    .max(160, "Use 160 characters or fewer.");
+    .check(
+      z.trim(),
+      z.minLength(1, "Enter " + label + "."),
+      z.maxLength(160, "Use 160 characters or fewer."),
+    );
 export const checkoutSchema = z.object({
   name: required("a full name"),
-  email: z.string().trim().max(254).pipe(z.email("Enter a valid email address.")),
+  email: z.pipe(
+    z.string().check(z.trim(), z.maxLength(254, "Use 254 characters or fewer.")),
+    z.email("Enter a valid email address."),
+  ),
   address: required("a street address"),
-  apartment: z.string().trim().max(100, "Use 100 characters or fewer."),
+  apartment: z.string().check(z.trim(), z.maxLength(100, "Use 100 characters or fewer.")),
   city: required("a city"),
   province: z
     .string()
-    .refine((value) => Object.hasOwn(provinces, value), "Select a province or territory."),
+    .check(
+      z.refine((value) => Object.hasOwn(provinces, value), "Select a province or territory."),
+    ),
   postal: z
     .string()
-    .trim()
-    .regex(
-      /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTVWXYZ] ?\d[ABCEGHJ-NPRSTVWXYZ]\d$/i,
-      "Enter a Canadian postal code, such as T2P 1A1.",
+    .check(
+      z.trim(),
+      z.regex(
+        /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTVWXYZ] ?\d[ABCEGHJ-NPRSTVWXYZ]\d$/i,
+        "Enter a Canadian postal code, such as T2P 1A1.",
+      ),
     ),
   delivery: z.enum(["standard", "express"]),
-  payment: z.boolean().refine((value) => value, "Select the demo payment method to continue."),
+  payment: z
+    .boolean()
+    .check(z.refine((value) => value, "Select the demo payment method to continue.")),
 });
 export type CheckoutFields = z.infer<typeof checkoutSchema>;
 export const steps = ["Details", "Review"] as const;
@@ -66,9 +77,9 @@ export const demoContactDetails: Omit<CheckoutFields, "delivery" | "payment"> = 
 };
 
 const receiptSchema = z.object({
-  reference: z.string().regex(/^VLT-[A-F0-9]{12}$/),
-  count: z.number().int().positive(),
-  total: z.number().int().positive(),
+  reference: z.string().check(z.regex(/^VLT-[A-F0-9]{12}$/)),
+  count: z.int().check(z.positive()),
+  total: z.int().check(z.positive()),
   delivery: z.enum(["standard", "express"]),
 });
 export type Receipt = z.infer<typeof receiptSchema>;

@@ -1,0 +1,53 @@
+{
+  "captureDate": "2026-12-05",
+  "branch": "main",
+  "baseRevision": "c4b5a1f0af34341b153f3d8fbd1f1e2aebd175b5",
+  "buildId": "kdWnj2H8jVK5MMLuSNzWO",
+  "origin": "http://127.0.0.1:3128",
+  "buildCommand": "SITE_URL=http://127.0.0.1:3128 npm run build",
+  "sourceNote": "Production build from this revision plus the following uncommitted application changes. Screenshots and recordings were captured from that build in Chromium.",
+  "node": "v26.13.1",
+  "next": "16.4.6",
+  "changedBuildInputs": [
+    {
+      "path": "docs/bloom-asset-manifest.json",
+      "sha256": "89b30f99279b7451e69f88cf0c3e5169b865c33e4c4064433a14a6b0f6a136e9"
+    },
+    {
+      "path": "public/products/bloom/ivory/bloom-ivory-front-bloom-lettering.webp",
+      "sha256": "0e6e13685c012a47705f8c03f3c230c5c99ca6c78d1e55ba8ae6a98d089fc3ed"
+    },
+    {
+      "path": "public/products/bloom/ivory/bloom-ivory-three-quarter-bloom-lettering.webp",
+      "sha256": "dd212a6dbd0708b743b96e3dc61b84feafa2a775d4760dd8ce05faf21d071654"
+    },
+    {
+      "path": "public/products/bloom/midnight/bloom-midnight-front-bloom-lettering.webp",
+      "sha256": "a69c8b38c11861b633465c5292de779c0304e88fce2cf2d0ef94b6a745862e2a"
+    },
+    {
+      "path": "public/products/bloom/verdant/bloom-verdant-front-bloom-lettering.webp",
+      "sha256": "4db3fcef4c019e0edc1a0e5485683a6ea2e3f1b2f79a2503414d117747d8f06d"
+    },
+    {
+      "path": "public/products/bloom/verdant/bloom-verdant-three-quarter-bloom-lettering.webp",
+      "sha256": "d1544846130a5469454c54b4cd7f509a4077f9f14b4f120c5e7289acd95d6174"
+    },
+    {
+      "path": "src/components/catalogue/discovery.tsx",
+      "sha256": "1318858bbd53acfc7c85490d743138daf9807304a70ac102253318165c433a20"
+    },
+    {
+      "path": "src/components/catalogue/product-card.tsx",
+      "sha256": "aef09832de58939c4f352796d49348aaa88952eb0aa03c4a84f6d7cb208ae184"
+    },
+    {
+      "path": "src/components/commerce/checkout.tsx",
+      "sha256": "e626c8c3f2094b722a33f11845c32fca7addc7248fb65ac0087c4a0ef72dc74f"
+    },
+    {
+      "path": "src/features/commerce/checkout.ts",
+      "sha256": "1f8c967e5ba8179ff93c24732e6e08f2a3e223d3ceea6ebf43a1a2fba0fbacf1"
+    }
+  ]
+}

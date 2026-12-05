@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type Ref } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TextField } from "@/components/ui/text-field";
@@ -70,7 +70,7 @@ function CheckoutHeader({
   );
 }
 
-function GuestForm({ items }: { items: BagItem[] }) {
+function GuestForm({ items, onStep }: { items: BagItem[]; onStep: (step: number) => void }) {
   const router = useRouter();
   const params = useSearchParams();
   const requested = params.get("step");
@@ -82,7 +82,6 @@ function GuestForm({ items }: { items: BagItem[] }) {
       steps.findIndex((step) => step.toLowerCase() === requested),
     ),
   );
-  const heading = useRef<HTMLHeadingElement>(null);
   const locked = useRef(false);
   const [placing, setPlacing] = useState(false);
   const [issue, setIssue] = useState("");
@@ -107,10 +106,10 @@ function GuestForm({ items }: { items: BagItem[] }) {
   const lines = bagLines(items);
   const amounts = totals(lines, method);
   const orderSnapshot = JSON.stringify(items);
+  useLayoutEffect(() => onStep(index), [index, onStep]);
   useEffect(() => {
     if (requested && requested !== steps[index]!.toLowerCase())
       window.history.replaceState(null, "", stepUrl(index));
-    heading.current?.focus({ preventScroll: true });
   }, [index, requested]);
   function go(next: number) {
     setIssue("");
@@ -172,232 +171,231 @@ function GuestForm({ items }: { items: BagItem[] }) {
     />
   );
   return (
-    <>
-      <CheckoutHeader step={index} headingRef={heading} />
-      <div className="transaction-columns checkout-columns">
-        <form
-          noValidate
-          autoComplete="off"
-          id="guest-checkout"
-          className="checkout-form"
-          onSubmit={advance}
-          onChange={() => {
-            setFurthest(index);
-            setDemoFilled(false);
-          }}
-        >
-          {!reviewing && (
-            <section className="checkout-section" aria-labelledby="checkout-contact-heading">
-              <div className="checkout-contact-heading">
-                <h2 id="checkout-contact-heading">Contact information</h2>
-                <button
-                  className="button button-outline"
-                  type="button"
-                  onClick={() => {
-                    reset({ ...getValues(), ...demoContactDetails });
-                    setFurthest(0);
-                    setDemoFilled(true);
-                  }}
-                >
-                  Fill demo details
-                </button>
-              </div>
-              <p role="status" className="sr-only">
-                {demoFilled ? "Fictional contact and shipping details filled in." : ""}
-              </p>
-              <div className="checkout-fields field-pair">
-                {input("name", "Full name")}
-                {input("email", "Email address", "email")}
-              </div>
-            </section>
-          )}
-          {!reviewing && (
-            <section className="checkout-section" aria-labelledby="checkout-shipping-heading">
-              <h2 id="checkout-shipping-heading">Shipping address</h2>
-              <div className="checkout-fields">
-                {input("address", "Street address")}
-                {input("apartment", "Apartment or suite (optional)")}
-                <div className="field-pair">
-                  {input("city", "City")}
-                  <div className="field">
-                    <label htmlFor="province">Province or territory</label>
-                    <Controller
-                      name="province"
-                      control={control}
-                      render={({ field }) => (
-                        <Dropdown
-                          id="province"
-                          label="Province or territory"
-                          placeholder="Select province or territory"
-                          value={field.value}
-                          options={provinceChoices}
-                          invalid={!!errors.province}
-                          describedBy={errors.province ? "province-error" : undefined}
-                          required
-                          triggerRef={field.ref}
-                          onBlur={field.onBlur}
-                          onChange={(value) => {
-                            field.onChange(value);
-                            setFurthest(index);
-                          }}
-                        />
-                      )}
-                    />
-                    {errors.province && (
-                      <span className="error" id="province-error" role="alert">
-                        {errors.province.message}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="field-pair">
-                  {input("postal", "Postal code")}
-                  <div className="field">
-                    <label htmlFor="country">Country</label>
-                    <input
-                      id="country"
-                      value="Canada"
-                      readOnly
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-          {!reviewing && (
-            <>
-              <fieldset className="checkout-section delivery-options">
-                <legend>Delivery method</legend>
-                <div className="delivery-choices">
-                  {Object.entries(deliveryMethods).map(([id, option]) => (
-                    <label className="checkout-choice" key={id}>
-                      <input type="radio" value={id} {...register("delivery")} />
-                      <span>
-                        <strong>{option.name}</strong>
-                        <small>{option.timing}</small>
-                      </span>
-                      <b>{option.cents ? cad(option.cents) : "Included"}</b>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <section
-                className="checkout-section payment-choice"
-                aria-labelledby="checkout-payment-heading"
+    <div className="transaction-columns checkout-columns">
+      <form
+        noValidate
+        autoComplete="off"
+        id="guest-checkout"
+        className="checkout-form"
+        onSubmit={advance}
+        onChange={() => {
+          setFurthest(index);
+          setDemoFilled(false);
+        }}
+      >
+        {!reviewing && (
+          <section className="checkout-section" aria-labelledby="checkout-contact-heading">
+            <div className="checkout-contact-heading">
+              <h2 id="checkout-contact-heading">Contact information</h2>
+              <button
+                className="button button-outline"
+                type="button"
+                onClick={() => {
+                  reset({ ...getValues(), ...demoContactDetails });
+                  setFurthest(0);
+                  setDemoFilled(true);
+                }}
               >
-                <h2 id="checkout-payment-heading">Simulated payment</h2>
-                <label className="checkout-choice">
-                  <input
-                    type="checkbox"
-                    aria-invalid={!!errors.payment}
-                    aria-describedby={errors.payment ? "payment-error" : undefined}
-                    {...register("payment")}
-                  />
-                  <span>
-                    <strong>Use demo payment</strong>
-                    <small>No payment credentials are required.</small>
-                  </span>
-                </label>
-                {errors.payment && (
-                  <p className="error" id="payment-error" role="alert">
-                    {errors.payment.message}
-                  </p>
-                )}
-              </section>
-            </>
-          )}
-          {reviewing && (
-            <section className="checkout-review" aria-labelledby="checkout-review-heading">
-              <div className="checkout-review-header">
-                <h2 id="checkout-review-heading">Order details</h2>
-                <button className="button button-outline" type="button" onClick={() => go(0)}>
-                  Edit details
-                </button>
-              </div>
-              <dl className="review-details">
-                <div className="review-address-block">
-                  <dt>Contact</dt>
-                  <dd>
-                    {values.name}
-                    <br />
-                    {values.email}
-                  </dd>
-                </div>
-                <div className="review-address-block">
-                  <dt>Shipping address</dt>
-                  <dd>
-                    {values.address}
-                    {values.apartment && ", " + values.apartment}
-                    <br />
-                    {values.city}, {provinces[values.province as keyof typeof provinces]}{" "}
-                    {values.postal.toUpperCase()}
-                    <br />
-                    Canada
-                  </dd>
-                </div>
-                <div>
-                  <dt>Delivery</dt>
-                  <dd>
-                    {delivery.name}
-                    <br />
-                    <span>{delivery.timing} (simulated)</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Payment</dt>
-                  <dd>
-                    Valtier demo payment
-                    <br />
-                    <span>No charge will be made.</span>
-                  </dd>
-                </div>
-              </dl>
-            </section>
-          )}
-        </form>
-        <OrderSummary lines={lines} method={method} showItems>
-          {issue && (
-            <p role="alert" className="checkout-order-error">
-              {issue}
+                Fill demo details
+              </button>
+            </div>
+            <p role="status" className="sr-only">
+              {demoFilled ? "Fictional contact and shipping details filled in." : ""}
             </p>
-          )}
-          <button
-            className="button button-solid"
-            disabled={placing}
-            type="submit"
-            form="guest-checkout"
-          >
-            {placing
-              ? "Placing demo order…"
-              : reviewing
-                ? "Place demo order"
-                : "Continue to review"}
-          </button>
-        </OrderSummary>
-      </div>
-    </>
+            <div className="checkout-fields field-pair">
+              {input("name", "Full name")}
+              {input("email", "Email address", "email")}
+            </div>
+          </section>
+        )}
+        {!reviewing && (
+          <section className="checkout-section" aria-labelledby="checkout-shipping-heading">
+            <h2 id="checkout-shipping-heading">Shipping address</h2>
+            <div className="checkout-fields">
+              {input("address", "Street address")}
+              {input("apartment", "Apartment or suite (optional)")}
+              <div className="field-pair">
+                {input("city", "City")}
+                <div className="field">
+                  <label htmlFor="province">Province or territory</label>
+                  <Controller
+                    name="province"
+                    control={control}
+                    render={({ field }) => (
+                      <Dropdown
+                        id="province"
+                        label="Province or territory"
+                        placeholder="Select province or territory"
+                        value={field.value}
+                        options={provinceChoices}
+                        invalid={!!errors.province}
+                        describedBy={errors.province ? "province-error" : undefined}
+                        required
+                        triggerRef={field.ref}
+                        onBlur={field.onBlur}
+                        onChange={(value) => {
+                          field.onChange(value);
+                          setFurthest(index);
+                        }}
+                      />
+                    )}
+                  />
+                  {errors.province && (
+                    <span className="error" id="province-error" role="alert">
+                      {errors.province.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="field-pair">
+                {input("postal", "Postal code")}
+                <div className="field">
+                  <label htmlFor="country">Country</label>
+                  <input
+                    id="country"
+                    value="Canada"
+                    readOnly
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+        {!reviewing && (
+          <>
+            <fieldset className="checkout-section delivery-options">
+              <legend>Delivery method</legend>
+              <div className="delivery-choices">
+                {Object.entries(deliveryMethods).map(([id, option]) => (
+                  <label className="checkout-choice" key={id}>
+                    <input type="radio" value={id} {...register("delivery")} />
+                    <span>
+                      <strong>{option.name}</strong>
+                      <small>{option.timing}</small>
+                    </span>
+                    <b>{option.cents ? cad(option.cents) : "Included"}</b>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <section
+              className="checkout-section payment-choice"
+              aria-labelledby="checkout-payment-heading"
+            >
+              <h2 id="checkout-payment-heading">Simulated payment</h2>
+              <label className="checkout-choice">
+                <input
+                  type="checkbox"
+                  aria-invalid={!!errors.payment}
+                  aria-describedby={errors.payment ? "payment-error" : undefined}
+                  {...register("payment")}
+                />
+                <span>
+                  <strong>Use demo payment</strong>
+                  <small>No payment credentials are required.</small>
+                </span>
+              </label>
+              {errors.payment && (
+                <p className="error" id="payment-error" role="alert">
+                  {errors.payment.message}
+                </p>
+              )}
+            </section>
+          </>
+        )}
+        {reviewing && (
+          <section className="checkout-review" aria-labelledby="checkout-review-heading">
+            <div className="checkout-review-header">
+              <h2 id="checkout-review-heading">Order details</h2>
+              <button className="button button-outline" type="button" onClick={() => go(0)}>
+                Edit details
+              </button>
+            </div>
+            <dl className="review-details">
+              <div className="review-address-block">
+                <dt>Contact</dt>
+                <dd>
+                  {values.name}
+                  <br />
+                  {values.email}
+                </dd>
+              </div>
+              <div className="review-address-block">
+                <dt>Shipping address</dt>
+                <dd>
+                  {values.address}
+                  {values.apartment && ", " + values.apartment}
+                  <br />
+                  {values.city}, {provinces[values.province as keyof typeof provinces]}{" "}
+                  {values.postal.toUpperCase()}
+                  <br />
+                  Canada
+                </dd>
+              </div>
+              <div>
+                <dt>Delivery</dt>
+                <dd>
+                  {delivery.name}
+                  <br />
+                  <span>{delivery.timing} (simulated)</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Payment</dt>
+                <dd>
+                  Valtier demo payment
+                  <br />
+                  <span>No charge will be made.</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        )}
+      </form>
+      <OrderSummary lines={lines} method={method} showItems>
+        {issue && (
+          <p role="alert" className="checkout-order-error">
+            {issue}
+          </p>
+        )}
+        <button
+          className="button button-solid"
+          disabled={placing}
+          type="submit"
+          form="guest-checkout"
+        >
+          {placing
+            ? "Placing demo order…"
+            : reviewing
+              ? "Place demo order"
+              : "Continue to review"}
+        </button>
+      </OrderSummary>
+    </div>
   );
 }
 export function Checkout() {
   const ready = useShopUi((s) => s.ready);
   const items = useBag((s) => s.items);
+  const [step, setStep] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const populated = ready && items.length > 0;
+  useEffect(() => {
+    if (populated) heading.current?.focus({ preventScroll: true });
+  }, [populated, step]);
   return (
     <main id="main-content" tabIndex={-1} className="transaction-frame checkout-page">
-      {ready && items.length ? (
-        <GuestForm items={items} />
+      <CheckoutHeader step={ready && !populated ? undefined : step} headingRef={heading} />
+      {populated ? (
+        <GuestForm items={items} onStep={setStep} />
+      ) : ready ? (
+        <EmptySelection title="Your bag is empty.">
+          Add a timepiece to begin a simulated order.
+        </EmptySelection>
       ) : (
-        <>
-          <CheckoutHeader />
-          {ready ? (
-            <EmptySelection title="Your bag is empty.">
-              Add a timepiece to begin a simulated order.
-            </EmptySelection>
-          ) : (
-            <p role="status">Loading checkout…</p>
-          )}
-        </>
+        <p role="status">Loading checkout…</p>
       )}
     </main>
   );

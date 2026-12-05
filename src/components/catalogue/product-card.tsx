@@ -22,7 +22,14 @@ export function ProductCard({
 }) {
   const [inspectAngle, setInspectAngle] = useState(false);
   const [angleReady, setAngleReady] = useState(false);
-  const sizes = "(max-width: 42rem) 46vw, 30vw";
+  const gridSizes = (ratio: number) =>
+    ratio < 0.9
+      ? "(max-width: 42rem) 33vw, (max-width: 65rem) 24vw, 18vw"
+      : "(max-width: 42rem) 39vw, (max-width: 65rem) 28vw, 23vw";
+  const sizes = (view: "Front" | "Angle") => {
+    const { width, height } = product.views[view];
+    return discovery ? gridSizes(width / height) : "(max-width: 42rem) 46vw, 30vw";
+  };
   const Photograph = discovery ? WatchPhoto : AssetImage;
   return (
     <article
@@ -73,7 +80,7 @@ export function ProductCard({
         >
           <Photograph
             asset={product.views.Front}
-            sizes={sizes}
+            sizes={sizes("Front")}
             loading={lead ? "eager" : "lazy"}
             fetchPriority={lead ? "high" : undefined}
             decorative
@@ -85,7 +92,7 @@ export function ProductCard({
             >
               <Photograph
                 asset={product.views.Angle}
-                sizes={sizes}
+                sizes={sizes("Angle")}
                 onLoad={() => setAngleReady(true)}
               />
             </span>

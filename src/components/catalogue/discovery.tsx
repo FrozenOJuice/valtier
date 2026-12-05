@@ -168,7 +168,7 @@ export function Discovery({ products }: { products: CatalogueProduct[] }) {
             <ProductCard
               key={product.id}
               product={product}
-              lead={index === 0}
+              lead={index < 2}
               browseQuery={serialized}
               discovery
             />

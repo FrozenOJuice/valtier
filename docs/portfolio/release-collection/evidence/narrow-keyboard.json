@@ -1,0 +1,35 @@
+[
+  {
+    "engine": "chromium",
+    "widths": [320, 390],
+    "reducedMotion": "reduce",
+    "checks": [
+      "Five routes fit at both widths",
+      "Skip link moves focus",
+      "Search dialog autofocus and Escape",
+      "Keyboard Bloom focus and return"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "widths": [320, 390],
+    "reducedMotion": "reduce",
+    "checks": [
+      "Five routes fit at both widths",
+      "Skip link moves focus",
+      "Search dialog autofocus and Escape",
+      "Keyboard Bloom focus and return"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "widths": [320, 390],
+    "reducedMotion": "reduce",
+    "checks": [
+      "Five routes fit at both widths",
+      "Skip link moves focus",
+      "Search dialog autofocus and Escape",
+      "Keyboard Bloom focus and return"
+    ]
+  }
+]
