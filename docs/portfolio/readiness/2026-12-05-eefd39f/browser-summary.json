@@ -1,0 +1,169 @@
+{
+  "revision": "eefd39f989bbc366da61d31da1c9cf060298bc2e",
+  "profiles": {
+    "desktop": {
+      "routesAndStates": 36,
+      "gallerySelections": 57,
+      "failedImages": 0,
+      "overflows": 0,
+      "axeViolations": 0
+    },
+    "tablet": {
+      "routesAndStates": 36,
+      "gallerySelections": 57,
+      "failedImages": 0,
+      "overflows": 0,
+      "axeViolations": null
+    },
+    "phone": {
+      "routesAndStates": 36,
+      "gallerySelections": 57,
+      "failedImages": 0,
+      "overflows": 0,
+      "axeViolations": 0
+    }
+  },
+  "errors": [],
+  "internalLinks": 105,
+  "badLinks": [],
+  "probes": [
+    {
+      "width": 320,
+      "path": "/",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/collections/bloom",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/collections/aperture",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/timepieces",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/timepieces/aperture-nocturne",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/journal/the-art-of-dial-finishing",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "path": "/collections/bloom",
+      "frames": 56,
+      "over32ms": 1,
+      "worstFrameMs": 50,
+      "animations": [600, 600, 600, 600, 600, 600, 600, 600, 600]
+    },
+    {
+      "width": 320,
+      "path": "/collections/aperture",
+      "frames": 57,
+      "over32ms": 0,
+      "worstFrameMs": 17,
+      "animations": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/collections/bloom",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/collections/aperture",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/timepieces",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/timepieces/aperture-nocturne",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/journal/the-art-of-dial-finishing",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "path": "/collections/bloom",
+      "frames": 57,
+      "over32ms": 1,
+      "worstFrameMs": 100,
+      "animations": [600, 600, 600, 600, 600, 600, 600, 600, 600]
+    },
+    {
+      "width": 390,
+      "path": "/collections/aperture",
+      "frames": 57,
+      "over32ms": 0,
+      "worstFrameMs": 17,
+      "animations": []
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/collections/bloom",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/collections/aperture",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/timepieces",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/timepieces/aperture-nocturne",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/journal/the-art-of-dial-finishing",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "path": "/collections/bloom",
+      "frames": 55,
+      "over32ms": 1,
+      "worstFrameMs": 50,
+      "animations": []
+    },
+    {
+      "width": 1440,
+      "path": "/collections/aperture",
+      "frames": 57,
+      "over32ms": 0,
+      "worstFrameMs": 17,
+      "animations": []
+    }
+  ]
+}
